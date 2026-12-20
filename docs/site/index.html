@@ -327,6 +327,13 @@
     .commands details { padding: 0 4px; }
     .commands details[open] { padding-bottom: 24px; }
     .commands .snippet { margin-top: 0; }
+    .ontology-commands { margin-top: 20px; }
+    .ontology-commands details { padding: 0; }
+    .ontology-commands details[open] { padding-bottom: 16px; }
+    .ontology-commands summary { padding: 14px 0; }
+    .ontology-commands summary b { min-width: 9.5rem; font-size: 1rem; }
+    .ontology-commands .snippet { margin-block: 12px 0; }
+    .example-note { margin-top: 16px; }
     .commands p, .commands li { font-size: .96rem; }
     .commands ul { padding-left: 20px; margin: 12px 0 0; }
     .commands li + li { margin-top: 8px; }
@@ -751,10 +758,22 @@ semi-cli run dbt -i shop/target/semantic_manifest.json -o out --no-overwrite</co
             </ul>
             <p><code>--extract</code> keeps the extracted folder and report instead of the full YAML beside the folder. Its root YAML is still needed for <code>compile</code>. With <code>--extract --no-overwrite</code>, an existing extracted folder is skipped. Validation findings point to extracted item files when available; the check can be skipped or unavailable. See <a href="#extract-with-converters">convert and split in one step</a>.</p>
             <p>Unreleased 0.2.0 adds <code>lakehouse</code>, <code>unity-catalog</code>, and the built-in <code>ossie</code> passthrough. Write each platform into its own <code>sources/&lt;platform&gt;/</code> folder so later ontology steps can read those files without rewriting them:</p>
-            <div class="snippet"><pre><code>semi-cli to-ossie databricks -i input/databricks -o sources/databricks --extract
-semi-cli to-ossie lakehouse -i input/lakehouse -o sources/lakehouse --extract
-semi-cli to-ossie microsoft -i input/powerbi -o sources/powerbi --extract
-semi-cli to-ossie ossie -i model.ossie.yaml -o sources/powerbi --extract</code></pre></div>
+            <div class="snippet">
+              <div class="bar row between">Convert Databricks into sources/databricks</div>
+              <pre><code>semi-cli to-ossie databricks -i input/databricks -o sources/databricks --extract</code></pre>
+            </div>
+            <div class="snippet">
+              <div class="bar row between">Convert Lakehouse into sources/lakehouse</div>
+              <pre><code>semi-cli to-ossie lakehouse -i input/lakehouse -o sources/lakehouse --extract</code></pre>
+            </div>
+            <div class="snippet">
+              <div class="bar row between">Convert Power BI into sources/powerbi</div>
+              <pre><code>semi-cli to-ossie microsoft -i input/powerbi -o sources/powerbi --extract</code></pre>
+            </div>
+            <div class="snippet">
+              <div class="bar row between">Copy an existing Ossie document</div>
+              <pre><code>semi-cli to-ossie ossie -i model.ossie.yaml -o sources/powerbi --extract</code></pre>
+            </div>
             <p>If the Lakehouse or Unity Catalog converter is not loaded, <code>to-ossie</code> exits <code>2</code> and names the <code>--local</code> load path. <code>to-ossie ossie</code> copies documents that are already Ossie YAML and does not call an external converter. See <a href="#ontology-workflow">the ontology workflow</a>.</p>
           </details>
           <details id="from-ossie">
@@ -798,26 +817,156 @@ invalid key 'descripton' (did you mean 'description'?)</code></pre>
           </details>
           <details id="ontology">
             <summary><b>ontology</b><span>Admin-only multi-platform audit &middot; unreleased 0.2.0</span></summary>
-            <div class="snippet"><pre><code>semi-cli ontology --help
-semi-cli ontology init --name EnterpriseOntology
-semi-cli ontology link --sources sources --apply
-semi-cli ontology sot init
-semi-cli ontology merge -i ontology/EnterpriseOntology.ontology.yaml --sot sot-rules.yaml
-semi-cli ontology audit -i enterprise/Enterprise.ossie.yaml --format md -o enterprise/audit-report.md
-semi-cli ontology validate ontology enterprise sources</code></pre></div>
             <p>Unreleased 0.2.0 adds this command group. It is admin-only: the operator is assumed to have full access to every platform. Permissions, RBAC, and security modeling are out of scope. Ontology documents use the upstream Apache Ossie root key <code>concepts</code>. Mapping files are named <code>&lt;platform&gt;-&lt;model&gt;.mapping.yaml</code> in lowercase so <code>sales</code> and <code>Sales</code> stay distinct on case-insensitive filesystems. Later steps read <code>sources/</code> and do not rewrite those files. See <a href="#ontology-workflow">the full workflow</a>.</p>
-            <ul>
-              <li><code>init --name NAME</code> writes a draft ontology, by default <code>ontology/NAME.ontology.yaml</code>.</li>
-              <li><code>add-concept</code>, <code>relate</code>, and <code>map</code> author concepts, relationships, and mapping documents by hand.</li>
-              <li><code>link --sources sources [--apply] [--min-confidence high|medium] [--dry-run] [--json]</code> matches datasets across <code>sources/&lt;platform&gt;/</code> strongest evidence first: physical source, normalized name, overlapping keys and fields, then relationships. <code>--apply</code> writes high-confidence concepts, mappings, and relationships. Lower-confidence matches go to <code>ontology/link-proposals.yaml</code>.</li>
-              <li><code>consolidate</code> gathers mapped copies for review. <code>check</code> lists gaps and disagreements.</li>
-              <li><code>set-truth --property PATTERN --source PLATFORM</code> overrides the Source-of-Truth platform for one property.</li>
-              <li><code>sot init</code>, <code>sot set --property PATTERN --source PLATFORM [--fallback PLATFORM ...]</code>, and <code>sot show [--concept NAME] [--json]</code> manage <code>sot-rules.yaml</code>. Precedence is <code>set-truth</code> override, exact property, per-concept rule, attribute default, then global default.</li>
-              <li><code>merge -i ontology/EnterpriseOntology.ontology.yaml --sot sot-rules.yaml [-o enterprise/Enterprise.ossie.yaml] [--strict] [--dry-run] [--json]</code> resolves properties by those rules and fallbacks, keeps expression dialects, and writes one Enterprise Ossie object with provenance in <code>OSSIE_KNOWLEDGE_CATALOG</code>.</li>
-              <li><code>audit -i enterprise/Enterprise.ossie.yaml [--format md|json] [-o enterprise/audit-report.md] [--strict] [--json]</code> writes Markdown and JSON reports. Statuses are <code>aligned</code>, <code>resolved_by_sot</code>, <code>fallback_used</code>, <code>unresolved</code>, <code>sot_missing</code>, <code>drift</code>, and <code>unmapped</code>.</li>
-              <li><code>validate ontology enterprise sources</code> checks ontology, mapping, and semantic-model files.</li>
-            </ul>
-            <p>Use <code>semi-cli ontology SUBCOMMAND --help</code> for exact flags. Preview writing commands with <code>--dry-run</code>. Ask before <code>--apply</code>, <code>--force</code>, or replacing files.</p>
+            <p>Open a subcommand below for two copyable examples. Use <code>semi-cli ontology SUBCOMMAND --help</code> for exact flags. Preview writing commands with <code>--dry-run</code>. Ask before <code>--apply</code>, <code>--force</code>, or replacing files.</p>
+            <div class="snippet">
+              <div class="bar row between">List ontology subcommands</div>
+              <pre><code>semi-cli ontology --help</code></pre>
+            </div>
+            <div class="ontology-commands">
+              <details id="ontology-init">
+                <summary><b>init</b><span>Create a draft ontology file</span></summary>
+                <p class="example-note">Writes the draft ontology file with root key <code>concepts</code>.</p>
+                <div class="snippet">
+                  <div class="bar row between">Create EnterpriseOntology</div>
+                  <pre><code>semi-cli ontology init --name EnterpriseOntology</code></pre>
+                </div>
+                <div class="snippet">
+                  <div class="bar row between">Preview the draft without writing</div>
+                  <pre><code>semi-cli ontology init --name EnterpriseOntology --description "Enterprise concepts for sales catalogs." --dry-run --json</code></pre>
+                </div>
+              </details>
+              <details id="ontology-add-concept">
+                <summary><b>add-concept</b><span>Add one concept to an ontology</span></summary>
+                <div class="snippet">
+                  <div class="bar row between">Add an entity type</div>
+                  <pre><code>semi-cli ontology add-concept -i ontology/EnterpriseOntology.ontology.yaml --name "Dim Customer" --type EntityType --description "A customer as the business knows them."</code></pre>
+                </div>
+                <div class="snippet">
+                  <div class="bar row between">Preview a value type</div>
+                  <pre><code>semi-cli ontology add-concept -i ontology/EnterpriseOntology.ontology.yaml --name CustomerName --type ValueType --extends String --dry-run</code></pre>
+                </div>
+              </details>
+              <details id="ontology-relate">
+                <summary><b>relate</b><span>Add a relationship on a concept</span></summary>
+                <div class="snippet">
+                  <div class="bar row between">Relate Dim Customer to CustomerName</div>
+                  <pre><code>semi-cli ontology relate -i ontology/EnterpriseOntology.ontology.yaml --from "Dim Customer" --name name --to CustomerName --multiplicity ManyToOne --verbalizes "{Dim Customer} has name {CustomerName}"</code></pre>
+                </div>
+                <div class="snippet">
+                  <div class="bar row between">Preview the relationship as JSON</div>
+                  <pre><code>semi-cli ontology relate -i ontology/EnterpriseOntology.ontology.yaml --from "Dim Customer" --name id --to CustomerId --multiplicity OneToOne --verbalizes "{Dim Customer} is identified by {CustomerId}" --dry-run --json</code></pre>
+                </div>
+              </details>
+              <details id="ontology-map">
+                <summary><b>map</b><span>Map one catalog document onto the ontology</span></summary>
+                <p class="example-note">Writes a lowercase mapping file such as <code>ontology/mappings/powerbi-sales.mapping.yaml</code>.</p>
+                <div class="snippet">
+                  <div class="bar row between">Map the Power BI Sales catalog</div>
+                  <pre><code>semi-cli ontology map -i sources/powerbi/Sales.ossie.yaml --ontology ontology/EnterpriseOntology.ontology.yaml --catalog powerbi --bind "Dim Customer=Dim Customer" --expression "Dim Customer=Dim Customer.Customer Key" --field "Dim Customer.name=Dim Customer.Customer Name"</code></pre>
+                </div>
+                <div class="snippet">
+                  <div class="bar row between">Preview the Databricks gold mapping</div>
+                  <pre><code>semi-cli ontology map -i sources/databricks/gold.ossie.yaml --ontology ontology/EnterpriseOntology.ontology.yaml --catalog databricks --bind "Dim Customer=dim_customer" --expression "Dim Customer=dim_customer.customer_id" --field "Dim Customer.name=dim_customer.customer_name" --dry-run --json</code></pre>
+                </div>
+              </details>
+              <details id="ontology-link">
+                <summary><b>link</b><span>Discover and apply cross-platform concept links</span></summary>
+                <p class="example-note">Matches strongest evidence first. <code>--apply</code> writes high-confidence concepts, mappings, and relationships. Lower-confidence matches go to <code>ontology/link-proposals.yaml</code>.</p>
+                <div class="snippet">
+                  <div class="bar row between">Apply high-confidence links</div>
+                  <pre><code>semi-cli ontology link --sources sources --apply</code></pre>
+                </div>
+                <div class="snippet">
+                  <div class="bar row between">Preview medium-confidence matches as JSON</div>
+                  <pre><code>semi-cli ontology link --sources sources --min-confidence medium --dry-run --json</code></pre>
+                </div>
+              </details>
+              <details id="ontology-consolidate">
+                <summary><b>consolidate</b><span>Gather mapped copies for review</span></summary>
+                <div class="snippet">
+                  <div class="bar row between">Gather copies of Dim Customer</div>
+                  <pre><code>semi-cli ontology consolidate -i ontology/EnterpriseOntology.ontology.yaml --concept "Dim Customer" --sources sources</code></pre>
+                </div>
+                <div class="snippet">
+                  <div class="bar row between">Gather every concept as JSON</div>
+                  <pre><code>semi-cli ontology consolidate -i ontology/EnterpriseOntology.ontology.yaml --all --sources sources --json</code></pre>
+                </div>
+              </details>
+              <details id="ontology-check">
+                <summary><b>check</b><span>List gaps and disagreements</span></summary>
+                <div class="snippet">
+                  <div class="bar row between">Check Dim Customer across sources</div>
+                  <pre><code>semi-cli ontology check -i ontology/EnterpriseOntology.ontology.yaml --concept "Dim Customer" --sources sources</code></pre>
+                </div>
+                <div class="snippet">
+                  <div class="bar row between">Fail on warnings and print JSON</div>
+                  <pre><code>semi-cli ontology check -i ontology/EnterpriseOntology.ontology.yaml --sources sources --strict --json</code></pre>
+                </div>
+              </details>
+              <details id="ontology-set-truth">
+                <summary><b>set-truth</b><span>Override the SoT platform for one property</span></summary>
+                <div class="snippet">
+                  <div class="bar row between">Prefer Power BI for descriptions</div>
+                  <pre><code>semi-cli ontology set-truth --property "*.description" --source powerbi</code></pre>
+                </div>
+                <div class="snippet">
+                  <div class="bar row between">Preview a dataset description override</div>
+                  <pre><code>semi-cli ontology set-truth --property "*.dataset.description" --source databricks --dry-run --json</code></pre>
+                </div>
+              </details>
+              <details id="ontology-sot">
+                <summary><b>sot</b><span>Manage sot-rules.yaml</span></summary>
+                <p class="example-note">Precedence is <code>set-truth</code> override, exact property, per-concept rule, attribute default, then global default.</p>
+                <div class="snippet">
+                  <div class="bar row between">Write a starter rules file</div>
+                  <pre><code>semi-cli ontology sot init</code></pre>
+                </div>
+                <div class="snippet">
+                  <div class="bar row between">Set a rule with a fallback platform</div>
+                  <pre><code>semi-cli ontology sot set --property "*.description" --source powerbi --fallback databricks</code></pre>
+                </div>
+                <div class="snippet">
+                  <div class="bar row between">Show effective rules for one concept</div>
+                  <pre><code>semi-cli ontology sot show --concept "Dim Customer" --json</code></pre>
+                </div>
+              </details>
+              <details id="ontology-merge">
+                <summary><b>merge</b><span>Merge linked catalogs into one Enterprise Ossie object</span></summary>
+                <p class="example-note">Resolves properties by SoT rules, keeps expression dialects, and records provenance in <code>OSSIE_KNOWLEDGE_CATALOG</code>.</p>
+                <div class="snippet">
+                  <div class="bar row between">Write enterprise/Enterprise.ossie.yaml</div>
+                  <pre><code>semi-cli ontology merge -i ontology/EnterpriseOntology.ontology.yaml --sot sot-rules.yaml -o enterprise/Enterprise.ossie.yaml</code></pre>
+                </div>
+                <div class="snippet">
+                  <div class="bar row between">Preview a strict merge as JSON</div>
+                  <pre><code>semi-cli ontology merge -i ontology/EnterpriseOntology.ontology.yaml --sot sot-rules.yaml --strict --dry-run --json</code></pre>
+                </div>
+              </details>
+              <details id="ontology-audit">
+                <summary><b>audit</b><span>Write a side-by-side drift and conflict report</span></summary>
+                <p class="example-note">Statuses are <code>aligned</code>, <code>resolved_by_sot</code>, <code>fallback_used</code>, <code>unresolved</code>, <code>sot_missing</code>, <code>drift</code>, and <code>unmapped</code>.</p>
+                <div class="snippet">
+                  <div class="bar row between">Write a Markdown audit report</div>
+                  <pre><code>semi-cli ontology audit -i enterprise/Enterprise.ossie.yaml --format md -o enterprise/audit-report.md</code></pre>
+                </div>
+                <div class="snippet">
+                  <div class="bar row between">Print a strict JSON audit</div>
+                  <pre><code>semi-cli ontology audit -i enterprise/Enterprise.ossie.yaml --format json --strict --json</code></pre>
+                </div>
+              </details>
+              <details id="ontology-validate">
+                <summary><b>validate</b><span>Check ontology, mapping, and Ossie files</span></summary>
+                <div class="snippet">
+                  <div class="bar row between">Validate ontology, enterprise, and sources</div>
+                  <pre><code>semi-cli ontology validate ontology enterprise sources</code></pre>
+                </div>
+                <div class="snippet">
+                  <div class="bar row between">Validate the same folders as JSON</div>
+                  <pre><code>semi-cli ontology validate ontology enterprise sources --json</code></pre>
+                </div>
+              </details>
+            </div>
           </details>
           <details id="license">
             <summary><b>license</b><span>Print the full MIT license</span></summary>
@@ -890,28 +1039,58 @@ semi-cli to-ossie microsoft -i models -o out --strict --extract</code></pre></di
         <div>
           <h3 id="ontology-sources">Convert each platform into sources/</h3>
           <p>Keep vendor inputs unchanged. Write each catalog into its own folder. Later ontology commands read <code>sources/</code> and never rewrite those files. <code>--extract</code> replaces an earlier extraction, so ask before rerunning it on a folder that already has edits.</p>
-          <div class="snippet"><pre><code>semi-cli to-ossie databricks -i input/databricks -o sources/databricks --extract
-semi-cli to-ossie lakehouse -i input/lakehouse -o sources/lakehouse --extract
-semi-cli to-ossie microsoft -i input/powerbi -o sources/powerbi --extract
-semi-cli to-ossie ossie -i model.ossie.yaml -o sources/powerbi --extract</code></pre></div>
+          <div class="snippet">
+            <div class="bar row between">Databricks catalog</div>
+            <pre><code>semi-cli to-ossie databricks -i input/databricks -o sources/databricks --extract</code></pre>
+          </div>
+          <div class="snippet">
+            <div class="bar row between">Lakehouse catalog</div>
+            <pre><code>semi-cli to-ossie lakehouse -i input/lakehouse -o sources/lakehouse --extract</code></pre>
+          </div>
+          <div class="snippet">
+            <div class="bar row between">Power BI catalog</div>
+            <pre><code>semi-cli to-ossie microsoft -i input/powerbi -o sources/powerbi --extract</code></pre>
+          </div>
+          <div class="snippet">
+            <div class="bar row between">Existing Ossie YAML</div>
+            <pre><code>semi-cli to-ossie ossie -i model.ossie.yaml -o sources/powerbi --extract</code></pre>
+          </div>
           <p>If <code>lakehouse</code> or <code>unity-catalog</code> is not loaded, <code>to-ossie</code> exits <code>2</code> and names the <code>--local</code> load path. Use <code>to-ossie ossie</code> when the document is already Ossie YAML.</p>
           <h3 id="ontology-init-link">Create the ontology and link matches</h3>
-          <p><code>ontology init</code> writes a draft with the upstream root key <code>concepts</code>. <code>ontology link --apply</code> matches datasets strongest evidence first and writes high-confidence concepts, mappings, and relationships. Review <code>ontology/link-proposals.yaml</code> for lower-confidence matches. Mapping files use lowercase <code>&lt;platform&gt;-&lt;model&gt;.mapping.yaml</code> names.</p>
-          <div class="snippet"><pre><code>semi-cli ontology init --name EnterpriseOntology
-semi-cli ontology link --sources sources --apply
-semi-cli ontology link --sources sources --dry-run --json</code></pre></div>
+          <p><code>ontology init</code> writes a draft with the upstream root key <code>concepts</code>. <code>ontology link --apply</code> matches datasets strongest evidence first and writes high-confidence concepts, mappings, and relationships. Review <code>ontology/link-proposals.yaml</code> for lower-confidence matches. Mapping files use lowercase <code>&lt;platform&gt;-&lt;model&gt;.mapping.yaml</code> names. More examples are under <a href="#ontology-init"><code>init</code></a> and <a href="#ontology-link"><code>link</code></a>.</p>
+          <div class="snippet">
+            <div class="bar row between">Create the draft ontology</div>
+            <pre><code>semi-cli ontology init --name EnterpriseOntology</code></pre>
+          </div>
+          <div class="snippet">
+            <div class="bar row between">Apply high-confidence links</div>
+            <pre><code>semi-cli ontology link --sources sources --apply</code></pre>
+          </div>
           <p>Use <code>add-concept</code>, <code>relate</code>, and <code>map</code> to author items by hand. Use <code>consolidate</code> and <code>check</code> to gather copies and list disagreements.</p>
           <h3 id="ontology-sot-merge">Set Source-of-Truth rules and merge</h3>
           <p><code>ontology sot</code> writes <code>sot-rules.yaml</code>. <code>set-truth</code> can override one property. Merge resolves each property by that precedence, keeps expression dialects, and writes one Enterprise Ossie object with provenance in <code>OSSIE_KNOWLEDGE_CATALOG</code>.</p>
-          <div class="snippet"><pre><code>semi-cli ontology sot init
-semi-cli ontology sot set --property "*.description" --source powerbi --fallback databricks
-semi-cli ontology sot show --json
-semi-cli ontology set-truth --property "*.description" --source powerbi
-semi-cli ontology merge -i ontology/EnterpriseOntology.ontology.yaml --sot sot-rules.yaml -o enterprise/Enterprise.ossie.yaml</code></pre></div>
+          <div class="snippet">
+            <div class="bar row between">Create sot-rules.yaml</div>
+            <pre><code>semi-cli ontology sot init</code></pre>
+          </div>
+          <div class="snippet">
+            <div class="bar row between">Prefer Power BI descriptions, then Databricks</div>
+            <pre><code>semi-cli ontology sot set --property "*.description" --source powerbi --fallback databricks</code></pre>
+          </div>
+          <div class="snippet">
+            <div class="bar row between">Merge one Enterprise Ossie object</div>
+            <pre><code>semi-cli ontology merge -i ontology/EnterpriseOntology.ontology.yaml --sot sot-rules.yaml -o enterprise/Enterprise.ossie.yaml</code></pre>
+          </div>
           <h3 id="ontology-audit-validate">Audit and validate</h3>
           <p><code>ontology audit</code> writes Markdown and JSON reports. Statuses are <code>aligned</code>, <code>resolved_by_sot</code>, <code>fallback_used</code>, <code>unresolved</code>, <code>sot_missing</code>, <code>drift</code>, and <code>unmapped</code>. Finish with <code>ontology validate</code>.</p>
-          <div class="snippet"><pre><code>semi-cli ontology audit -i enterprise/Enterprise.ossie.yaml --format md -o enterprise/audit-report.md
-semi-cli ontology validate ontology enterprise sources</code></pre></div>
+          <div class="snippet">
+            <div class="bar row between">Write the Markdown audit report</div>
+            <pre><code>semi-cli ontology audit -i enterprise/Enterprise.ossie.yaml --format md -o enterprise/audit-report.md</code></pre>
+          </div>
+          <div class="snippet">
+            <div class="bar row between">Validate ontology, enterprise, and sources</div>
+            <pre><code>semi-cli ontology validate ontology enterprise sources</code></pre>
+          </div>
           <p>Read the audit report before treating the Enterprise object as aligned. Schema validity does not mean the platform catalogs agree.</p>
         </div>
       </div>
@@ -1079,11 +1258,21 @@ semi-cli ontology validate ontology enterprise sources</code></pre></div>
     const search = document.querySelector(".search input");
     const commands = Array.from(document.querySelectorAll(".commands details"));
     search.parentElement.hidden = false;
+    function commandText(command, query) {
+      const content = query.startsWith("-") ? command : command.querySelector("summary");
+      return (content && content.textContent || "").toLowerCase();
+    }
     function filterCommands() {
       const query = search.value.trim().toLowerCase();
       for (const command of commands) {
-        const content = query.startsWith("-") ? command : command.querySelector("summary");
-        command.hidden = !content.textContent.toLowerCase().includes(query);
+        const nested = Array.from(command.querySelectorAll(":scope details"));
+        const selfMatch = !query || commandText(command, query).includes(query);
+        const nestedMatch = nested.some(child => commandText(child, query).includes(query));
+        command.hidden = !(selfMatch || nestedMatch);
+        if (query && nestedMatch) command.open = true;
+        for (const child of nested) {
+          child.hidden = Boolean(query) && !selfMatch && !commandText(child, query).includes(query);
+        }
       }
       document.querySelector("#empty").hidden = commands.some(command => !command.hidden);
     }
@@ -1093,7 +1282,11 @@ semi-cli ontology validate ontology enterprise sources</code></pre></div>
       if (target) {
         search.value = "";
         filterCommands();
-        target.open = true;
+        let node = target;
+        while (node) {
+          if (node.tagName === "DETAILS") node.open = true;
+          node = node.parentElement;
+        }
         target.scrollIntoView();
       }
     }
