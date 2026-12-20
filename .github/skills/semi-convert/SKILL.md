@@ -28,6 +28,14 @@ To test unreleased code from the repository root, use
    PBIP or TMDL folders need a full load with the .NET 10 SDK. Microsoft
    conversion handles semantic models, **not report visuals**. `databricks`
    requires a compatible Metric View converter exposing `import`/`export`.
+   0.2.0 also accepts `lakehouse`, `unity-catalog`, and `ossie`.
+   `lakehouse` takes a Fabric lakehouse connection file, DESCRIBE export, or
+   Ossie YAML. `unity-catalog` takes a Unity Catalog OSS export folder or
+   `bundle.json`. If either converter is not loaded, `to-ossie` exits `2` and
+   names the `--local` load path. `to-ossie ossie` copies documents that are
+   already Ossie YAML and does not call an external converter. For a
+   multi-platform audit, write each catalog to `sources/<platform>/` and do
+   not rewrite those files later.
 4. Choose one direction below. Use new destinations and quote paths. Only
    pass documented converter options after `--`. Never drop or force-reinstall
    a converter, or replace existing work, without permission.

@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>semi-cli | Apache Ossie Semantic Model CLI</title>
-  <meta name="description" content="Convert Power BI, dbt, Cube, Omni, Databricks, and Snowflake semantic models with semi-cli, an independent CLI for Apache Ossie (incubating) YAML.">
+  <meta name="description" content="Convert Power BI, dbt, Cube, Omni, Databricks, Lakehouse, Unity Catalog, and Snowflake semantic models with semi-cli, an independent CLI for Apache Ossie (incubating) YAML. 0.2.0 adds an admin-only ontology audit workflow.">
   <link rel="canonical" href="https://semi-cli.tips/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SEMI-CLI">
   <meta property="og:url" content="https://semi-cli.tips/">
   <meta property="og:title" content="semi-cli | Apache Ossie Semantic Model CLI">
-  <meta property="og:description" content="Convert Power BI, dbt, Cube, Omni, Databricks, and Snowflake semantic models with semi-cli, an independent CLI for Apache Ossie (incubating) YAML.">
+  <meta property="og:description" content="Convert Power BI, dbt, Cube, Omni, Databricks, Lakehouse, Unity Catalog, and Snowflake semantic models with semi-cli, an independent CLI for Apache Ossie (incubating) YAML. 0.2.0 adds an admin-only ontology audit workflow.">
   <meta property="og:image" content="https://semi-cli.tips/og-image.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
   <meta property="og:image:alt" content="semi-cli computer bot mascot turning a database into YAML, with the tagline Semantic models. One CLI.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="semi-cli | Apache Ossie Semantic Model CLI">
-  <meta name="twitter:description" content="Convert Power BI, dbt, Cube, Omni, Databricks, and Snowflake semantic models with semi-cli, an independent CLI for Apache Ossie (incubating) YAML.">
+  <meta name="twitter:description" content="Convert Power BI, dbt, Cube, Omni, Databricks, Lakehouse, Unity Catalog, and Snowflake semantic models with semi-cli, an independent CLI for Apache Ossie (incubating) YAML. 0.2.0 adds an admin-only ontology audit workflow.">
   <meta name="twitter:image" content="https://semi-cli.tips/og-image.png">
   <meta name="twitter:image:alt" content="semi-cli computer bot mascot turning a database into YAML, with the tagline Semantic models. One CLI.">
   <link rel="alternate" type="text/markdown" title="Agent instructions" href="AGENTS.md">
@@ -37,7 +37,7 @@
           "ossie-cli"
         ],
         "url": "https://semi-cli.tips/",
-        "description": "Convert Power BI, dbt, Cube, Omni, Databricks, and Snowflake semantic models with semi-cli, an independent CLI for Apache Ossie (incubating) YAML."
+        "description": "Convert Power BI, dbt, Cube, Omni, Databricks, Lakehouse, Unity Catalog, and Snowflake semantic models with semi-cli, an independent CLI for Apache Ossie (incubating) YAML. 0.2.0 adds an admin-only ontology audit workflow."
       },
       {
         "@type": "SoftwareApplication",
@@ -49,13 +49,13 @@
         ],
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Windows, macOS, Linux",
-        "softwareVersion": "0.1.6",
+        "softwareVersion": "0.2.0",
         "url": "https://semi-cli.tips/",
         "downloadUrl": "https://pypi.org/project/semi-cli/",
         "installUrl": "https://pypi.org/project/semi-cli/",
         "license": "https://semi-cli.tips/LICENSE",
         "codeRepository": "https://github.com/MikeCarlo/semi-cli-community",
-        "description": "Convert Power BI, dbt, Cube, Omni, Databricks, and Snowflake semantic models with semi-cli, an independent CLI for Apache Ossie (incubating) YAML.",
+        "description": "Convert Power BI, dbt, Cube, Omni, Databricks, Lakehouse, Unity Catalog, and Snowflake semantic models with semi-cli, an independent CLI for Apache Ossie (incubating) YAML. 0.2.0 adds an admin-only ontology audit workflow.",
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -95,7 +95,7 @@
             "name": "Which BI and semantic model platforms does semi-cli support?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "For importing into Apache Ossie YAML (semi-cli to-ossie), semi-cli supports Microsoft Power BI (.bim, .pbip, .SemanticModel, and TMDL folders), dbt (semantic_manifest.json), Cube, Omni, and Databricks Metric Views. For exporting from Apache Ossie YAML (semi-cli from-ossie), it supports Snowflake Cortex Analyst YAML and Databricks Metric Views. Run semi-cli list --json to check direction support for each converter."
+              "text": "For importing into Apache Ossie YAML (semi-cli to-ossie), semi-cli supports Microsoft Power BI (.bim, .pbip, .SemanticModel, and TMDL folders), dbt (semantic_manifest.json), Cube, Omni, and Databricks Metric Views. 0.2.0 also registers lakehouse and unity-catalog import adapters and a built-in to-ossie ossie passthrough for documents that are already Ossie YAML. For exporting from Apache Ossie YAML (semi-cli from-ossie), it supports Snowflake Cortex Analyst YAML and Databricks Metric Views. Run semi-cli list --json to check direction support for each converter."
             }
           },
           {
@@ -104,6 +104,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Install Python 3.11.4 or newer and pipx on Windows, macOS, or Linux, then run pipx install semi-cli. No source checkout, GitHub sign-in, or separate uv install is required. Load a converter with semi-cli load snowflake, validate a model with semi-cli validate -i orders.ossie.yaml, and export with semi-cli from-ossie snowflake -i orders.ossie.yaml -o out/orders.yml. Microsoft PBIP and TMDL imports also require the .NET 10 SDK."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does the semi-cli ontology command group do?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "semi-cli 0.2.0 adds an admin-only ontology command group for multi-platform audit. Convert each platform into sources/<platform>/, then run ontology init, ontology link --apply, ontology sot, ontology merge, ontology audit, and ontology validate. Ontology files use the Apache Ossie root key concepts. Permissions, RBAC, and security modeling are out of scope."
             }
           }
         ]
@@ -230,7 +238,8 @@
     nav { min-height: 80px; }
     .brand { color: var(--cp-text); font: bold 1.55rem var(--mono); letter-spacing: .04em; text-decoration: none; gap: 10px; flex: none; white-space: nowrap; }
     .brand .icon { padding: 6px; width: 36px; height: 34px; stroke-width: 2.4; border-radius: 8px; background: var(--cp-text); color: var(--cp-bg); }
-    .nav-links { gap: clamp(16px, 3vw, 40px); }
+    .nav-links { gap: clamp(12px, 2vw, 32px); }
+    .nav-links a { white-space: nowrap; }
     nav .plain-link, .nav-links a, footer a { color: var(--cp-text); font-weight: 600; font-size: .96rem; text-decoration: none; }
     nav .plain-link:hover, .nav-links a:hover, footer a:hover { color: var(--cp-accent); }
     .theme { display: grid; place-content: center; width: 40px; height: 40px; border-radius: .625rem; }
@@ -269,6 +278,8 @@
     #faq h3:not(:first-child) { margin-top: 28px; }
     #extract-workflow h3 { margin-bottom: 12px; scroll-margin-top: 16px; }
     #extract-workflow h3:not(:first-child) { margin-top: 40px; }
+    #ontology-workflow h3 { margin-bottom: 12px; scroll-margin-top: 16px; }
+    #ontology-workflow h3:not(:first-child) { margin-top: 40px; }
     p strong, li strong { color: var(--cp-text); }
     code, pre, kbd { font-family: var(--mono); }
     :not(pre) > code {
@@ -315,7 +326,15 @@
     .commands details:first-of-type { border-top: 1px solid var(--cp-border); }
     .commands details { padding: 0 4px; }
     .commands details[open] { padding-bottom: 24px; }
-    .commands .snippet { margin-top: 0; }
+    .commands .snippet { margin-block: 12px 0; }
+    .snippet + p, .snippet + ul { margin-top: 16px; }
+    .ontology-commands { margin-top: 20px; }
+    .ontology-commands details { padding: 0; }
+    .ontology-commands details[open] { padding-bottom: 16px; }
+    .ontology-commands summary { padding: 14px 0; }
+    .ontology-commands summary b { min-width: 9.5rem; font-size: 1rem; }
+    .ontology-commands .snippet { margin-block: 12px 0; }
+    .example-note { margin-top: 16px; }
     .commands p, .commands li { font-size: .96rem; }
     .commands ul { padding-left: 20px; margin: 12px 0 0; }
     .commands li + li { margin-top: 8px; }
@@ -372,7 +391,8 @@
     @media (max-width: 850px) {
       .wrap { width: min(90%, 680px); }
       nav { flex-wrap: wrap; padding: 16px 0; }
-      .nav-links { order: 3; width: 100%; justify-content: space-between; gap: 8px; }
+      .nav-links { order: 3; width: 100%; justify-content: flex-start; flex-wrap: wrap; gap: 10px 14px; }
+      .nav-links a { white-space: nowrap; }
       .hero { grid-template-columns: 1fr; gap: 28px; padding-block: 48px 32px; }
       h1 { font-size: clamp(2rem, 10vw, 4.45rem); }
       .hero-art { width: min(90%, 440px); margin: 0 auto; }
@@ -442,6 +462,7 @@
         <a href="#quickstart">Quickstart</a>
         <a href="#converters">Converters</a>
         <a href="#commands">Commands</a>
+        <a href="#ontology-workflow">Ontology</a>
         <a href="#agents">Agent skills</a>
         <a href="#faq">FAQ</a>
         <a href="#feedback">Feedback</a>
@@ -467,7 +488,7 @@
           <path fill="var(--cp-accent)" d="M3 11C72-2 244-3 298 8Q301 13 294 12C192 5 96 7 8 16Q0 17 3 11Z"/>
         </svg></span></h1>
         <p class="intro"><strong>SEMI-CLI</strong> (Semantic Interchange CLI) is an independent tool that runs <a href="https://ossie.apache.org/?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=hero-apache-ossie">Apache Ossie (incubating)</a> converters on your machine. Turn vendor models into shared YAML, check it against the spec, and export it to another platform.</p>
-        <p class="note tldr"><strong>TL;DR:</strong> Free, MIT-licensed CLI (<code>pipx install semi-cli</code>) for Windows, macOS, and Linux. Imports Power BI, dbt, Cube, Omni, and Databricks semantic models into Apache Ossie (incubating) YAML and exports to Snowflake and Databricks. Moves semantic metadata, not data rows. Formerly <code>ossie-cli</code>.</p>
+        <p class="note tldr"><strong>TL;DR:</strong> Free, MIT-licensed CLI (<code>pipx install semi-cli</code>) for Windows, macOS, and Linux. Imports Power BI, dbt, Cube, Omni, and Databricks semantic models into Apache Ossie (incubating) YAML and exports to Snowflake and Databricks. 0.2.0 adds Lakehouse and Unity Catalog imports, a <code>to-ossie ossie</code> passthrough, and an admin-only <code>ontology</code> audit workflow. Moves semantic metadata, not data rows. Formerly <code>ossie-cli</code>.</p>
         <div class="actions row">
           <a class="button" href="#quickstart">Get started <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
           <a class="button secondary" href="#commands"><svg class="icon" aria-hidden="true"><use href="#terminal"/></svg>Browse commands</a>
@@ -563,13 +584,25 @@
             <li id="step-install">
               <h3>Install the CLI</h3>
               <p>You'll need <a href="https://pipx.pypa.io/stable/?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=quickstart-pipx">pipx</a> and Python 3.11.4 or newer. The CLI installs uv automatically.</p>
-              <div class="snippet"><pre><code>pipx install semi-cli
-semi-cli --version</code></pre></div>
+              <div class="snippet">
+                <div class="bar row between">Install from PyPI</div>
+                <pre><code>pipx install semi-cli</code></pre>
+              </div>
+              <div class="snippet">
+                <div class="bar row between">Check the installed version</div>
+                <pre><code>semi-cli --version</code></pre>
+              </div>
               <p>On Windows, if <code>pipx</code> or <code>py</code> isn't recognized, see <a href="#troubleshooting">installation troubleshooting</a>.</p>
               <h4>Update an existing installation</h4>
               <p>For a CLI installed from PyPI with pipx, upgrade to the latest published version and check the version:</p>
-              <div class="snippet"><pre><code>pipx upgrade semi-cli
-semi-cli --version</code></pre></div>
+              <div class="snippet">
+                <div class="bar row between">Upgrade a pipx install</div>
+                <pre><code>pipx upgrade semi-cli</code></pre>
+              </div>
+              <div class="snippet">
+                <div class="bar row between">Confirm the upgraded version</div>
+                <pre><code>semi-cli --version</code></pre>
+              </div>
               <p>Updating the CLI does not update loaded converters. Run <code>semi-cli loaded --check-updates</code> to check for converter updates separately.</p>
             </li>
             <li id="step-sample">
@@ -577,19 +610,31 @@ semi-cli --version</code></pre></div>
               <p>Save <code>orders.ossie.yaml</code> in your working folder. <strong>Validate won't work without this file.</strong> Without it you'll see <code>error: orders.ossie.yaml does not exist</code>.</p>
               <a class="plain-link" href="orders.ossie.yaml" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Download orders.ossie.yaml</a>
               <p>Or download it from the terminal:</p>
-              <div class="snippet"><pre><code>curl -LO https://semi-cli.tips/orders.ossie.yaml</code></pre></div>
+              <div class="snippet">
+                <div class="bar row between">Download the sample model</div>
+                <pre><code>curl -LO https://semi-cli.tips/orders.ossie.yaml</code></pre>
+              </div>
             </li>
             <li id="step-validate">
               <h3>Load a converter, then validate</h3>
               <p>Run these in the folder that holds <code>orders.ossie.yaml</code>. Loading also fetches the Apache Ossie spec that validate needs.</p>
-              <div class="snippet"><pre><code>semi-cli load snowflake
-semi-cli validate -i orders.ossie.yaml</code></pre></div>
+              <div class="snippet">
+                <div class="bar row between">Load Snowflake and fetch the spec</div>
+                <pre><code>semi-cli load snowflake</code></pre>
+              </div>
+              <div class="snippet">
+                <div class="bar row between">Validate the sample model</div>
+                <pre><code>semi-cli validate -i orders.ossie.yaml</code></pre>
+              </div>
               <p class="result row"><svg class="icon" aria-hidden="true"><use href="#check"/></svg><span>Expected output: <code>PASSED: orders.ossie.yaml (0 error(s), 0 warning(s))</code></span></p>
             </li>
             <li id="step-export">
               <h3>Export to Snowflake (optional)</h3>
               <p>Convert the model to Snowflake Cortex Analyst YAML.</p>
-              <div class="snippet"><pre><code>semi-cli from-ossie snowflake -i orders.ossie.yaml -o out/orders.yml</code></pre></div>
+              <div class="snippet">
+                <div class="bar row between">Export to Snowflake Cortex Analyst YAML</div>
+                <pre><code>semi-cli from-ossie snowflake -i orders.ossie.yaml -o out/orders.yml</code></pre>
+              </div>
               <p class="result row"><svg class="icon" aria-hidden="true"><use href="#check"/></svg><span>Open <code>out/orders.yml</code>. You should see the <code>orders</code> table and <code>revenue</code> metric.</span></p>
             </li>
           </ol>
@@ -610,20 +655,47 @@ semi-cli validate -i orders.ossie.yaml</code></pre></div>
         <div>
           <h3>Python or pipx isn't recognized</h3>
           <p>Microsoft Store Python may provide <code>python</code> without the <code>py</code> launcher. Check the version and, if pipx is missing, install it with Python:</p>
-          <div class="snippet"><pre><code>python --version
-python -m pip install --user pipx
-python -m pipx ensurepath</code></pre></div>
+          <div class="snippet">
+            <div class="bar row between">Check the Python version</div>
+            <pre><code>python --version</code></pre>
+          </div>
+          <div class="snippet">
+            <div class="bar row between">Install pipx with Python</div>
+            <pre><code>python -m pip install --user pipx</code></pre>
+          </div>
+          <div class="snippet">
+            <div class="bar row between">Add pipx apps to PATH</div>
+            <pre><code>python -m pipx ensurepath</code></pre>
+          </div>
           <p>Python must be 3.11.4 or newer. If <code>python</code> isn't recognized, check its Windows app execution alias or install Python from <a href="https://www.python.org/downloads/?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=troubleshooting-python-org">python.org</a>. Close and reopen the terminal after <code>ensurepath</code> (restart VS Code too if using its terminal), then run <code>pipx install semi-cli</code>. If <code>semi-cli</code> isn't recognized afterward, run <code>python -m pipx ensurepath</code> and reopen the terminal again.</p>
           <h3>Microsoft Store Python: pipx installation fails</h3>
           <p>If pipx reports a missing project directory, missing virtual environment, or <code>failed to locate pyvenv.cfg</code>, Windows Store path redirection may be involved. Try a pipx home outside <code>AppData\Local</code> and the pip backend. This selects a separate pipx environment directory; existing pipx apps stay in their original location.</p>
           <p><strong>Command Prompt:</strong></p>
-          <div class="snippet"><pre><code>set "PIPX_HOME=%USERPROFILE%\.local\pipx"
-python -m pipx install semi-cli --backend pip
-semi-cli --version</code></pre></div>
+          <div class="snippet">
+            <div class="bar row between">Set a temporary pipx home</div>
+            <pre><code>set "PIPX_HOME=%USERPROFILE%\.local\pipx"</code></pre>
+          </div>
+          <div class="snippet">
+            <div class="bar row between">Install with the pip backend</div>
+            <pre><code>python -m pipx install semi-cli --backend pip</code></pre>
+          </div>
+          <div class="snippet">
+            <div class="bar row between">Check the installed version</div>
+            <pre><code>semi-cli --version</code></pre>
+          </div>
           <p><strong>PowerShell:</strong></p>
-          <div class="snippet"><pre><code>$env:PIPX_HOME = Join-Path $env:USERPROFILE ".local\pipx"
-python -m pipx install semi-cli --backend pip
-semi-cli --version</code></pre></div>
+          <div class="snippet">
+            <div class="bar row between">Set a temporary pipx home</div>
+            <pre><code>$env:PIPX_HOME = Join-Path $env:USERPROFILE ".local\pipx"</code></pre>
+          </div>
+          <div class="snippet">
+            <div class="bar row between">Install with the pip backend</div>
+            <pre><code>python -m pipx install semi-cli --backend pip</code></pre>
+          </div>
+          <div class="snippet">
+            <div class="bar row between">Check the installed version</div>
+            <pre><code>semi-cli --version</code></pre>
+          </div>
           <p>If the install succeeds but <code>semi-cli</code> isn't recognized, run <code>python -m pipx ensurepath</code> and reopen the terminal. The <code>PIPX_HOME</code> setting above lasts only for the current terminal. To use the same pipx home for future installs, upgrades and uninstalls, set your user-level <code>PIPX_HOME</code> in Windows Environment Variables to the full path of your profile's <code>.local\pipx</code> folder, for example <code>C:\Users\YourName\.local\pipx</code>, then reopen the terminal. This replaces any existing user-level <code>PIPX_HOME</code>; check it first if you already use pipx.</p>
           <p>If installation still fails, inspect the log path printed by pipx. Microsoft Store Python may redirect a log under <code>AppData\Local</code> into its package's <code>LocalCache\Local</code> folder. Include the error and your Python and pipx versions when asking for help, but remove credentials and private URLs first.</p>
         </div>
@@ -648,15 +720,22 @@ semi-cli --version</code></pre></div>
               <tr><th scope="row">omni</th><td>Import</td><td>Omni model folder</td></tr>
               <tr><th scope="row">snowflake</th><td>Export</td><td>Cortex Analyst semantic model YAML</td></tr>
               <tr><th scope="row">databricks</th><td>Both*</td><td>Metric View YAML with a top-level <code>source</code></td></tr>
+              <tr><th scope="row">lakehouse</th><td>Import**</td><td>Fabric lakehouse connection file, DESCRIBE export, or Ossie YAML</td></tr>
+              <tr><th scope="row">unity-catalog</th><td>Import**</td><td>Unity Catalog OSS export folder or <code>bundle.json</code></td></tr>
+              <tr><th scope="row">ossie</th><td>Import</td><td>Documents that are already Ossie YAML; copied with no converter</td></tr>
             </tbody>
           </table>
           <p class="result">* Check the converter revision. The Databricks adapter expects <code>import</code> and <code>export</code> verbs, which not all upstream versions provide.</p>
+          <p class="result">** 0.2.0. If <code>lakehouse</code> or <code>unity-catalog</code> is not loaded, <code>to-ossie</code> exits <code>2</code> and names the <code>--local</code> load path, for example <code>semi-cli load lakehouse --local PATH</code>. <code>to-ossie ossie</code> needs no converter.</p>
           <details id="converter-versions">
             <summary>Versions, shared spec and workspace paths</summary>
             <p><code>load</code> keeps versions side by side under <code>cli/converters</code>. The newest upstream commit is the default, then a local registration, then a fork. Use <code>name@version</code> from <a href="#loaded">loaded</a> for a specific copy.</p>
             <p>The upstream repo pins an Ossie revision. Loading another revision can update the shared spec for all converters. If a valid model fails export, compare its <code>version</code> with the exporter's supported spec before changing the YAML.</p>
             <p>The workspace is the closest parent with <code>semi-cli.toml</code> or <code>cli/converters</code>, starting in the current directory. Override the converter location <strong>after</strong> any command except <code>extract</code>.</p>
-            <div class="snippet"><pre><code>semi-cli loaded --converters-dir "my workspace/cli/converters"</code></pre></div>
+            <div class="snippet">
+              <div class="bar row between">Read versions from a custom converters folder</div>
+              <pre><code>semi-cli loaded --converters-dir "my workspace/cli/converters"</code></pre>
+            </div>
           </details>
         </div>
       </div>
@@ -667,22 +746,37 @@ semi-cli --version</code></pre></div>
           <div class="label row"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Reference</div>
           <h2 id="command-title">Commands</h2>
           <p>Choose a command for examples and options. Paths are relative to your work folder, where you saved <code>orders.ossie.yaml</code> from the Quickstart. Replace example inputs with your own files. Use <code>-i</code> for <code>--input</code> and <code>-o</code> for <code>--output</code>.</p>
-          <p>To split one model into item files, see <a href="#extract-workflow">Split a model into files</a>.</p>
+          <p>To split one model into item files, see <a href="#extract-workflow">Split a model into files</a>. For the 0.2.0 admin-only audit, see <a href="#ontology-workflow">Link platforms with ontology</a>.</p>
           <label class="search row" hidden>
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
             <input type="search" aria-label="Filter commands and flags" placeholder="Find a command or flag">
           </label>
-          <div class="snippet"><pre><code>semi-cli --help
-semi-cli --version
-semi-cli validate -h</code></pre></div>
+          <div class="snippet">
+            <div class="bar row between">Show top-level help</div>
+            <pre><code>semi-cli --help</code></pre>
+          </div>
+          <div class="snippet">
+            <div class="bar row between">Print the installed version</div>
+            <pre><code>semi-cli --version</code></pre>
+          </div>
+          <div class="snippet">
+            <div class="bar row between">Show help for one command</div>
+            <pre><code>semi-cli validate -h</code></pre>
+          </div>
           <p class="result">Use <code>-h</code> or <code>--help</code> on any command. <code>-v</code> is short for <code>--version</code>.</p>
           <p>Use <code>semi-cli microsoft --help</code> (or <code>-h</code>) to see a loaded converter's import or export options. Specify <code>name@version</code> to select a loaded version, or add <code>--converters-dir PATH</code> to select its workspace. Converter-specific options go after <code>--</code> on <code>to-ossie</code> or <code>from-ossie</code>.</p>
         </div>
         <div class="commands">
           <details id="list" open>
             <summary><b>list</b><span>Discover available converters</span></summary>
-            <div class="snippet"><pre><code>semi-cli list
-semi-cli list --refresh --json</code></pre></div>
+            <div class="snippet">
+              <div class="bar row between">List converters and local versions</div>
+              <pre><code>semi-cli list</code></pre>
+            </div>
+            <div class="snippet">
+              <div class="bar row between">Refresh the index and print JSON</div>
+              <pre><code>semi-cli list --refresh --json</code></pre>
+            </div>
             <p><code>list</code> combines the converter index from the configured GitHub repository and ref with versions loaded in your workspace. It does not install or run converters. The GitHub index is cached for one hour; <code>--refresh</code> checks GitHub immediately. If GitHub rate-limits that check, a matching cached index is shown with a warning when available.</p>
             <ul>
               <li><strong>NAME:</strong> The converter name to use in commands, such as <code>semi-cli load cube</code>. Locally loaded converters can appear even if they are not in the upstream index.</li>
@@ -705,77 +799,325 @@ semi-cli list --refresh --json</code></pre></div>
           </details>
           <details id="load">
             <summary><b>load</b><span>Install a converter or register local code</span></summary>
-            <div class="snippet"><pre><code>semi-cli load dbt
-semi-cli load microsoft --no-tom
-semi-cli load snowflake --ref main</code></pre></div>
+            <div class="snippet">
+              <div class="bar row between">Load the dbt converter</div>
+              <pre><code>semi-cli load dbt</code></pre>
+            </div>
+            <div class="snippet">
+              <div class="bar row between">Load Microsoft for BIM-only imports</div>
+              <pre><code>semi-cli load microsoft --no-tom</code></pre>
+            </div>
+            <div class="snippet">
+              <div class="bar row between">Load a specific upstream revision</div>
+              <pre><code>semi-cli load snowflake --ref main</code></pre>
+            </div>
+            <div class="snippet">
+              <div class="bar row between">Register a local converter in place</div>
+              <pre><code>semi-cli load snowflake_table --local cli/converters/snowflake_table</code></pre>
+            </div>
             <p>Load only the converters you need. The CLI fetches the selected upstream project, its pinned Ossie checkout and dependencies. <code>--ref</code> accepts a branch, tag or commit. <code>--force</code> reinstalls that revision.</p>
             <p>Use <code>--no-tom</code> for BIM-only Microsoft imports. For PBIP or TMDL, install the <a href="https://dotnet.microsoft.com/download/dotnet/10.0?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=load-dotnet-10">.NET 10 SDK</a> and run <code>semi-cli load microsoft</code> without it.</p>
-            <div class="snippet"><pre><code>semi-cli load snowflake_table --local cli/converters/snowflake_table
-semi-cli to-ossie snowflake_table@local -i input/marts -o out</code></pre></div>
-            <p><code>--local</code> replaces <code>--ref</code>. It runs <code>uv sync</code> in a Python project with a known adapter and a console script, without copying its source or fetching the spec. Keep the source outside managed version folders.</p>
+            <p><code>--local</code> replaces <code>--ref</code>. It runs <code>uv sync</code> in a Python project with a known adapter and a console script, without copying its source or fetching the spec. Keep the source outside managed version folders. 0.2.0 uses this path for <code>lakehouse</code> and <code>unity-catalog</code> when those converters are not already loaded.</p>
           </details>
           <details id="loaded">
             <summary><b>loaded</b><span>See local versions and defaults</span></summary>
-            <div class="snippet"><pre><code>semi-cli loaded
-semi-cli loaded --check-updates</code></pre></div>
+            <div class="snippet">
+              <div class="bar row between">Show locally loaded versions</div>
+              <pre><code>semi-cli loaded</code></pre>
+            </div>
+            <div class="snippet">
+              <div class="bar row between">Compare defaults with GitHub</div>
+              <pre><code>semi-cli loaded --check-updates</code></pre>
+            </div>
             <p>Read version IDs, load dates, forks and default selections. <code>--check-updates</code> also compares defaults with GitHub; it doesn't install changes.</p>
           </details>
           <details id="to-ossie">
             <summary><b>to-ossie</b><span>Import vendor models &middot; alias: run</span></summary>
-            <div class="snippet"><pre><code>semi-cli load dbt
-semi-cli to-ossie dbt -i shop/target/semantic_manifest.json -o out --dry-run
-semi-cli run dbt -i shop/target/semantic_manifest.json -o out --no-overwrite</code></pre></div>
-            <p>Give <code>-i</code> a model or model folder and <code>-o</code> an output <strong>folder</strong>. Defaults are <code>input/</code> and <code>output/</code>. Here you get <code>out/shop.ossie.yaml</code> and <code>out/shop.report.txt</code> with converter messages and validation findings.</p>
-            <div class="snippet"><pre><code>semi-cli to-ossie --converter microsoft -i "Sales Model.bim" -o out --strict -- --translate-dax</code></pre></div>
+            <div class="snippet">
+              <div class="bar row between">Preview a dbt import</div>
+              <pre><code>semi-cli to-ossie dbt -i shop/target/semantic_manifest.json -o out --dry-run</code></pre>
+            </div>
+            <div class="snippet">
+              <div class="bar row between">Import with the run alias and skip existing files</div>
+              <pre><code>semi-cli run dbt -i shop/target/semantic_manifest.json -o out --no-overwrite</code></pre>
+            </div>
+            <div class="snippet">
+              <div class="bar row between">Fail a lossy Microsoft import and pass converter flags</div>
+              <pre><code>semi-cli to-ossie --converter microsoft -i "Sales Model.bim" -o out --strict -- --translate-dax</code></pre>
+            </div>
+            <div class="snippet">
+              <div class="bar row between">Import a locally registered converter</div>
+              <pre><code>semi-cli to-ossie snowflake_table@local -i input/marts -o out</code></pre>
+            </div>
+            <p>Give <code>-i</code> a model or model folder and <code>-o</code> an output <strong>folder</strong>. Defaults are <code>input/</code> and <code>output/</code>. Here you get <code>out/shop.ossie.yaml</code> and <code>out/shop.report.txt</code> with converter messages and validation findings. Load the converter first with <a href="#load"><code>load</code></a>.</p>
             <ul>
               <li><code>--dry-run</code> previews the commands. <code>--no-overwrite</code> skips existing files. <code>--converter</code> replaces the positional name.</li>
               <li><code>--strict</code> fails lossy Microsoft imports. Everything after <code>--</code> goes to the converter.</li>
               <li><strong><code>--extract</code> replaces previous extractions</strong>, including hand edits. <code>--no-validate</code> skips the default spec check.</li>
             </ul>
             <p><code>--extract</code> keeps the extracted folder and report instead of the full YAML beside the folder. Its root YAML is still needed for <code>compile</code>. With <code>--extract --no-overwrite</code>, an existing extracted folder is skipped. Validation findings point to extracted item files when available; the check can be skipped or unavailable. See <a href="#extract-with-converters">convert and split in one step</a>.</p>
+            <p>0.2.0 adds <code>lakehouse</code>, <code>unity-catalog</code>, and the built-in <code>ossie</code> passthrough. Write each platform into its own <code>sources/&lt;platform&gt;/</code> folder so later ontology steps can read those files without rewriting them:</p>
+            <div class="snippet">
+              <div class="bar row between">Convert Databricks into sources/databricks</div>
+              <pre><code>semi-cli to-ossie databricks -i input/databricks -o sources/databricks --extract</code></pre>
+            </div>
+            <div class="snippet">
+              <div class="bar row between">Convert Lakehouse into sources/lakehouse</div>
+              <pre><code>semi-cli to-ossie lakehouse -i input/lakehouse -o sources/lakehouse --extract</code></pre>
+            </div>
+            <div class="snippet">
+              <div class="bar row between">Convert Power BI into sources/powerbi</div>
+              <pre><code>semi-cli to-ossie microsoft -i input/powerbi -o sources/powerbi --extract</code></pre>
+            </div>
+            <div class="snippet">
+              <div class="bar row between">Copy an existing Ossie document</div>
+              <pre><code>semi-cli to-ossie ossie -i model.ossie.yaml -o sources/powerbi --extract</code></pre>
+            </div>
+            <p>If the Lakehouse or Unity Catalog converter is not loaded, <code>to-ossie</code> exits <code>2</code> and names the <code>--local</code> load path. <code>to-ossie ossie</code> copies documents that are already Ossie YAML and does not call an external converter. See <a href="#ontology-workflow">the ontology workflow</a>.</p>
           </details>
           <details id="from-ossie">
             <summary><b>from-ossie</b><span>Export to a vendor file &middot; alias: export</span></summary>
-            <div class="snippet"><pre><code>semi-cli load snowflake
-semi-cli from-ossie snowflake -i orders.ossie.yaml -o out/orders.yml
-semi-cli export snowflake -i orders.ossie.yaml -o out/another.yml</code></pre></div>
+            <div class="snippet">
+              <div class="bar row between">Export to Snowflake Cortex Analyst YAML</div>
+              <pre><code>semi-cli from-ossie snowflake -i orders.ossie.yaml -o out/orders.yml</code></pre>
+            </div>
+            <div class="snippet">
+              <div class="bar row between">Export with the export alias to a new file</div>
+              <pre><code>semi-cli export snowflake -i orders.ossie.yaml -o out/another.yml</code></pre>
+            </div>
             <p>Both paths are required: one compiled Ossie document in, one vendor <strong>file</strong> out. Parent folders are created. Choose a new file and validate the input first. Pass exporter-specific arguments after <code>--</code>.</p>
           </details>
           <details id="extract">
             <summary><b>extract</b><span>Split a model into editable files</span></summary>
-            <div class="snippet"><pre><code>semi-cli extract -i orders.ossie.yaml -o work/orders
-semi-cli extract orders.ossie.yaml
-semi-cli extract orders.ossie.yaml --force</code></pre></div>
+            <div class="snippet">
+              <div class="bar row between">Extract into a named folder</div>
+              <pre><code>semi-cli extract -i orders.ossie.yaml -o work/orders</code></pre>
+            </div>
+            <div class="snippet">
+              <div class="bar row between">Pass the model as a positional path</div>
+              <pre><code>semi-cli extract orders.ossie.yaml</code></pre>
+            </div>
+            <div class="snippet">
+              <div class="bar row between">Replace an earlier extraction</div>
+              <pre><code>semi-cli extract orders.ossie.yaml --force</code></pre>
+            </div>
             <p>Open <code>work/orders/metrics/revenue.yaml</code> to edit just the metric. The root file keeps item order. Datasets, relationships, metrics and nonportable extensions split into separate files when present.</p>
             <p>The file can be positional instead of <code>-i</code>. Omit <code>-o</code> to create a sibling folder named after the model. <code>--force</code> replaces an earlier extraction. Extraction does not run spec validation. See the <a href="#split-files">folder layout and edit loop</a>.</p>
           </details>
           <details id="compile">
             <summary><b>compile</b><span>Rebuild a single Ossie document</span></summary>
-            <div class="snippet"><pre><code>semi-cli compile work/orders -o out/orders.ossie.yaml
-semi-cli validate -i out/orders.ossie.yaml</code></pre></div>
+            <div class="snippet">
+              <div class="bar row between">Compile an extracted folder to a new file</div>
+              <pre><code>semi-cli compile work/orders -o out/orders.ossie.yaml</code></pre>
+            </div>
+            <div class="snippet">
+              <div class="bar row between">Pass the folder with --input</div>
+              <pre><code>semi-cli compile -i work/orders -o out/orders.ossie.yaml</code></pre>
+            </div>
+            <div class="snippet">
+              <div class="bar row between">Write the file and skip the spec check</div>
+              <pre><code>semi-cli compile -i work/orders -o out/orders.ossie.yaml --no-validate</code></pre>
+            </div>
             <p>Pass the extracted folder positionally or with <code>-i</code> / <code>--input</code>. The default target is the root filename beside the folder. Unlisted section files are added and reported. Use <code>--force</code> only to replace an existing file. The <a href="#extract-workflow">split-files guide</a> shows how that folder is produced.</p>
-            <p>Using the input option:</p>
-            <div class="snippet"><pre><code>semi-cli compile -i work/orders -o out/orders.ossie.yaml</code></pre></div>
             <p>The CLI writes before it checks the model. Diagnostics point to the source item files. <code>--no-validate</code> skips the check. For both compile and import, a missing spec or uv can leave an unchecked file with a warning.</p>
           </details>
           <details id="validate">
             <summary><b>validate</b><span>Check the spec and locate errors</span></summary>
-            <div class="snippet"><pre><code>semi-cli validate orders.ossie.yaml
-semi-cli validate -i work/orders --format json
-semi-cli validate -i out -o reports --format json --strict</code></pre></div>
+            <div class="snippet">
+              <div class="bar row between">Validate one Ossie document</div>
+              <pre><code>semi-cli validate orders.ossie.yaml</code></pre>
+            </div>
+            <div class="snippet">
+              <div class="bar row between">Validate an extracted folder as JSON</div>
+              <pre><code>semi-cli validate -i work/orders --format json</code></pre>
+            </div>
+            <div class="snippet">
+              <div class="bar row between">Write strict JSON reports for a folder of models</div>
+              <pre><code>semi-cli validate -i out -o reports --format json --strict</code></pre>
+            </div>
             <p>Use a file, extracted folder or tree of <code>*.ossie.yaml</code> documents. The spec validator checks YAML syntax, duplicate keys, schema, references and SQL. A misspelled key can produce a suggestion like this:</p>
-            <pre><code>orders.ossie.yaml:3:1: error: [Schema]
+            <div class="snippet">
+              <div class="bar row between">Example diagnostic</div>
+              <pre><code>orders.ossie.yaml:3:1: error: [Schema]
 invalid key 'descripton' (did you mean 'description'?)</code></pre>
+            </div>
             <p>Semantic locations are best effort. <code>--strict</code> fails on warnings too. Without <code>-o</code>, <code>--format json</code> prints an array. With <code>-o</code>, the console stays readable and each document gets a <code>.validation.txt</code> (default) or <code>.validation.json</code> report.</p>
           </details>
           <details id="drop">
             <summary><b>drop</b><span>Remove all copies of one converter</span></summary>
             <p class="note"><strong>Destructive:</strong> check <code>loaded</code> and back up edits first. This removes every managed version and fork of that exact name. A local registration is removed, but its source project and virtual environment stay intact.</p>
-            <div class="snippet"><pre><code>semi-cli drop dbt</code></pre></div>
+            <div class="snippet">
+              <div class="bar row between">Remove every loaded copy of dbt</div>
+              <pre><code>semi-cli drop dbt</code></pre>
+            </div>
+            <div class="snippet">
+              <div class="bar row between">Drop a converter from a custom workspace</div>
+              <pre><code>semi-cli drop microsoft --converters-dir "my workspace/cli/converters"</code></pre>
+            </div>
+          </details>
+          <details id="ontology">
+            <summary><b>ontology</b><span>Admin-only multi-platform audit &middot; 0.2.0</span></summary>
+            <p>0.2.0 adds this command group. It is admin-only: the operator is assumed to have full access to every platform. Permissions, RBAC, and security modeling are out of scope. Ontology documents use the upstream Apache Ossie root key <code>concepts</code>. Mapping files are named <code>&lt;platform&gt;-&lt;model&gt;.mapping.yaml</code> in lowercase so <code>sales</code> and <code>Sales</code> stay distinct on case-insensitive filesystems. Later steps read <code>sources/</code> and do not rewrite those files. See <a href="#ontology-workflow">the full workflow</a>.</p>
+            <p>Open a subcommand below for two copyable examples. Use <code>semi-cli ontology SUBCOMMAND --help</code> for exact flags. Preview writing commands with <code>--dry-run</code>. Ask before <code>--apply</code>, <code>--force</code>, or replacing files.</p>
+            <div class="snippet">
+              <div class="bar row between">List ontology subcommands</div>
+              <pre><code>semi-cli ontology --help</code></pre>
+            </div>
+            <div class="ontology-commands">
+              <details id="ontology-init">
+                <summary><b>init</b><span>Create a draft ontology file</span></summary>
+                <p class="example-note">Writes the draft ontology file with root key <code>concepts</code>.</p>
+                <div class="snippet">
+                  <div class="bar row between">Create EnterpriseOntology</div>
+                  <pre><code>semi-cli ontology init --name EnterpriseOntology</code></pre>
+                </div>
+                <div class="snippet">
+                  <div class="bar row between">Preview the draft without writing</div>
+                  <pre><code>semi-cli ontology init --name EnterpriseOntology --description "Enterprise concepts for sales catalogs." --dry-run --json</code></pre>
+                </div>
+              </details>
+              <details id="ontology-add-concept">
+                <summary><b>add-concept</b><span>Add one concept to an ontology</span></summary>
+                <div class="snippet">
+                  <div class="bar row between">Add an entity type</div>
+                  <pre><code>semi-cli ontology add-concept -i ontology/EnterpriseOntology.ontology.yaml --name "Dim Customer" --type EntityType --description "A customer as the business knows them."</code></pre>
+                </div>
+                <div class="snippet">
+                  <div class="bar row between">Preview a value type</div>
+                  <pre><code>semi-cli ontology add-concept -i ontology/EnterpriseOntology.ontology.yaml --name CustomerName --type ValueType --extends String --dry-run</code></pre>
+                </div>
+              </details>
+              <details id="ontology-relate">
+                <summary><b>relate</b><span>Add a relationship on a concept</span></summary>
+                <div class="snippet">
+                  <div class="bar row between">Relate Dim Customer to CustomerName</div>
+                  <pre><code>semi-cli ontology relate -i ontology/EnterpriseOntology.ontology.yaml --from "Dim Customer" --name name --to CustomerName --multiplicity ManyToOne --verbalizes "{Dim Customer} has name {CustomerName}"</code></pre>
+                </div>
+                <div class="snippet">
+                  <div class="bar row between">Preview the relationship as JSON</div>
+                  <pre><code>semi-cli ontology relate -i ontology/EnterpriseOntology.ontology.yaml --from "Dim Customer" --name id --to CustomerId --multiplicity OneToOne --verbalizes "{Dim Customer} is identified by {CustomerId}" --dry-run --json</code></pre>
+                </div>
+              </details>
+              <details id="ontology-map">
+                <summary><b>map</b><span>Map one catalog document onto the ontology</span></summary>
+                <p class="example-note">Writes a lowercase mapping file such as <code>ontology/mappings/powerbi-sales.mapping.yaml</code>.</p>
+                <div class="snippet">
+                  <div class="bar row between">Map the Power BI Sales catalog</div>
+                  <pre><code>semi-cli ontology map -i sources/powerbi/Sales.ossie.yaml --ontology ontology/EnterpriseOntology.ontology.yaml --catalog powerbi --bind "Dim Customer=Dim Customer" --expression "Dim Customer=Dim Customer.Customer Key" --field "Dim Customer.name=Dim Customer.Customer Name"</code></pre>
+                </div>
+                <div class="snippet">
+                  <div class="bar row between">Preview the Databricks gold mapping</div>
+                  <pre><code>semi-cli ontology map -i sources/databricks/gold.ossie.yaml --ontology ontology/EnterpriseOntology.ontology.yaml --catalog databricks --bind "Dim Customer=dim_customer" --expression "Dim Customer=dim_customer.customer_id" --field "Dim Customer.name=dim_customer.customer_name" --dry-run --json</code></pre>
+                </div>
+              </details>
+              <details id="ontology-link">
+                <summary><b>link</b><span>Discover and apply cross-platform concept links</span></summary>
+                <p class="example-note">Matches strongest evidence first. <code>--apply</code> writes high-confidence concepts, mappings, and relationships. Lower-confidence matches go to <code>ontology/link-proposals.yaml</code>.</p>
+                <div class="snippet">
+                  <div class="bar row between">Apply high-confidence links</div>
+                  <pre><code>semi-cli ontology link --sources sources --apply</code></pre>
+                </div>
+                <div class="snippet">
+                  <div class="bar row between">Preview medium-confidence matches as JSON</div>
+                  <pre><code>semi-cli ontology link --sources sources --min-confidence medium --dry-run --json</code></pre>
+                </div>
+              </details>
+              <details id="ontology-consolidate">
+                <summary><b>consolidate</b><span>Gather mapped copies for review</span></summary>
+                <div class="snippet">
+                  <div class="bar row between">Gather copies of Dim Customer</div>
+                  <pre><code>semi-cli ontology consolidate -i ontology/EnterpriseOntology.ontology.yaml --concept "Dim Customer" --sources sources</code></pre>
+                </div>
+                <div class="snippet">
+                  <div class="bar row between">Gather every concept as JSON</div>
+                  <pre><code>semi-cli ontology consolidate -i ontology/EnterpriseOntology.ontology.yaml --all --sources sources --json</code></pre>
+                </div>
+              </details>
+              <details id="ontology-check">
+                <summary><b>check</b><span>List gaps and disagreements</span></summary>
+                <div class="snippet">
+                  <div class="bar row between">Check Dim Customer across sources</div>
+                  <pre><code>semi-cli ontology check -i ontology/EnterpriseOntology.ontology.yaml --concept "Dim Customer" --sources sources</code></pre>
+                </div>
+                <div class="snippet">
+                  <div class="bar row between">Fail on warnings and print JSON</div>
+                  <pre><code>semi-cli ontology check -i ontology/EnterpriseOntology.ontology.yaml --sources sources --strict --json</code></pre>
+                </div>
+              </details>
+              <details id="ontology-set-truth">
+                <summary><b>set-truth</b><span>Override the SoT platform for one property</span></summary>
+                <div class="snippet">
+                  <div class="bar row between">Prefer Power BI for descriptions</div>
+                  <pre><code>semi-cli ontology set-truth --property "*.description" --source powerbi</code></pre>
+                </div>
+                <div class="snippet">
+                  <div class="bar row between">Preview a dataset description override</div>
+                  <pre><code>semi-cli ontology set-truth --property "*.dataset.description" --source databricks --dry-run --json</code></pre>
+                </div>
+              </details>
+              <details id="ontology-sot">
+                <summary><b>sot</b><span>Manage sot-rules.yaml</span></summary>
+                <p class="example-note">Precedence is <code>set-truth</code> override, exact property, per-concept rule, attribute default, then global default.</p>
+                <div class="snippet">
+                  <div class="bar row between">Write a starter rules file</div>
+                  <pre><code>semi-cli ontology sot init</code></pre>
+                </div>
+                <div class="snippet">
+                  <div class="bar row between">Set a rule with a fallback platform</div>
+                  <pre><code>semi-cli ontology sot set --property "*.description" --source powerbi --fallback databricks</code></pre>
+                </div>
+                <div class="snippet">
+                  <div class="bar row between">Show effective rules for one concept</div>
+                  <pre><code>semi-cli ontology sot show --concept "Dim Customer" --json</code></pre>
+                </div>
+              </details>
+              <details id="ontology-merge">
+                <summary><b>merge</b><span>Merge linked catalogs into one Enterprise Ossie object</span></summary>
+                <p class="example-note">Resolves properties by SoT rules, keeps expression dialects, and records provenance in <code>OSSIE_KNOWLEDGE_CATALOG</code>.</p>
+                <div class="snippet">
+                  <div class="bar row between">Write enterprise/Enterprise.ossie.yaml</div>
+                  <pre><code>semi-cli ontology merge -i ontology/EnterpriseOntology.ontology.yaml --sot sot-rules.yaml -o enterprise/Enterprise.ossie.yaml</code></pre>
+                </div>
+                <div class="snippet">
+                  <div class="bar row between">Preview a strict merge as JSON</div>
+                  <pre><code>semi-cli ontology merge -i ontology/EnterpriseOntology.ontology.yaml --sot sot-rules.yaml --strict --dry-run --json</code></pre>
+                </div>
+              </details>
+              <details id="ontology-audit">
+                <summary><b>audit</b><span>Write a side-by-side drift and conflict report</span></summary>
+                <p class="example-note">Statuses are <code>aligned</code>, <code>resolved_by_sot</code>, <code>fallback_used</code>, <code>unresolved</code>, <code>sot_missing</code>, <code>drift</code>, and <code>unmapped</code>.</p>
+                <div class="snippet">
+                  <div class="bar row between">Write a Markdown audit report</div>
+                  <pre><code>semi-cli ontology audit -i enterprise/Enterprise.ossie.yaml --format md -o enterprise/audit-report.md</code></pre>
+                </div>
+                <div class="snippet">
+                  <div class="bar row between">Print a strict JSON audit</div>
+                  <pre><code>semi-cli ontology audit -i enterprise/Enterprise.ossie.yaml --format json --strict --json</code></pre>
+                </div>
+              </details>
+              <details id="ontology-validate">
+                <summary><b>validate</b><span>Check ontology, mapping, and Ossie files</span></summary>
+                <div class="snippet">
+                  <div class="bar row between">Validate ontology, enterprise, and sources</div>
+                  <pre><code>semi-cli ontology validate ontology enterprise sources</code></pre>
+                </div>
+                <div class="snippet">
+                  <div class="bar row between">Validate the same folders as JSON</div>
+                  <pre><code>semi-cli ontology validate ontology enterprise sources --json</code></pre>
+                </div>
+              </details>
+            </div>
           </details>
           <details id="license">
             <summary><b>license</b><span>Print the full MIT license</span></summary>
-            <div class="snippet"><pre><code>semi-cli license</code></pre></div>
+            <div class="snippet">
+              <div class="bar row between">Print the bundled MIT license</div>
+              <pre><code>semi-cli license</code></pre>
+            </div>
+            <div class="snippet">
+              <div class="bar row between">Show license command help</div>
+              <pre><code>semi-cli license --help</code></pre>
+            </div>
             <p>Prints the license bundled with the installed CLI. No converters or network access are needed.</p>
           </details>
           <p id="empty" role="status" hidden>No match. Try a command name, alias or flag such as <code>--strict</code>.</p>
@@ -793,9 +1135,18 @@ invalid key 'descripton' (did you mean 'description'?)</code></pre>
         <div>
           <h3 id="split-files">Extract one YAML file</h3>
           <p>Split the sample model with any of these commands:</p>
-          <div class="snippet"><pre><code>semi-cli extract -i orders.ossie.yaml -o work/orders
-semi-cli extract orders.ossie.yaml
-semi-cli extract orders.ossie.yaml --force</code></pre></div>
+          <div class="snippet">
+            <div class="bar row between">Extract into a named folder</div>
+            <pre><code>semi-cli extract -i orders.ossie.yaml -o work/orders</code></pre>
+          </div>
+          <div class="snippet">
+            <div class="bar row between">Pass the model as a positional path</div>
+            <pre><code>semi-cli extract orders.ossie.yaml</code></pre>
+          </div>
+          <div class="snippet">
+            <div class="bar row between">Replace an earlier extraction</div>
+            <pre><code>semi-cli extract orders.ossie.yaml --force</code></pre>
+          </div>
           <p>The first command writes <code>work/orders</code> and leaves <code>orders.ossie.yaml</code> in place. The second passes the file positionally. Omitting <code>-o</code> creates a sibling folder named after the model, here <code>orders/</code> next to the file. <code>--force</code> replaces an earlier extraction. If that folder already contains files, <code>extract</code> stops until you pass <code>--force</code>. Run <a href="#validate"><code>validate</code></a> when you want a spec check. <code>extract</code> only splits the file.</p>
           <p><code>orders/</code> and <code>work/orders/</code> use the same layout. A section is created only when the model has items in it. This sample writes <code>datasets/orders.yaml</code> and <code>metrics/revenue.yaml</code>.</p>
           <div class="snippet tree">
@@ -820,16 +1171,95 @@ metrics:
           </div>
           <p>Only top-level items are split. Fields and extensions stay inside each dataset file. A relationship or metric keeps its expression and other keys in its own file. A nonportable extension file is named from that item's <code>vendor_name</code>.</p>
           <p>Edit one item file, such as <code>work/orders/metrics/revenue.yaml</code>, then validate the folder. Each problem is reported as <code>file:line:column</code> in that item file:</p>
-          <div class="snippet"><pre><code>semi-cli validate -i work/orders</code></pre></div>
+          <div class="snippet">
+            <div class="bar row between">Validate the extracted folder</div>
+            <pre><code>semi-cli validate -i work/orders</code></pre>
+          </div>
           <p>When you need a single <code>.ossie.yaml</code> again, compile the folder to a new file:</p>
-          <div class="snippet"><pre><code>semi-cli compile work/orders -o out/orders.ossie.yaml</code></pre></div>
+          <div class="snippet">
+            <div class="bar row between">Compile the folder to a new file</div>
+            <pre><code>semi-cli compile work/orders -o out/orders.ossie.yaml</code></pre>
+          </div>
           <p><code>compile</code> reads the root lists and writes one document. Pass <code>-o</code> to choose that file. Other options are on <a href="#extract"><code>extract</code></a>, <a href="#validate"><code>validate</code></a>, and <a href="#compile"><code>compile</code></a>.</p>
           <h3 id="extract-with-converters">Convert and split in one step</h3>
           <p><code>to-ossie</code> writes one combined <code>.ossie.yaml</code> and a report for each model. Add <code>--extract</code> to convert and split in one command. It works with any <code>to-ossie</code> converter, and it combines with flags such as <code>--strict</code> and <code>--no-validate</code>:</p>
-          <div class="snippet"><pre><code>semi-cli to-ossie microsoft -i models -o out --extract
-semi-cli to-ossie microsoft -i models -o out --strict --extract</code></pre></div>
+          <div class="snippet">
+            <div class="bar row between">Convert and split in one step</div>
+            <pre><code>semi-cli to-ossie microsoft -i models -o out --extract</code></pre>
+          </div>
+          <div class="snippet">
+            <div class="bar row between">Fail a lossy import while extracting</div>
+            <pre><code>semi-cli to-ossie microsoft -i models -o out --strict --extract</code></pre>
+          </div>
           <p><code>--extract</code> keeps the extracted folder and the report. The combined YAML is removed after the split, and any earlier extraction in that folder is replaced, including item files you edited there. Spec validation still runs unless you pass <code>--no-validate</code>. A missing spec or uv can skip that check and print a warning. <code>--strict</code> still fails a lossy import when the converter supports it. With <code>--extract --no-overwrite</code>, an existing extracted folder is skipped.</p>
           <p>The folder uses the same layout as <a href="#split-files"><code>extract</code></a>, and its root file is what <a href="#compile"><code>compile</code></a> reads. Import flags are listed under <a href="#to-ossie"><code>to-ossie</code></a>.</p>
+        </div>
+      </div>
+    </section>
+    <section class="chapter tint" id="ontology-workflow" aria-labelledby="ontology-workflow-title">
+      <div class="wrap split">
+        <div class="sticky">
+          <div class="label row"><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Audit</div>
+          <h2 id="ontology-workflow-title">Link platforms with ontology</h2>
+          <p>0.2.0 can convert each platform into <code>sources/&lt;platform&gt;/</code>, link matching datasets through Apache Ossie concepts, apply Source-of-Truth rules, merge one Enterprise Ossie object, and write an audit report. This is an admin-only workflow. Permissions, RBAC, and security modeling are out of scope.</p>
+          <p>Command flags are listed under <a href="#ontology"><code>ontology</code></a>. Release notes are in the <a href="https://github.com/MikeCarlo/semi-cli-community/tree/main/releases/0.2.0?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=ontology-release-020">0.2.0 release notes</a>.</p>
+        </div>
+        <div>
+          <h3 id="ontology-sources">Convert each platform into sources/</h3>
+          <p>Keep vendor inputs unchanged. Write each catalog into its own folder. Later ontology commands read <code>sources/</code> and never rewrite those files. <code>--extract</code> replaces an earlier extraction, so ask before rerunning it on a folder that already has edits.</p>
+          <div class="snippet">
+            <div class="bar row between">Databricks catalog</div>
+            <pre><code>semi-cli to-ossie databricks -i input/databricks -o sources/databricks --extract</code></pre>
+          </div>
+          <div class="snippet">
+            <div class="bar row between">Lakehouse catalog</div>
+            <pre><code>semi-cli to-ossie lakehouse -i input/lakehouse -o sources/lakehouse --extract</code></pre>
+          </div>
+          <div class="snippet">
+            <div class="bar row between">Power BI catalog</div>
+            <pre><code>semi-cli to-ossie microsoft -i input/powerbi -o sources/powerbi --extract</code></pre>
+          </div>
+          <div class="snippet">
+            <div class="bar row between">Existing Ossie YAML</div>
+            <pre><code>semi-cli to-ossie ossie -i model.ossie.yaml -o sources/powerbi --extract</code></pre>
+          </div>
+          <p>If <code>lakehouse</code> or <code>unity-catalog</code> is not loaded, <code>to-ossie</code> exits <code>2</code> and names the <code>--local</code> load path. Use <code>to-ossie ossie</code> when the document is already Ossie YAML.</p>
+          <h3 id="ontology-init-link">Create the ontology and link matches</h3>
+          <p><code>ontology init</code> writes a draft with the upstream root key <code>concepts</code>. <code>ontology link --apply</code> matches datasets strongest evidence first and writes high-confidence concepts, mappings, and relationships. Review <code>ontology/link-proposals.yaml</code> for lower-confidence matches. Mapping files use lowercase <code>&lt;platform&gt;-&lt;model&gt;.mapping.yaml</code> names. More examples are under <a href="#ontology-init"><code>init</code></a> and <a href="#ontology-link"><code>link</code></a>.</p>
+          <div class="snippet">
+            <div class="bar row between">Create the draft ontology</div>
+            <pre><code>semi-cli ontology init --name EnterpriseOntology</code></pre>
+          </div>
+          <div class="snippet">
+            <div class="bar row between">Apply high-confidence links</div>
+            <pre><code>semi-cli ontology link --sources sources --apply</code></pre>
+          </div>
+          <p>Use <code>add-concept</code>, <code>relate</code>, and <code>map</code> to author items by hand. Use <code>consolidate</code> and <code>check</code> to gather copies and list disagreements.</p>
+          <h3 id="ontology-sot-merge">Set Source-of-Truth rules and merge</h3>
+          <p><code>ontology sot</code> writes <code>sot-rules.yaml</code>. <code>set-truth</code> can override one property. Merge resolves each property by that precedence, keeps expression dialects, and writes one Enterprise Ossie object with provenance in <code>OSSIE_KNOWLEDGE_CATALOG</code>.</p>
+          <div class="snippet">
+            <div class="bar row between">Create sot-rules.yaml</div>
+            <pre><code>semi-cli ontology sot init</code></pre>
+          </div>
+          <div class="snippet">
+            <div class="bar row between">Prefer Power BI descriptions, then Databricks</div>
+            <pre><code>semi-cli ontology sot set --property "*.description" --source powerbi --fallback databricks</code></pre>
+          </div>
+          <div class="snippet">
+            <div class="bar row between">Merge one Enterprise Ossie object</div>
+            <pre><code>semi-cli ontology merge -i ontology/EnterpriseOntology.ontology.yaml --sot sot-rules.yaml -o enterprise/Enterprise.ossie.yaml</code></pre>
+          </div>
+          <h3 id="ontology-audit-validate">Audit and validate</h3>
+          <p><code>ontology audit</code> writes Markdown and JSON reports. Statuses are <code>aligned</code>, <code>resolved_by_sot</code>, <code>fallback_used</code>, <code>unresolved</code>, <code>sot_missing</code>, <code>drift</code>, and <code>unmapped</code>. Finish with <code>ontology validate</code>.</p>
+          <div class="snippet">
+            <div class="bar row between">Write the Markdown audit report</div>
+            <pre><code>semi-cli ontology audit -i enterprise/Enterprise.ossie.yaml --format md -o enterprise/audit-report.md</code></pre>
+          </div>
+          <div class="snippet">
+            <div class="bar row between">Validate ontology, enterprise, and sources</div>
+            <pre><code>semi-cli ontology validate ontology enterprise sources</code></pre>
+          </div>
+          <p>Read the audit report before treating the Enterprise object as aligned. Schema validity does not mean the platform catalogs agree.</p>
         </div>
       </div>
     </section>
@@ -850,6 +1280,7 @@ semi-cli to-ossie microsoft -i models -o out --strict --extract</code></pre></di
             <li>Check <code>semi-cli loaded</code> and <code>semi-cli list --json</code>. Use <code>semi-cli load NAME</code> for a missing trusted converter and its spec. Check the supported direction and version.</li>
             <li>Import with <code>semi-cli to-ossie NAME -i INPUT -o DIR --dry-run</code>, then replace the preview flag with <code>--no-overwrite</code>. For edits, <code>extract</code> then <code>compile</code>. Export with <code>semi-cli from-ossie NAME -i YAML -o FILE</code>.</li>
             <li>Run <code>semi-cli validate -i YAML --format json</code> before export or handoff. Exit 0 means success, 1 failure, 2 usage error. Report warnings, paths and skipped checks. Ask before replacing files, using <code>--force</code> or <code>--extract</code>, or running <code>drop</code>.</li>
+            <li>0.2.0: for an admin-only multi-platform audit, convert each platform into <code>sources/&lt;platform&gt;/</code>, then run <code>ontology init</code>, <code>ontology link --apply</code>, <code>ontology sot</code>, <code>ontology merge</code>, <code>ontology audit</code>, and <code>ontology validate</code>. Do not rewrite <code>sources/</code>. Ontology files use the root key <code>concepts</code>.</li>
           </ol>
         </div>
         <div class="skills">
@@ -877,7 +1308,7 @@ semi-cli to-ossie microsoft -i models -o out --strict --extract</code></pre></di
         <div>
           <div class="label row"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>FAQ</div>
           <h2 id="faq-title">Frequently asked questions</h2>
-          <p>Quick answers on what <code>semi-cli</code> does, how it relates to Apache Ossie (incubating), the rename from <code>ossie-cli</code>, and supported platforms.</p>
+          <p>Quick answers on what <code>semi-cli</code> does, how it relates to Apache Ossie (incubating), the rename from <code>ossie-cli</code>, supported platforms, and the ontology audit workflow.</p>
           <p><a class="plain-link" href="llms.txt">Read llms.txt <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></p>
         </div>
         <div>
@@ -891,7 +1322,10 @@ semi-cli to-ossie microsoft -i models -o out --strict --extract</code></pre></di
           <p><code>semi-cli</code> was originally published as <code>ossie-cli</code> (through version 0.1.4). Starting with <a href="https://github.com/MikeCarlo/semi-cli-community/tree/main/releases/0.1.5?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=faq-release-015">version 0.1.5</a>, the package, CLI command, and Python module were renamed to <code>semi-cli</code> (Semantic Interchange CLI) for independent third-party branding aligned with Apache Software Foundation trademark policy. Existing <code>ossie-cli.tips</code> and <code>semi-cli.com</code> links redirect to <code>semi-cli.tips</code>.</p>
 
           <h3 id="faq-platforms">Which BI and semantic model platforms does semi-cli support?</h3>
-          <p>For importing into Apache Ossie YAML (<code>semi-cli to-ossie</code>), <code>semi-cli</code> supports Microsoft Power BI (<code>.bim</code>, <code>.pbip</code>, <code>.SemanticModel</code>, and TMDL folders), dbt (<code>semantic_manifest.json</code>), Cube, Omni, and Databricks Metric Views. For exporting from Apache Ossie YAML (<code>semi-cli from-ossie</code>), it supports Snowflake Cortex Analyst YAML and Databricks Metric Views. Run <code>semi-cli list --json</code> to check direction support for each converter.</p>
+          <p>For importing into Apache Ossie YAML (<code>semi-cli to-ossie</code>), <code>semi-cli</code> supports Microsoft Power BI (<code>.bim</code>, <code>.pbip</code>, <code>.SemanticModel</code>, and TMDL folders), dbt (<code>semantic_manifest.json</code>), Cube, Omni, and Databricks Metric Views. 0.2.0 also registers <code>lakehouse</code> and <code>unity-catalog</code> import adapters and a built-in <code>to-ossie ossie</code> passthrough for documents that are already Ossie YAML. For exporting from Apache Ossie YAML (<code>semi-cli from-ossie</code>), it supports Snowflake Cortex Analyst YAML and Databricks Metric Views. Run <code>semi-cli list --json</code> to check direction support for each converter.</p>
+
+          <h3 id="faq-ontology">What does the semi-cli ontology command group do?</h3>
+          <p><code>semi-cli</code> 0.2.0 adds an admin-only <code>ontology</code> command group for multi-platform audit. Convert each platform into <code>sources/&lt;platform&gt;/</code>, then run <code>ontology init</code>, <code>ontology link --apply</code>, <code>ontology sot</code>, <code>ontology merge</code>, <code>ontology audit</code>, and <code>ontology validate</code>. Ontology files use the Apache Ossie root key <code>concepts</code>. Permissions, RBAC, and security modeling are out of scope. See <a href="#ontology-workflow">Link platforms with ontology</a>.</p>
 
           <h3 id="faq-install">How do I install and run semi-cli?</h3>
           <p>Install Python 3.11.4 or newer and <a href="https://pipx.pypa.io/stable/?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=faq-pipx">pipx</a> on Windows, macOS, or Linux, then run <code>pipx install semi-cli</code>. No source checkout, GitHub sign-in, or separate <code>uv</code> install is required. Load a converter with <code>semi-cli load snowflake</code>, validate a model with <code>semi-cli validate -i orders.ossie.yaml</code>, and export with <code>semi-cli from-ossie snowflake -i orders.ossie.yaml -o out/orders.yml</code>. Microsoft PBIP and TMDL imports also require the .NET 10 SDK.</p>
@@ -992,11 +1426,21 @@ semi-cli to-ossie microsoft -i models -o out --strict --extract</code></pre></di
     const search = document.querySelector(".search input");
     const commands = Array.from(document.querySelectorAll(".commands details"));
     search.parentElement.hidden = false;
+    function commandText(command, query) {
+      const content = query.startsWith("-") ? command : command.querySelector("summary");
+      return (content && content.textContent || "").toLowerCase();
+    }
     function filterCommands() {
       const query = search.value.trim().toLowerCase();
       for (const command of commands) {
-        const content = query.startsWith("-") ? command : command.querySelector("summary");
-        command.hidden = !content.textContent.toLowerCase().includes(query);
+        const nested = Array.from(command.querySelectorAll(":scope details"));
+        const selfMatch = !query || commandText(command, query).includes(query);
+        const nestedMatch = nested.some(child => commandText(child, query).includes(query));
+        command.hidden = !(selfMatch || nestedMatch);
+        if (query && nestedMatch) command.open = true;
+        for (const child of nested) {
+          child.hidden = Boolean(query) && !selfMatch && !commandText(child, query).includes(query);
+        }
       }
       document.querySelector("#empty").hidden = commands.some(command => !command.hidden);
     }
@@ -1006,7 +1450,11 @@ semi-cli to-ossie microsoft -i models -o out --strict --extract</code></pre></di
       if (target) {
         search.value = "";
         filterCommands();
-        target.open = true;
+        let node = target;
+        while (node) {
+          if (node.tagName === "DETAILS") node.open = true;
+          node = node.parentElement;
+        }
         target.scrollIntoView();
       }
     }

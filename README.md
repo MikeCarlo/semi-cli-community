@@ -59,9 +59,20 @@ To upgrade an existing PyPI install, run `pipx upgrade semi-cli`.
 ## Converters and agent workflows
 
 - **Import adapters:** Microsoft, dbt, Cube, Omni, and Databricks.
-  **Export adapters:** Snowflake and Databricks. Run `semi-cli list --json`
-  to check direction support and `semi-cli loaded` to confirm local
-  versions. Adapter compatibility can vary with the upstream revision.
+  **Export adapters:** Snowflake and Databricks. 0.2.0 also
+  registers `lakehouse` and `unity-catalog` import adapters and a built-in
+  `to-ossie ossie` passthrough for documents that are already Ossie YAML.
+  If `lakehouse` or `unity-catalog` is not loaded, `to-ossie` exits `2` and
+  names the `--local` load path. Run `semi-cli list --json` to check
+  direction support and `semi-cli loaded` to confirm local versions.
+  Adapter compatibility can vary with the upstream revision.
+- **Ontology audit (0.2.0, admin-only):** Convert each platform
+  into `sources/<platform>/`, then run `ontology init`, `ontology link
+  --apply`, `ontology sot`, `ontology merge`, `ontology audit`, and
+  `ontology validate`. Ontology files use the root key `concepts`.
+  Permissions, RBAC, and security modeling are out of scope. See the
+  [ontology workflow](https://semi-cli.tips/#ontology-workflow) and the
+  [0.2.0 release notes](releases/0.2.0/README.md).
 - **Microsoft:** BIM imports can use `load microsoft --no-tom`. PBIP and
   TMDL imports need a full load and the .NET 10 SDK. Conversion handles
   semantic models, not report visuals.
