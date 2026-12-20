@@ -326,7 +326,8 @@
     .commands details:first-of-type { border-top: 1px solid var(--cp-border); }
     .commands details { padding: 0 4px; }
     .commands details[open] { padding-bottom: 24px; }
-    .commands .snippet { margin-top: 0; }
+    .commands .snippet { margin-block: 12px 0; }
+    .snippet + p, .snippet + ul { margin-top: 16px; }
     .ontology-commands { margin-top: 20px; }
     .ontology-commands details { padding: 0; }
     .ontology-commands details[open] { padding-bottom: 16px; }
@@ -583,13 +584,25 @@
             <li id="step-install">
               <h3>Install the CLI</h3>
               <p>You'll need <a href="https://pipx.pypa.io/stable/?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=quickstart-pipx">pipx</a> and Python 3.11.4 or newer. The CLI installs uv automatically.</p>
-              <div class="snippet"><pre><code>pipx install semi-cli
-semi-cli --version</code></pre></div>
+              <div class="snippet">
+                <div class="bar row between">Install from PyPI</div>
+                <pre><code>pipx install semi-cli</code></pre>
+              </div>
+              <div class="snippet">
+                <div class="bar row between">Check the installed version</div>
+                <pre><code>semi-cli --version</code></pre>
+              </div>
               <p>On Windows, if <code>pipx</code> or <code>py</code> isn't recognized, see <a href="#troubleshooting">installation troubleshooting</a>.</p>
               <h4>Update an existing installation</h4>
               <p>For a CLI installed from PyPI with pipx, upgrade to the latest published version and check the version:</p>
-              <div class="snippet"><pre><code>pipx upgrade semi-cli
-semi-cli --version</code></pre></div>
+              <div class="snippet">
+                <div class="bar row between">Upgrade a pipx install</div>
+                <pre><code>pipx upgrade semi-cli</code></pre>
+              </div>
+              <div class="snippet">
+                <div class="bar row between">Confirm the upgraded version</div>
+                <pre><code>semi-cli --version</code></pre>
+              </div>
               <p>Updating the CLI does not update loaded converters. Run <code>semi-cli loaded --check-updates</code> to check for converter updates separately.</p>
             </li>
             <li id="step-sample">
@@ -597,19 +610,31 @@ semi-cli --version</code></pre></div>
               <p>Save <code>orders.ossie.yaml</code> in your working folder. <strong>Validate won't work without this file.</strong> Without it you'll see <code>error: orders.ossie.yaml does not exist</code>.</p>
               <a class="plain-link" href="orders.ossie.yaml" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Download orders.ossie.yaml</a>
               <p>Or download it from the terminal:</p>
-              <div class="snippet"><pre><code>curl -LO https://semi-cli.tips/orders.ossie.yaml</code></pre></div>
+              <div class="snippet">
+                <div class="bar row between">Download the sample model</div>
+                <pre><code>curl -LO https://semi-cli.tips/orders.ossie.yaml</code></pre>
+              </div>
             </li>
             <li id="step-validate">
               <h3>Load a converter, then validate</h3>
               <p>Run these in the folder that holds <code>orders.ossie.yaml</code>. Loading also fetches the Apache Ossie spec that validate needs.</p>
-              <div class="snippet"><pre><code>semi-cli load snowflake
-semi-cli validate -i orders.ossie.yaml</code></pre></div>
+              <div class="snippet">
+                <div class="bar row between">Load Snowflake and fetch the spec</div>
+                <pre><code>semi-cli load snowflake</code></pre>
+              </div>
+              <div class="snippet">
+                <div class="bar row between">Validate the sample model</div>
+                <pre><code>semi-cli validate -i orders.ossie.yaml</code></pre>
+              </div>
               <p class="result row"><svg class="icon" aria-hidden="true"><use href="#check"/></svg><span>Expected output: <code>PASSED: orders.ossie.yaml (0 error(s), 0 warning(s))</code></span></p>
             </li>
             <li id="step-export">
               <h3>Export to Snowflake (optional)</h3>
               <p>Convert the model to Snowflake Cortex Analyst YAML.</p>
-              <div class="snippet"><pre><code>semi-cli from-ossie snowflake -i orders.ossie.yaml -o out/orders.yml</code></pre></div>
+              <div class="snippet">
+                <div class="bar row between">Export to Snowflake Cortex Analyst YAML</div>
+                <pre><code>semi-cli from-ossie snowflake -i orders.ossie.yaml -o out/orders.yml</code></pre>
+              </div>
               <p class="result row"><svg class="icon" aria-hidden="true"><use href="#check"/></svg><span>Open <code>out/orders.yml</code>. You should see the <code>orders</code> table and <code>revenue</code> metric.</span></p>
             </li>
           </ol>
@@ -630,20 +655,47 @@ semi-cli validate -i orders.ossie.yaml</code></pre></div>
         <div>
           <h3>Python or pipx isn't recognized</h3>
           <p>Microsoft Store Python may provide <code>python</code> without the <code>py</code> launcher. Check the version and, if pipx is missing, install it with Python:</p>
-          <div class="snippet"><pre><code>python --version
-python -m pip install --user pipx
-python -m pipx ensurepath</code></pre></div>
+          <div class="snippet">
+            <div class="bar row between">Check the Python version</div>
+            <pre><code>python --version</code></pre>
+          </div>
+          <div class="snippet">
+            <div class="bar row between">Install pipx with Python</div>
+            <pre><code>python -m pip install --user pipx</code></pre>
+          </div>
+          <div class="snippet">
+            <div class="bar row between">Add pipx apps to PATH</div>
+            <pre><code>python -m pipx ensurepath</code></pre>
+          </div>
           <p>Python must be 3.11.4 or newer. If <code>python</code> isn't recognized, check its Windows app execution alias or install Python from <a href="https://www.python.org/downloads/?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=troubleshooting-python-org">python.org</a>. Close and reopen the terminal after <code>ensurepath</code> (restart VS Code too if using its terminal), then run <code>pipx install semi-cli</code>. If <code>semi-cli</code> isn't recognized afterward, run <code>python -m pipx ensurepath</code> and reopen the terminal again.</p>
           <h3>Microsoft Store Python: pipx installation fails</h3>
           <p>If pipx reports a missing project directory, missing virtual environment, or <code>failed to locate pyvenv.cfg</code>, Windows Store path redirection may be involved. Try a pipx home outside <code>AppData\Local</code> and the pip backend. This selects a separate pipx environment directory; existing pipx apps stay in their original location.</p>
           <p><strong>Command Prompt:</strong></p>
-          <div class="snippet"><pre><code>set "PIPX_HOME=%USERPROFILE%\.local\pipx"
-python -m pipx install semi-cli --backend pip
-semi-cli --version</code></pre></div>
+          <div class="snippet">
+            <div class="bar row between">Set a temporary pipx home</div>
+            <pre><code>set "PIPX_HOME=%USERPROFILE%\.local\pipx"</code></pre>
+          </div>
+          <div class="snippet">
+            <div class="bar row between">Install with the pip backend</div>
+            <pre><code>python -m pipx install semi-cli --backend pip</code></pre>
+          </div>
+          <div class="snippet">
+            <div class="bar row between">Check the installed version</div>
+            <pre><code>semi-cli --version</code></pre>
+          </div>
           <p><strong>PowerShell:</strong></p>
-          <div class="snippet"><pre><code>$env:PIPX_HOME = Join-Path $env:USERPROFILE ".local\pipx"
-python -m pipx install semi-cli --backend pip
-semi-cli --version</code></pre></div>
+          <div class="snippet">
+            <div class="bar row between">Set a temporary pipx home</div>
+            <pre><code>$env:PIPX_HOME = Join-Path $env:USERPROFILE ".local\pipx"</code></pre>
+          </div>
+          <div class="snippet">
+            <div class="bar row between">Install with the pip backend</div>
+            <pre><code>python -m pipx install semi-cli --backend pip</code></pre>
+          </div>
+          <div class="snippet">
+            <div class="bar row between">Check the installed version</div>
+            <pre><code>semi-cli --version</code></pre>
+          </div>
           <p>If the install succeeds but <code>semi-cli</code> isn't recognized, run <code>python -m pipx ensurepath</code> and reopen the terminal. The <code>PIPX_HOME</code> setting above lasts only for the current terminal. To use the same pipx home for future installs, upgrades and uninstalls, set your user-level <code>PIPX_HOME</code> in Windows Environment Variables to the full path of your profile's <code>.local\pipx</code> folder, for example <code>C:\Users\YourName\.local\pipx</code>, then reopen the terminal. This replaces any existing user-level <code>PIPX_HOME</code>; check it first if you already use pipx.</p>
           <p>If installation still fails, inspect the log path printed by pipx. Microsoft Store Python may redirect a log under <code>AppData\Local</code> into its package's <code>LocalCache\Local</code> folder. Include the error and your Python and pipx versions when asking for help, but remove credentials and private URLs first.</p>
         </div>
@@ -680,7 +732,10 @@ semi-cli --version</code></pre></div>
             <p><code>load</code> keeps versions side by side under <code>cli/converters</code>. The newest upstream commit is the default, then a local registration, then a fork. Use <code>name@version</code> from <a href="#loaded">loaded</a> for a specific copy.</p>
             <p>The upstream repo pins an Ossie revision. Loading another revision can update the shared spec for all converters. If a valid model fails export, compare its <code>version</code> with the exporter's supported spec before changing the YAML.</p>
             <p>The workspace is the closest parent with <code>semi-cli.toml</code> or <code>cli/converters</code>, starting in the current directory. Override the converter location <strong>after</strong> any command except <code>extract</code>.</p>
-            <div class="snippet"><pre><code>semi-cli loaded --converters-dir "my workspace/cli/converters"</code></pre></div>
+            <div class="snippet">
+              <div class="bar row between">Read versions from a custom converters folder</div>
+              <pre><code>semi-cli loaded --converters-dir "my workspace/cli/converters"</code></pre>
+            </div>
           </details>
         </div>
       </div>
@@ -696,17 +751,32 @@ semi-cli --version</code></pre></div>
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
             <input type="search" aria-label="Filter commands and flags" placeholder="Find a command or flag">
           </label>
-          <div class="snippet"><pre><code>semi-cli --help
-semi-cli --version
-semi-cli validate -h</code></pre></div>
+          <div class="snippet">
+            <div class="bar row between">Show top-level help</div>
+            <pre><code>semi-cli --help</code></pre>
+          </div>
+          <div class="snippet">
+            <div class="bar row between">Print the installed version</div>
+            <pre><code>semi-cli --version</code></pre>
+          </div>
+          <div class="snippet">
+            <div class="bar row between">Show help for one command</div>
+            <pre><code>semi-cli validate -h</code></pre>
+          </div>
           <p class="result">Use <code>-h</code> or <code>--help</code> on any command. <code>-v</code> is short for <code>--version</code>.</p>
           <p>Use <code>semi-cli microsoft --help</code> (or <code>-h</code>) to see a loaded converter's import or export options. Specify <code>name@version</code> to select a loaded version, or add <code>--converters-dir PATH</code> to select its workspace. Converter-specific options go after <code>--</code> on <code>to-ossie</code> or <code>from-ossie</code>.</p>
         </div>
         <div class="commands">
           <details id="list" open>
             <summary><b>list</b><span>Discover available converters</span></summary>
-            <div class="snippet"><pre><code>semi-cli list
-semi-cli list --refresh --json</code></pre></div>
+            <div class="snippet">
+              <div class="bar row between">List converters and local versions</div>
+              <pre><code>semi-cli list</code></pre>
+            </div>
+            <div class="snippet">
+              <div class="bar row between">Refresh the index and print JSON</div>
+              <pre><code>semi-cli list --refresh --json</code></pre>
+            </div>
             <p><code>list</code> combines the converter index from the configured GitHub repository and ref with versions loaded in your workspace. It does not install or run converters. The GitHub index is cached for one hour; <code>--refresh</code> checks GitHub immediately. If GitHub rate-limits that check, a matching cached index is shown with a warning when available.</p>
             <ul>
               <li><strong>NAME:</strong> The converter name to use in commands, such as <code>semi-cli load cube</code>. Locally loaded converters can appear even if they are not in the upstream index.</li>
@@ -729,28 +799,57 @@ semi-cli list --refresh --json</code></pre></div>
           </details>
           <details id="load">
             <summary><b>load</b><span>Install a converter or register local code</span></summary>
-            <div class="snippet"><pre><code>semi-cli load dbt
-semi-cli load microsoft --no-tom
-semi-cli load snowflake --ref main</code></pre></div>
+            <div class="snippet">
+              <div class="bar row between">Load the dbt converter</div>
+              <pre><code>semi-cli load dbt</code></pre>
+            </div>
+            <div class="snippet">
+              <div class="bar row between">Load Microsoft for BIM-only imports</div>
+              <pre><code>semi-cli load microsoft --no-tom</code></pre>
+            </div>
+            <div class="snippet">
+              <div class="bar row between">Load a specific upstream revision</div>
+              <pre><code>semi-cli load snowflake --ref main</code></pre>
+            </div>
+            <div class="snippet">
+              <div class="bar row between">Register a local converter in place</div>
+              <pre><code>semi-cli load snowflake_table --local cli/converters/snowflake_table</code></pre>
+            </div>
             <p>Load only the converters you need. The CLI fetches the selected upstream project, its pinned Ossie checkout and dependencies. <code>--ref</code> accepts a branch, tag or commit. <code>--force</code> reinstalls that revision.</p>
             <p>Use <code>--no-tom</code> for BIM-only Microsoft imports. For PBIP or TMDL, install the <a href="https://dotnet.microsoft.com/download/dotnet/10.0?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=load-dotnet-10">.NET 10 SDK</a> and run <code>semi-cli load microsoft</code> without it.</p>
-            <div class="snippet"><pre><code>semi-cli load snowflake_table --local cli/converters/snowflake_table
-semi-cli to-ossie snowflake_table@local -i input/marts -o out</code></pre></div>
             <p><code>--local</code> replaces <code>--ref</code>. It runs <code>uv sync</code> in a Python project with a known adapter and a console script, without copying its source or fetching the spec. Keep the source outside managed version folders. Unreleased 0.2.0 uses this path for <code>lakehouse</code> and <code>unity-catalog</code> when those converters are not already loaded.</p>
           </details>
           <details id="loaded">
             <summary><b>loaded</b><span>See local versions and defaults</span></summary>
-            <div class="snippet"><pre><code>semi-cli loaded
-semi-cli loaded --check-updates</code></pre></div>
+            <div class="snippet">
+              <div class="bar row between">Show locally loaded versions</div>
+              <pre><code>semi-cli loaded</code></pre>
+            </div>
+            <div class="snippet">
+              <div class="bar row between">Compare defaults with GitHub</div>
+              <pre><code>semi-cli loaded --check-updates</code></pre>
+            </div>
             <p>Read version IDs, load dates, forks and default selections. <code>--check-updates</code> also compares defaults with GitHub; it doesn't install changes.</p>
           </details>
           <details id="to-ossie">
             <summary><b>to-ossie</b><span>Import vendor models &middot; alias: run</span></summary>
-            <div class="snippet"><pre><code>semi-cli load dbt
-semi-cli to-ossie dbt -i shop/target/semantic_manifest.json -o out --dry-run
-semi-cli run dbt -i shop/target/semantic_manifest.json -o out --no-overwrite</code></pre></div>
-            <p>Give <code>-i</code> a model or model folder and <code>-o</code> an output <strong>folder</strong>. Defaults are <code>input/</code> and <code>output/</code>. Here you get <code>out/shop.ossie.yaml</code> and <code>out/shop.report.txt</code> with converter messages and validation findings.</p>
-            <div class="snippet"><pre><code>semi-cli to-ossie --converter microsoft -i "Sales Model.bim" -o out --strict -- --translate-dax</code></pre></div>
+            <div class="snippet">
+              <div class="bar row between">Preview a dbt import</div>
+              <pre><code>semi-cli to-ossie dbt -i shop/target/semantic_manifest.json -o out --dry-run</code></pre>
+            </div>
+            <div class="snippet">
+              <div class="bar row between">Import with the run alias and skip existing files</div>
+              <pre><code>semi-cli run dbt -i shop/target/semantic_manifest.json -o out --no-overwrite</code></pre>
+            </div>
+            <div class="snippet">
+              <div class="bar row between">Fail a lossy Microsoft import and pass converter flags</div>
+              <pre><code>semi-cli to-ossie --converter microsoft -i "Sales Model.bim" -o out --strict -- --translate-dax</code></pre>
+            </div>
+            <div class="snippet">
+              <div class="bar row between">Import a locally registered converter</div>
+              <pre><code>semi-cli to-ossie snowflake_table@local -i input/marts -o out</code></pre>
+            </div>
+            <p>Give <code>-i</code> a model or model folder and <code>-o</code> an output <strong>folder</strong>. Defaults are <code>input/</code> and <code>output/</code>. Here you get <code>out/shop.ossie.yaml</code> and <code>out/shop.report.txt</code> with converter messages and validation findings. Load the converter first with <a href="#load"><code>load</code></a>.</p>
             <ul>
               <li><code>--dry-run</code> previews the commands. <code>--no-overwrite</code> skips existing files. <code>--converter</code> replaces the positional name.</li>
               <li><code>--strict</code> fails lossy Microsoft imports. Everything after <code>--</code> goes to the converter.</li>
@@ -778,42 +877,83 @@ semi-cli run dbt -i shop/target/semantic_manifest.json -o out --no-overwrite</co
           </details>
           <details id="from-ossie">
             <summary><b>from-ossie</b><span>Export to a vendor file &middot; alias: export</span></summary>
-            <div class="snippet"><pre><code>semi-cli load snowflake
-semi-cli from-ossie snowflake -i orders.ossie.yaml -o out/orders.yml
-semi-cli export snowflake -i orders.ossie.yaml -o out/another.yml</code></pre></div>
+            <div class="snippet">
+              <div class="bar row between">Export to Snowflake Cortex Analyst YAML</div>
+              <pre><code>semi-cli from-ossie snowflake -i orders.ossie.yaml -o out/orders.yml</code></pre>
+            </div>
+            <div class="snippet">
+              <div class="bar row between">Export with the export alias to a new file</div>
+              <pre><code>semi-cli export snowflake -i orders.ossie.yaml -o out/another.yml</code></pre>
+            </div>
             <p>Both paths are required: one compiled Ossie document in, one vendor <strong>file</strong> out. Parent folders are created. Choose a new file and validate the input first. Pass exporter-specific arguments after <code>--</code>.</p>
           </details>
           <details id="extract">
             <summary><b>extract</b><span>Split a model into editable files</span></summary>
-            <div class="snippet"><pre><code>semi-cli extract -i orders.ossie.yaml -o work/orders
-semi-cli extract orders.ossie.yaml
-semi-cli extract orders.ossie.yaml --force</code></pre></div>
+            <div class="snippet">
+              <div class="bar row between">Extract into a named folder</div>
+              <pre><code>semi-cli extract -i orders.ossie.yaml -o work/orders</code></pre>
+            </div>
+            <div class="snippet">
+              <div class="bar row between">Pass the model as a positional path</div>
+              <pre><code>semi-cli extract orders.ossie.yaml</code></pre>
+            </div>
+            <div class="snippet">
+              <div class="bar row between">Replace an earlier extraction</div>
+              <pre><code>semi-cli extract orders.ossie.yaml --force</code></pre>
+            </div>
             <p>Open <code>work/orders/metrics/revenue.yaml</code> to edit just the metric. The root file keeps item order. Datasets, relationships, metrics and nonportable extensions split into separate files when present.</p>
             <p>The file can be positional instead of <code>-i</code>. Omit <code>-o</code> to create a sibling folder named after the model. <code>--force</code> replaces an earlier extraction. Extraction does not run spec validation. See the <a href="#split-files">folder layout and edit loop</a>.</p>
           </details>
           <details id="compile">
             <summary><b>compile</b><span>Rebuild a single Ossie document</span></summary>
-            <div class="snippet"><pre><code>semi-cli compile work/orders -o out/orders.ossie.yaml
-semi-cli validate -i out/orders.ossie.yaml</code></pre></div>
+            <div class="snippet">
+              <div class="bar row between">Compile an extracted folder to a new file</div>
+              <pre><code>semi-cli compile work/orders -o out/orders.ossie.yaml</code></pre>
+            </div>
+            <div class="snippet">
+              <div class="bar row between">Pass the folder with --input</div>
+              <pre><code>semi-cli compile -i work/orders -o out/orders.ossie.yaml</code></pre>
+            </div>
+            <div class="snippet">
+              <div class="bar row between">Write the file and skip the spec check</div>
+              <pre><code>semi-cli compile -i work/orders -o out/orders.ossie.yaml --no-validate</code></pre>
+            </div>
             <p>Pass the extracted folder positionally or with <code>-i</code> / <code>--input</code>. The default target is the root filename beside the folder. Unlisted section files are added and reported. Use <code>--force</code> only to replace an existing file. The <a href="#extract-workflow">split-files guide</a> shows how that folder is produced.</p>
-            <p>Using the input option:</p>
-            <div class="snippet"><pre><code>semi-cli compile -i work/orders -o out/orders.ossie.yaml</code></pre></div>
             <p>The CLI writes before it checks the model. Diagnostics point to the source item files. <code>--no-validate</code> skips the check. For both compile and import, a missing spec or uv can leave an unchecked file with a warning.</p>
           </details>
           <details id="validate">
             <summary><b>validate</b><span>Check the spec and locate errors</span></summary>
-            <div class="snippet"><pre><code>semi-cli validate orders.ossie.yaml
-semi-cli validate -i work/orders --format json
-semi-cli validate -i out -o reports --format json --strict</code></pre></div>
+            <div class="snippet">
+              <div class="bar row between">Validate one Ossie document</div>
+              <pre><code>semi-cli validate orders.ossie.yaml</code></pre>
+            </div>
+            <div class="snippet">
+              <div class="bar row between">Validate an extracted folder as JSON</div>
+              <pre><code>semi-cli validate -i work/orders --format json</code></pre>
+            </div>
+            <div class="snippet">
+              <div class="bar row between">Write strict JSON reports for a folder of models</div>
+              <pre><code>semi-cli validate -i out -o reports --format json --strict</code></pre>
+            </div>
             <p>Use a file, extracted folder or tree of <code>*.ossie.yaml</code> documents. The spec validator checks YAML syntax, duplicate keys, schema, references and SQL. A misspelled key can produce a suggestion like this:</p>
-            <pre><code>orders.ossie.yaml:3:1: error: [Schema]
+            <div class="snippet">
+              <div class="bar row between">Example diagnostic</div>
+              <pre><code>orders.ossie.yaml:3:1: error: [Schema]
 invalid key 'descripton' (did you mean 'description'?)</code></pre>
+            </div>
             <p>Semantic locations are best effort. <code>--strict</code> fails on warnings too. Without <code>-o</code>, <code>--format json</code> prints an array. With <code>-o</code>, the console stays readable and each document gets a <code>.validation.txt</code> (default) or <code>.validation.json</code> report.</p>
           </details>
           <details id="drop">
             <summary><b>drop</b><span>Remove all copies of one converter</span></summary>
             <p class="note"><strong>Destructive:</strong> check <code>loaded</code> and back up edits first. This removes every managed version and fork of that exact name. A local registration is removed, but its source project and virtual environment stay intact.</p>
-            <div class="snippet"><pre><code>semi-cli drop dbt</code></pre></div>
+            <div class="snippet">
+              <div class="bar row between">Remove every loaded copy of dbt</div>
+              <pre><code>semi-cli drop dbt</code></pre>
+            </div>
+            <div class="snippet">
+              <div class="bar row between">Drop a converter from a custom workspace</div>
+              <pre><code>semi-cli drop microsoft --converters-dir "my workspace/cli/converters"</code></pre>
+            </div>
           </details>
           <details id="ontology">
             <summary><b>ontology</b><span>Admin-only multi-platform audit &middot; unreleased 0.2.0</span></summary>
@@ -970,7 +1110,14 @@ invalid key 'descripton' (did you mean 'description'?)</code></pre>
           </details>
           <details id="license">
             <summary><b>license</b><span>Print the full MIT license</span></summary>
-            <div class="snippet"><pre><code>semi-cli license</code></pre></div>
+            <div class="snippet">
+              <div class="bar row between">Print the bundled MIT license</div>
+              <pre><code>semi-cli license</code></pre>
+            </div>
+            <div class="snippet">
+              <div class="bar row between">Show license command help</div>
+              <pre><code>semi-cli license --help</code></pre>
+            </div>
             <p>Prints the license bundled with the installed CLI. No converters or network access are needed.</p>
           </details>
           <p id="empty" role="status" hidden>No match. Try a command name, alias or flag such as <code>--strict</code>.</p>
@@ -988,9 +1135,18 @@ invalid key 'descripton' (did you mean 'description'?)</code></pre>
         <div>
           <h3 id="split-files">Extract one YAML file</h3>
           <p>Split the sample model with any of these commands:</p>
-          <div class="snippet"><pre><code>semi-cli extract -i orders.ossie.yaml -o work/orders
-semi-cli extract orders.ossie.yaml
-semi-cli extract orders.ossie.yaml --force</code></pre></div>
+          <div class="snippet">
+            <div class="bar row between">Extract into a named folder</div>
+            <pre><code>semi-cli extract -i orders.ossie.yaml -o work/orders</code></pre>
+          </div>
+          <div class="snippet">
+            <div class="bar row between">Pass the model as a positional path</div>
+            <pre><code>semi-cli extract orders.ossie.yaml</code></pre>
+          </div>
+          <div class="snippet">
+            <div class="bar row between">Replace an earlier extraction</div>
+            <pre><code>semi-cli extract orders.ossie.yaml --force</code></pre>
+          </div>
           <p>The first command writes <code>work/orders</code> and leaves <code>orders.ossie.yaml</code> in place. The second passes the file positionally. Omitting <code>-o</code> creates a sibling folder named after the model, here <code>orders/</code> next to the file. <code>--force</code> replaces an earlier extraction. If that folder already contains files, <code>extract</code> stops until you pass <code>--force</code>. Run <a href="#validate"><code>validate</code></a> when you want a spec check. <code>extract</code> only splits the file.</p>
           <p><code>orders/</code> and <code>work/orders/</code> use the same layout. A section is created only when the model has items in it. This sample writes <code>datasets/orders.yaml</code> and <code>metrics/revenue.yaml</code>.</p>
           <div class="snippet tree">
@@ -1015,14 +1171,26 @@ metrics:
           </div>
           <p>Only top-level items are split. Fields and extensions stay inside each dataset file. A relationship or metric keeps its expression and other keys in its own file. A nonportable extension file is named from that item's <code>vendor_name</code>.</p>
           <p>Edit one item file, such as <code>work/orders/metrics/revenue.yaml</code>, then validate the folder. Each problem is reported as <code>file:line:column</code> in that item file:</p>
-          <div class="snippet"><pre><code>semi-cli validate -i work/orders</code></pre></div>
+          <div class="snippet">
+            <div class="bar row between">Validate the extracted folder</div>
+            <pre><code>semi-cli validate -i work/orders</code></pre>
+          </div>
           <p>When you need a single <code>.ossie.yaml</code> again, compile the folder to a new file:</p>
-          <div class="snippet"><pre><code>semi-cli compile work/orders -o out/orders.ossie.yaml</code></pre></div>
+          <div class="snippet">
+            <div class="bar row between">Compile the folder to a new file</div>
+            <pre><code>semi-cli compile work/orders -o out/orders.ossie.yaml</code></pre>
+          </div>
           <p><code>compile</code> reads the root lists and writes one document. Pass <code>-o</code> to choose that file. Other options are on <a href="#extract"><code>extract</code></a>, <a href="#validate"><code>validate</code></a>, and <a href="#compile"><code>compile</code></a>.</p>
           <h3 id="extract-with-converters">Convert and split in one step</h3>
           <p><code>to-ossie</code> writes one combined <code>.ossie.yaml</code> and a report for each model. Add <code>--extract</code> to convert and split in one command. It works with any <code>to-ossie</code> converter, and it combines with flags such as <code>--strict</code> and <code>--no-validate</code>:</p>
-          <div class="snippet"><pre><code>semi-cli to-ossie microsoft -i models -o out --extract
-semi-cli to-ossie microsoft -i models -o out --strict --extract</code></pre></div>
+          <div class="snippet">
+            <div class="bar row between">Convert and split in one step</div>
+            <pre><code>semi-cli to-ossie microsoft -i models -o out --extract</code></pre>
+          </div>
+          <div class="snippet">
+            <div class="bar row between">Fail a lossy import while extracting</div>
+            <pre><code>semi-cli to-ossie microsoft -i models -o out --strict --extract</code></pre>
+          </div>
           <p><code>--extract</code> keeps the extracted folder and the report. The combined YAML is removed after the split, and any earlier extraction in that folder is replaced, including item files you edited there. Spec validation still runs unless you pass <code>--no-validate</code>. A missing spec or uv can skip that check and print a warning. <code>--strict</code> still fails a lossy import when the converter supports it. With <code>--extract --no-overwrite</code>, an existing extracted folder is skipped.</p>
           <p>The folder uses the same layout as <a href="#split-files"><code>extract</code></a>, and its root file is what <a href="#compile"><code>compile</code></a> reads. Import flags are listed under <a href="#to-ossie"><code>to-ossie</code></a>.</p>
         </div>
