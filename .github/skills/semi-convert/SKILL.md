@@ -28,7 +28,7 @@ To test unreleased code from the repository root, use
    PBIP or TMDL folders need a full load with the .NET 10 SDK. Microsoft
    conversion handles semantic models, **not report visuals**. `databricks`
    requires a compatible Metric View converter exposing `import`/`export`.
-   Unreleased 0.2.0 also accepts `lakehouse`, `unity-catalog`, and `ossie`.
+   0.2.0 also accepts `lakehouse`, `unity-catalog`, and `ossie`.
    `lakehouse` takes a Fabric lakehouse connection file, DESCRIBE export, or
    Ossie YAML. `unity-catalog` takes a Unity Catalog OSS export folder or
    `bundle.json`. If either converter is not loaded, `to-ossie` exits `2` and

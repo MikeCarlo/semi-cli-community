@@ -47,7 +47,7 @@ Use explicit input and output paths. Quote paths containing spaces.
 | Import a vendor model or export Apache Ossie YAML | [semi-convert](.github/skills/semi-convert/SKILL.md) | `load`, `to-ossie` (`run`), `from-ossie` (`export`) |
 | Serialize an Apache Ossie YAML model into separate files, or edit individual items | [semi-edit](.github/skills/semi-edit/SKILL.md) | `extract` to serialize; `validate` and `compile` to verify |
 | Check YAML or diagnose errors | [semi-validate](.github/skills/semi-validate/SKILL.md) | `validate -i PATH --format json` |
-| Link platform catalogs, apply Source-of-Truth rules, merge, and audit (unreleased 0.2.0, admin-only) | this file, section below | `ontology init`, `ontology link`, `ontology sot`, `ontology merge`, `ontology audit` |
+| Link platform catalogs, apply Source-of-Truth rules, merge, and audit (0.2.0, admin-only) | this file, section below | `ontology init`, `ontology link`, `ontology sot`, `ontology merge`, `ontology audit` |
 
 In an Ossie workflow, **"serialize the files"** or a request for **"serialized
 files"** means run `semi-cli extract -i MODEL.ossie.yaml -o NEW_FOLDER`. This
@@ -58,13 +58,13 @@ For imports choose `microsoft` (BIM, PBIP or TMDL folder), `dbt`
 (`semantic_manifest.json`), `cube` or `omni` (model path), or register
 `snowflake_table` for a folder of DESCRIBE JSON. `snowflake` is an **export**
 adapter for Cortex Analyst YAML. The `databricks` adapter expects a version
-with Metric View `import` and `export` verbs. Unreleased 0.2.0 also registers
+with Metric View `import` and `export` verbs. 0.2.0 also registers
 `lakehouse` and `unity-catalog` import adapters and a built-in `to-ossie ossie`
 passthrough for documents that are already Ossie YAML. If `lakehouse` or
 `unity-catalog` is not loaded, `to-ossie` exits `2` and names the `--local`
 load path. Check compatibility before use.
 
-Admin-only multi-platform audit (unreleased 0.2.0; full access assumed; no
+Admin-only multi-platform audit (0.2.0; full access assumed; no
 RBAC). Convert each platform into `sources/<platform>/`. Later ontology
 commands read those files and do not rewrite them. Ontology documents use the
 upstream root key `concepts`. Mapping files are named

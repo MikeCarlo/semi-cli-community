@@ -1,7 +1,7 @@
 # semi-cli 0.2.0
 
-**Unreleased (draft).** This version is not yet published to PyPI, so there is
-no package or release link yet.
+Released **2026-12-20**. Install
+[semi-cli 0.2.0 from PyPI](https://pypi.org/project/semi-cli/0.2.0/).
 
 ## What's new
 
