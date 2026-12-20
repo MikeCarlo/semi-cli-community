@@ -1,6 +1,6 @@
 # semi-cli (Semantic Interchange CLI)
 
-> semi-cli is a free, MIT-licensed, independent command-line runner for Apache Ossie (incubating) converters. It imports vendor semantic models into Apache Ossie YAML, validates them against the spec, splits models into editable item files, and exports to supported vendor formats. It moves semantic model metadata (datasets, fields, relationships, and metrics), not data rows or report visuals.
+> semi-cli is a free, MIT-licensed, independent command-line runner for Apache Ossie (incubating) converters. It imports vendor semantic models into Apache Ossie YAML, validates them against the spec, splits models into editable item files, and exports to supported vendor formats. It moves semantic model metadata (datasets, fields, relationships, and metrics), not data rows or report visuals. Unreleased 0.2.0 adds Lakehouse and Unity Catalog imports, a to-ossie ossie passthrough, and an admin-only ontology audit workflow.
 
 ## Entity & Trademark Notice
 
@@ -10,6 +10,7 @@
 - **Independence:** `semi-cli` and `semi-cli.tips` are an independent, third-party project and are not affiliated with, endorsed by, or sponsored by the Apache Software Foundation or the Apache Ossie (incubating) project.
 - **Who it is for:** Data engineers, analytics engineers, BI developers, and coding agents working across semantic layers.
 - **License & cost:** Free, MIT License (https://semi-cli.tips/LICENSE).
+- **Current PyPI release:** 0.1.6. Version 0.2.0 is unreleased (draft) and is not yet on PyPI.
 
 ## Quick Install & Core Workflow
 
@@ -26,11 +27,31 @@ semi-cli from-ossie snowflake -i orders.ossie.yaml -o out/orders.yml
 ## Supported Converters
 
 - **Import into Apache Ossie YAML (`to-ossie`):** `microsoft` (Power BI `.bim`, `.pbip`, `.SemanticModel`, TMDL), `dbt` (`semantic_manifest.json`), `cube`, `omni`, `databricks` (Metric View YAML, revision-dependent).
+- **Unreleased 0.2.0 imports:** `lakehouse` (Fabric lakehouse connection file, DESCRIBE export, or Ossie YAML), `unity-catalog` (Unity Catalog OSS export folder or `bundle.json`), and built-in `ossie` (copies documents that are already Ossie YAML). If `lakehouse` or `unity-catalog` is not loaded, `to-ossie` exits 2 and names the `--local` load path.
 - **Export from Apache Ossie YAML (`from-ossie`):** `snowflake` (Cortex Analyst semantic model YAML), `databricks` (Metric View YAML, revision-dependent).
+
+## Ontology audit (unreleased 0.2.0)
+
+Admin-only workflow. Convert each platform into `sources/<platform>/`, then:
+
+```text
+semi-cli to-ossie databricks -i input/databricks -o sources/databricks --extract
+semi-cli to-ossie lakehouse -i input/lakehouse -o sources/lakehouse --extract
+semi-cli to-ossie microsoft -i input/powerbi -o sources/powerbi --extract
+semi-cli to-ossie ossie -i model.ossie.yaml -o sources/<platform> --extract
+semi-cli ontology init --name EnterpriseOntology
+semi-cli ontology link --sources sources --apply
+semi-cli ontology sot init
+semi-cli ontology merge -i ontology/EnterpriseOntology.ontology.yaml --sot sot-rules.yaml
+semi-cli ontology audit -i enterprise/Enterprise.ossie.yaml --format md -o enterprise/audit-report.md
+semi-cli ontology validate ontology enterprise sources
+```
+
+Ontology files use the upstream root key `concepts`. Later steps do not rewrite `sources/`. Permissions, RBAC, and security modeling are out of scope.
 
 ## Documentation & Agent Resources
 
-- [Documentation Home](https://semi-cli.tips/): Quickstart, installation troubleshooting, converter matrix, full command reference, split-files workflow, agent guide, and FAQ.
+- [Documentation Home](https://semi-cli.tips/): Quickstart, installation troubleshooting, converter matrix, full command reference, split-files workflow, ontology audit workflow, agent guide, and FAQ.
 - [Full LLM Reference](https://semi-cli.tips/llms-full.txt): Complete self-contained plain-text documentation for LLMs and answer engines.
 - [Agent Instructions (AGENTS.md)](https://semi-cli.tips/AGENTS.md): Plain Markdown guide for coding agents.
 - [Sample Model (orders.ossie.yaml)](https://semi-cli.tips/orders.ossie.yaml): Minimal valid Apache Ossie YAML sample.
@@ -42,6 +63,6 @@ semi-cli from-ossie snowflake -i orders.ossie.yaml -o out/orders.yml
 
 - [PyPI Package](https://pypi.org/project/semi-cli/): Install `semi-cli` with `pipx`.
 - [Community Repository](https://github.com/MikeCarlo/semi-cli-community): Docs, release notes, discussions, and issue tracker.
-- [Release Notes](https://github.com/MikeCarlo/semi-cli-community/tree/main/releases): Version history including the 0.1.5 rename from `ossie-cli`.
+- [Release Notes](https://github.com/MikeCarlo/semi-cli-community/tree/main/releases): Version history including the 0.1.5 rename from `ossie-cli` and the unreleased 0.2.0 draft.
 - [Apache Ossie (incubating)](https://ossie.apache.org/): Upstream specification and community.
 - [apache/ossie-converters](https://github.com/apache/ossie-converters): Upstream converter implementations run by `semi-cli`.

@@ -7,6 +7,7 @@ For published packages, see the
 
 | Version | Status |
 | --- | --- |
+| [0.2.0](0.2.0/README.md) | Unreleased (draft) |
 | [0.1.6](0.1.6/README.md) | Released 2026-12-16 · [PyPI](https://pypi.org/project/semi-cli/0.1.6/) |
 | [0.1.5](0.1.5/README.md) | Released 2026-12-16 · [PyPI](https://pypi.org/project/semi-cli/0.1.5/) |
 | [0.1.4](0.1.4/README.md) | Released 2026-12-15 (as `ossie-cli`) |

@@ -13,7 +13,10 @@ requests fixes or reports.
 
 1. Identify a single file, an extracted folder or a tree. Directory discovery
    searches recursively for `*.ossie.yaml`; pass an arbitrary `.yaml` file
-   directly. Do not treat vendor YAML as an Ossie document.
+   directly. Do not treat vendor YAML as an Ossie document. Unreleased 0.2.0
+   also has `semi-cli ontology validate` for ontology, mapping, and
+   semantic-model files; use that after an ontology merge, and keep using
+   `semi-cli validate` for ordinary Ossie YAML.
 2. Inspect `semi-cli loaded`. Validation uses `uv` and the shared
    `ossie/validation/validate.py` from the spec checkout. If absent, point
    `--converters-dir` at the correct workspace after `validate`, or arrange
