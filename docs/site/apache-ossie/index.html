@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What is Apache Ossie (incubating)? | semi-cli</title>
+  <meta name="description" content="Apache Ossie (incubating) is a vendor-neutral YAML spec for semantic metadata. semi-cli is an independent CLI that runs Ossie converters.">
+  <link rel="canonical" href="https://semi-cli.tips/apache-ossie/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="SEMI-CLI">
+  <meta property="og:url" content="https://semi-cli.tips/apache-ossie/">
+  <meta property="og:title" content="What is Apache Ossie (incubating)? | semi-cli">
+  <meta property="og:description" content="Apache Ossie (incubating) is a vendor-neutral YAML spec for semantic metadata. semi-cli is an independent CLI that runs Ossie converters.">
+  <meta property="og:image" content="https://semi-cli.tips/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="semi-cli computer bot mascot turning a database into YAML, with the tagline Semantic models. One CLI.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="What is Apache Ossie (incubating)? | semi-cli">
+  <meta name="twitter:description" content="Apache Ossie (incubating) is a vendor-neutral YAML spec for semantic metadata. semi-cli is an independent CLI that runs Ossie converters.">
+  <meta name="twitter:image" content="https://semi-cli.tips/og-image.png">
+  <meta name="twitter:image:alt" content="semi-cli computer bot mascot turning a database into YAML, with the tagline Semantic models. One CLI.">
+  <link rel="alternate" type="text/plain" title="LLM summary" href="../llms.txt">
+  <link rel="stylesheet" href="../answer.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://semi-cli.tips/apache-ossie/#webpage",
+        "url": "https://semi-cli.tips/apache-ossie/",
+        "name": "What is Apache Ossie (incubating)?",
+        "description": "Apache Ossie (incubating) is a vendor-neutral YAML spec for semantic metadata. semi-cli is an independent CLI that runs Ossie converters.",
+        "isPartOf": { "@id": "https://semi-cli.tips/#website" },
+        "about": "Apache Ossie (incubating)"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://semi-cli.tips/apache-ossie/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "semi-cli", "item": "https://semi-cli.tips/" },
+          { "@type": "ListItem", "position": 2, "name": "What is Apache Ossie (incubating)?", "item": "https://semi-cli.tips/apache-ossie/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://semi-cli.tips/apache-ossie/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is Apache Ossie (incubating)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Apache Ossie (incubating) is an Apache Software Foundation incubating specification for exchanging semantic metadata across analytics, AI, and BI platforms. It uses declarative YAML to describe datasets, fields, relationships, and metrics. Ossie was previously known as Open Semantic Interchange (OSI)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does semi-cli work with Apache Ossie?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "semi-cli is an independent community CLI. It loads selected converters from apache/ossie-converters, imports vendor semantic models into Apache Ossie YAML with to-ossie, validates that YAML against the Ossie spec, and exports supported models with from-ossie. It moves semantic metadata, not data rows or report visuals."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is semi-cli an official Apache project?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. semi-cli and semi-cli.tips are an independent, third-party project. They are not affiliated with, endorsed by, or sponsored by the Apache Software Foundation or the Apache Ossie (incubating) project. The package was renamed from ossie-cli to semi-cli in version 0.1.5 for Apache trademark reasons."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does semi-cli convert?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "semi-cli converts semantic model metadata: datasets, fields, relationships, and metrics. Import adapters include microsoft, dbt, cube, omni, and databricks. Version 0.2.0 also registers lakehouse and unity-catalog imports and a built-in to-ossie ossie passthrough. Export adapters are snowflake and databricks."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where can I read the Apache Ossie specification?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The upstream specification and community live at https://ossie.apache.org/. Converter implementations live at https://github.com/apache/ossie-converters. semi-cli fetches the spec when you load a converter, then uses it for validate."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    (() => {
+      const param = new URLSearchParams(window.location.search).get("scoutTheme");
+      const theme =
+        param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "ztrlcli1l0");</script>
+</head>
+<body id="top">
+  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="terminal" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9 0h7"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+  </svg>
+  <header>
+    <nav class="wrap row between" aria-label="Documentation">
+      <a class="brand row" href="../"><svg class="icon" aria-hidden="true"><use href="#terminal"/></svg>semi-cli</a>
+      <div class="nav-links row">
+        <a href="../">Home</a>
+        <a href="../apache-ossie/">Ossie</a>
+        <a href="../unity-catalog-to-power-bi/">Unity Catalog</a>
+        <a href="../cli-reference/">CLI reference</a>
+        <a href="../#quickstart">Quickstart</a>
+        <a href="../#faq">FAQ</a>
+      </div>
+      <div class="row">
+        <button class="theme" type="button" aria-label="Switch color theme" hidden>
+          <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg>
+          <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        </button>
+        <a class="plain-link" href="https://pypi.org/project/semi-cli/?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=ossie-nav-pypi">PyPI<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <div class="article-hero wrap">
+      <p class="crumbs"><a href="../">semi-cli</a> / Apache Ossie</p>
+      <h1>What is Apache Ossie (incubating)?</h1>
+      <p class="intro">Apache Ossie (incubating) is a vendor-neutral YAML specification for semantic metadata. <strong>semi-cli</strong> is an independent community CLI that runs selected Ossie converters and checks the YAML they exchange.</p>
+      <p class="note tldr"><strong>TL;DR:</strong> Apache Ossie (incubating) standardizes how datasets, fields, relationships, and metrics are described in YAML. semi-cli imports vendor models into that YAML, validates them, and exports supported formats. semi-cli is not an Apache Software Foundation project.</p>
+      <p class="note disclaimer">Trademark notice: semi-cli was renamed from <code>ossie-cli</code> in version 0.1.5 for Apache trademark reasons. semi-cli is an independent community CLI for Apache Ossie (incubating). It is not an official Apache Software Foundation project or release.</p>
+    </div>
+
+    <section class="chapter article" aria-labelledby="what-is-ossie">
+      <div class="wrap">
+        <h2 id="what-is-ossie">What is Apache Ossie (incubating)?</h2>
+        <p><a href="https://ossie.apache.org/?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=ossie-page-apache-ossie">Apache Ossie (incubating)</a> is an industry specification effort to standardize how semantic metadata is exchanged across analytics, AI, and BI platforms. The project describes Ossie as a vendor-neutral source of truth for semantic data. Ossie was previously known as Open Semantic Interchange (OSI).</p>
+        <p>An Ossie document is declarative YAML. The sample on this site, <a href="../orders.ossie.yaml"><code>orders.ossie.yaml</code></a>, shows the shape: a <code>version</code>, a model <code>name</code>, <code>datasets</code> with fields, and <code>metrics</code> with expressions. Teams use that shared description so the same metric is not redefined in every tool.</p>
+        <p>The upstream converter repository is <a href="https://github.com/apache/ossie-converters?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=ossie-page-converters">apache/ossie-converters</a>. Those converters translate between vendor semantic models and Ossie YAML. semi-cli does not replace the specification. It runs selected converters and the spec validator on your machine.</p>
+      </div>
+    </section>
+
+    <section class="chapter tint article" aria-labelledby="how-semi-cli-works">
+      <div class="wrap">
+        <h2 id="how-semi-cli-works">How does semi-cli work with Apache Ossie?</h2>
+        <p>semi-cli (Semantic Interchange CLI) installs from PyPI with <code>pipx install semi-cli</code>. Converters and the Ossie spec are not bundled. <code>semi-cli load NAME</code> installs a trusted converter and fetches the shared spec. Later commands find converters in <code>cli/converters</code> unless <code>semi-cli.toml</code> sets <code>converters_dir</code>.</p>
+        <div class="snippet">
+          <div class="bar row between">Load a converter, then validate the sample model</div>
+          <pre><code>pipx install semi-cli
+curl -LO https://semi-cli.tips/orders.ossie.yaml
+semi-cli load snowflake
+semi-cli validate -i orders.ossie.yaml</code></pre>
+        </div>
+        <p>The core loop is:</p>
+        <ol>
+          <li>Import a vendor model with <code>semi-cli to-ossie NAME -i INPUT -o DIR</code> (alias <code>run</code>).</li>
+          <li>Check the generated YAML with <code>semi-cli validate -i PATH</code>.</li>
+          <li>Optionally split one document into item files with <code>extract</code>, then rebuild it with <code>compile</code>.</li>
+          <li>Export a compiled Ossie document with <code>semi-cli from-ossie NAME -i YAML -o FILE</code> (alias <code>export</code>) when an export adapter exists.</li>
+        </ol>
+        <p><code>to-ossie</code> writes to a folder. <code>from-ossie</code> writes one file. Schema validity does not mean a lossless conversion. Read the conversion report before treating a model as complete.</p>
+      </div>
+    </section>
+
+    <section class="chapter article" aria-labelledby="what-semi-cli-moves">
+      <div class="wrap">
+        <h2 id="what-semi-cli-moves">What does semi-cli move, and what does it leave behind?</h2>
+        <p>semi-cli moves semantic model metadata: datasets, fields, relationships, and metrics. It does not copy warehouse rows, and the Microsoft converter handles semantic models, not Power BI report visuals.</p>
+        <table class="matrix" aria-label="Converter directions documented for semi-cli">
+          <thead><tr><th>CLI name</th><th>Direction</th><th>Vendor format</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">microsoft</th><td>Import</td><td>Power BI <code>.bim</code>, <code>.pbip</code>, <code>.SemanticModel</code>, or TMDL folder</td></tr>
+            <tr><th scope="row">dbt</th><td>Import</td><td><code>semantic_manifest.json</code></td></tr>
+            <tr><th scope="row">cube</th><td>Import</td><td>Cube model file or folder</td></tr>
+            <tr><th scope="row">omni</th><td>Import</td><td>Omni model folder</td></tr>
+            <tr><th scope="row">snowflake</th><td>Export</td><td>Cortex Analyst semantic model YAML</td></tr>
+            <tr><th scope="row">databricks</th><td>Both, revision-dependent</td><td>Metric View YAML with a top-level <code>source</code></td></tr>
+            <tr><th scope="row">lakehouse</th><td>Import, 0.2.0</td><td>Fabric lakehouse connection file, DESCRIBE export, or Ossie YAML</td></tr>
+            <tr><th scope="row">unity-catalog</th><td>Import, 0.2.0</td><td>Unity Catalog OSS export folder or <code>bundle.json</code></td></tr>
+            <tr><th scope="row">ossie</th><td>Import, 0.2.0</td><td>Documents that are already Ossie YAML; copied with no converter</td></tr>
+          </tbody>
+        </table>
+        <p>If <code>lakehouse</code> or <code>unity-catalog</code> is not loaded, <code>to-ossie</code> exits <code>2</code> and names the <code>--local</code> load path. Run <code>semi-cli list --json</code> to check direction support for the converters in your workspace.</p>
+      </div>
+    </section>
+
+    <section class="chapter tint article" aria-labelledby="independent-cli">
+      <div class="wrap">
+        <h2 id="independent-cli">Is semi-cli an official Apache Ossie release?</h2>
+        <p>No. semi-cli is an independent, third-party CLI. It is not affiliated with, endorsed by, or sponsored by the Apache Software Foundation or the Apache Ossie (incubating) project.</p>
+        <p>The package, CLI command, and Python module were originally published as <code>ossie-cli</code> through version 0.1.4. Starting with version 0.1.5, they were renamed to <code>semi-cli</code> for independent third-party branding aligned with Apache Software Foundation trademark policy. Apache, Apache Ossie (incubating), and Ossie are trademarks of the Apache Software Foundation.</p>
+        <p>Use the <a href="../cli-reference/">CLI reference</a> for commands and flags, or the <a href="../">home guide</a> for the Quickstart.</p>
+      </div>
+    </section>
+
+    <section class="chapter article" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <h2 id="faq-title">Frequently asked questions</h2>
+        <h3>What is Apache Ossie (incubating)?</h3>
+        <p>Apache Ossie (incubating) is an Apache Software Foundation incubating specification for exchanging semantic metadata across analytics, AI, and BI platforms. It uses declarative YAML to describe datasets, fields, relationships, and metrics. Ossie was previously known as Open Semantic Interchange (OSI).</p>
+        <h3>How does semi-cli work with Apache Ossie?</h3>
+        <p>semi-cli is an independent community CLI. It loads selected converters from apache/ossie-converters, imports vendor semantic models into Apache Ossie YAML with <code>to-ossie</code>, validates that YAML against the Ossie spec, and exports supported models with <code>from-ossie</code>. It moves semantic metadata, not data rows or report visuals.</p>
+        <h3>Is semi-cli an official Apache project?</h3>
+        <p>No. semi-cli and semi-cli.tips are an independent, third-party project. They are not affiliated with, endorsed by, or sponsored by the Apache Software Foundation or the Apache Ossie (incubating) project. The package was renamed from <code>ossie-cli</code> to <code>semi-cli</code> in version 0.1.5 for Apache trademark reasons.</p>
+        <h3>What does semi-cli convert?</h3>
+        <p>semi-cli converts semantic model metadata: datasets, fields, relationships, and metrics. Import adapters include <code>microsoft</code>, <code>dbt</code>, <code>cube</code>, <code>omni</code>, and <code>databricks</code>. Version 0.2.0 also registers <code>lakehouse</code> and <code>unity-catalog</code> imports and a built-in <code>to-ossie ossie</code> passthrough. Export adapters are <code>snowflake</code> and <code>databricks</code>.</p>
+        <h3>Where can I read the Apache Ossie specification?</h3>
+        <p>The upstream specification and community live at <a href="https://ossie.apache.org/?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=ossie-faq-apache-ossie">ossie.apache.org</a>. Converter implementations live at <a href="https://github.com/apache/ossie-converters?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=ossie-faq-converters">apache/ossie-converters</a>. semi-cli fetches the spec when you load a converter, then uses it for <code>validate</code>.</p>
+        <div class="related">
+          <article>
+            <h3>CLI reference</h3>
+            <p>Install commands, flags, and examples for semi-cli 0.2.0.</p>
+            <a class="plain-link" href="../cli-reference/">Open the CLI reference</a>
+          </article>
+          <article>
+            <h3>Unity Catalog and Power BI</h3>
+            <p>What the unity-catalog import adapter does, and what it does not export.</p>
+            <a class="plain-link" href="../unity-catalog-to-power-bi/">Read the Unity Catalog page</a>
+          </article>
+          <article>
+            <h3>Home guide</h3>
+            <p>Quickstart, converter matrix, and ontology audit workflow.</p>
+            <a class="plain-link" href="../">Open the home guide</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap row between">
+      <a class="brand" href="../">semi-cli</a>
+      <div class="row">
+        <a href="../apache-ossie/">Apache Ossie and semi-cli</a>
+        <a href="../unity-catalog-to-power-bi/">Unity Catalog</a>
+        <a href="../cli-reference/">CLI reference</a>
+        <a href="https://ossie.apache.org/?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=ossie-footer-apache-ossie">Apache Ossie</a>
+        <a href="https://github.com/MikeCarlo/semi-cli-community/discussions?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=ossie-footer-discussions">Discussions</a>
+        <a href="#top">Back to top &uarr;</a>
+      </div>
+    </div>
+    <p class="wrap">SEMI-CLI is licensed under the <a href="../LICENSE" download>MIT License</a> and provided &ldquo;as is,&rdquo; without warranty. Third-party components are subject to their own licenses.</p>
+    <p class="wrap">SEMI-CLI and semi-cli.tips are an independent, third-party project and are not affiliated with, endorsed by, or sponsored by the <a href="https://www.apache.org/?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=ossie-footer-asf">Apache Software Foundation</a> or the <a href="https://ossie.apache.org/?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=ossie-footer-disclaimer-apache-ossie">Apache Ossie</a> project. Apache&reg;, <a href="https://ossie.apache.org/?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=ossie-footer-trademark-apache-ossie">Apache Ossie</a> (incubating), and Ossie&trade; are either registered trademarks or trademarks of the <a href="https://www.apache.org/?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=ossie-footer-trademark-asf">Apache Software Foundation</a> in the United States and/or other countries.</p>
+  </footer>
+  <script>
+    const themeButton = document.querySelector(".theme");
+    themeButton.hidden = false;
+    themeButton.addEventListener("click", () => {
+      const root = document.documentElement;
+      root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    });
+    for (const snippet of document.querySelectorAll(".snippet")) {
+      const code = snippet.querySelector("code");
+      let bar = snippet.querySelector(".bar");
+      const button = document.createElement("button");
+      button.className = "copy";
+      button.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy</span>';
+      bar.append(button);
+      button.addEventListener("click", async () => {
+        const label = button.querySelector("span");
+        try {
+          await navigator.clipboard.writeText(code.textContent);
+          label.textContent = "Copied!";
+        } catch (error) {
+          label.textContent = "Copy failed";
+        }
+        setTimeout(() => { label.textContent = "Copy"; }, 2400);
+      });
+    }
+  </script>
+</body>
+</html>

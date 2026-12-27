@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>semi-cli CLI reference | commands and flags</title>
+  <meta name="description" content="Install semi-cli, then use list, load, to-ossie, from-ossie, extract, compile, validate, and ontology. Independent CLI for Apache Ossie YAML.">
+  <link rel="canonical" href="https://semi-cli.tips/cli-reference/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="SEMI-CLI">
+  <meta property="og:url" content="https://semi-cli.tips/cli-reference/">
+  <meta property="og:title" content="semi-cli CLI reference | commands and flags">
+  <meta property="og:description" content="Install semi-cli, then use list, load, to-ossie, from-ossie, extract, compile, validate, and ontology. Independent CLI for Apache Ossie YAML.">
+  <meta property="og:image" content="https://semi-cli.tips/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="semi-cli computer bot mascot turning a database into YAML, with the tagline Semantic models. One CLI.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="semi-cli CLI reference | commands and flags">
+  <meta name="twitter:description" content="Install semi-cli, then use list, load, to-ossie, from-ossie, extract, compile, validate, and ontology. Independent CLI for Apache Ossie YAML.">
+  <meta name="twitter:image" content="https://semi-cli.tips/og-image.png">
+  <meta name="twitter:image:alt" content="semi-cli computer bot mascot turning a database into YAML, with the tagline Semantic models. One CLI.">
+  <link rel="alternate" type="text/plain" title="LLM summary" href="../llms.txt">
+  <link rel="stylesheet" href="../answer.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://semi-cli.tips/cli-reference/#webpage",
+        "url": "https://semi-cli.tips/cli-reference/",
+        "name": "semi-cli CLI reference",
+        "description": "Install semi-cli, then use list, load, to-ossie, from-ossie, extract, compile, validate, and ontology. Independent CLI for Apache Ossie YAML.",
+        "isPartOf": { "@id": "https://semi-cli.tips/#website" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://semi-cli.tips/#software",
+        "name": "semi-cli",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Windows, macOS, Linux",
+        "softwareVersion": "0.2.0",
+        "url": "https://semi-cli.tips/",
+        "downloadUrl": "https://pypi.org/project/semi-cli/",
+        "license": "https://semi-cli.tips/LICENSE",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://semi-cli.tips/cli-reference/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "semi-cli", "item": "https://semi-cli.tips/" },
+          { "@type": "ListItem", "position": 2, "name": "CLI reference", "item": "https://semi-cli.tips/cli-reference/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://semi-cli.tips/cli-reference/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I install semi-cli?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Install Python 3.11.4 or newer and pipx, then run pipx install semi-cli and semi-cli --version. Pin a version in reproducible jobs, for example pipx install semi-cli==0.2.0. No source checkout, GitHub sign-in, or separate uv install is required."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which semi-cli commands import and export models?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use semi-cli to-ossie NAME -i INPUT -o DIR to import a vendor model into Apache Ossie YAML. run is an alias. Use semi-cli from-ossie NAME -i YAML -o FILE to export one Ossie document to a vendor file. export is an alias. Load the converter first with semi-cli load NAME."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What do semi-cli exit codes mean?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Exit 0 means command success. Exit 1 means processing or validation failure. Exit 2 means usage or an unsupported operation, including a missing lakehouse or unity-catalog converter."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I see flags for one command?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Run semi-cli --help for the command list, or semi-cli COMMAND --help for one command. Use semi-cli microsoft --help to see a loaded converter's import or export options. Converter-specific options go after -- on to-ossie or from-ossie."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this CLI reference for an official Apache release?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. semi-cli is an independent community CLI for Apache Ossie (incubating). It is not an official Apache Software Foundation project or release. The package was renamed from ossie-cli to semi-cli in version 0.1.5 for Apache trademark reasons."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    (() => {
+      const param = new URLSearchParams(window.location.search).get("scoutTheme");
+      const theme =
+        param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "ztrlcli1l0");</script>
+</head>
+<body id="top">
+  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="terminal" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9 0h7"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+  </svg>
+  <header>
+    <nav class="wrap row between" aria-label="Documentation">
+      <a class="brand row" href="../"><svg class="icon" aria-hidden="true"><use href="#terminal"/></svg>semi-cli</a>
+      <div class="nav-links row">
+        <a href="../">Home</a>
+        <a href="../apache-ossie/">Ossie</a>
+        <a href="../unity-catalog-to-power-bi/">Unity Catalog</a>
+        <a href="../cli-reference/">CLI reference</a>
+        <a href="#install">Install</a>
+        <a href="#commands">Commands</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="row">
+        <button class="theme" type="button" aria-label="Switch color theme" hidden>
+          <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg>
+          <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        </button>
+        <a class="plain-link" href="https://pypi.org/project/semi-cli/?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=cli-nav-pypi">PyPI<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <div class="article-hero wrap">
+      <p class="crumbs"><a href="../">semi-cli</a> / CLI reference</p>
+      <h1>semi-cli CLI reference</h1>
+      <p class="intro">This page lists semi-cli 0.2.0 installation steps, commands, and flags as implemented by the published CLI and documented in this repository. Run <code>semi-cli COMMAND --help</code> for the exact help text of the version you installed.</p>
+      <p class="note tldr"><strong>TL;DR:</strong> Install with <code>pipx install semi-cli</code>. Load converters with <code>load</code>. Import with <code>to-ossie</code>, export with <code>from-ossie</code>, split with <code>extract</code>, rebuild with <code>compile</code>, and check YAML with <code>validate</code>. Version 0.2.0 adds the admin-only <code>ontology</code> command group.</p>
+      <p class="note disclaimer">Trademark notice: semi-cli was renamed from <code>ossie-cli</code> in version 0.1.5 for Apache trademark reasons. semi-cli is an independent community CLI for Apache Ossie (incubating). It is not an official Apache Software Foundation project or release.</p>
+    </div>
+
+    <section class="chapter article" id="install" aria-labelledby="install-title">
+      <div class="wrap">
+        <h2 id="install-title">How do I install semi-cli?</h2>
+        <p>Use Python 3.11.4 or newer on Windows, macOS, or Linux. Install from <a href="https://pypi.org/project/semi-cli/?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=cli-install-pypi">PyPI</a> with pipx. No clone, GitHub sign-in, or separate uv install is needed. The current PyPI release is 0.2.0.</p>
+        <div class="snippet">
+          <div class="bar row between">Install and check the version</div>
+          <pre><code>pipx install semi-cli
+semi-cli --version</code></pre>
+        </div>
+        <div class="snippet">
+          <div class="bar row between">Pin a version or upgrade</div>
+          <pre><code>pipx install semi-cli==0.2.0
+pipx upgrade semi-cli</code></pre>
+        </div>
+        <p>Microsoft PBIP and TMDL imports also need the .NET 10 SDK for a full <code>microsoft</code> load. BIM-only imports can use <code>semi-cli load microsoft --no-tom</code>. If <code>pipx</code> is missing on Windows, see <a href="../#troubleshooting">installation troubleshooting</a>.</p>
+        <p>Global flags: <code>-h</code> / <code>--help</code> and <code>-v</code> / <code>--version</code>. Exit <code>0</code> means success, <code>1</code> means processing or validation failure, and <code>2</code> means usage or an unsupported operation.</p>
+      </div>
+    </section>
+
+    <section class="chapter tint article" id="commands" aria-labelledby="commands-title">
+      <div class="wrap">
+        <h2 id="commands-title">Which commands does semi-cli provide?</h2>
+        <p><code>semi-cli --help</code> lists <code>list</code>, <code>load</code>, <code>drop</code>, <code>loaded</code>, <code>to-ossie</code>, <code>run</code>, <code>from-ossie</code>, <code>export</code>, <code>extract</code>, <code>compile</code>, <code>validate</code>, <code>ontology</code>, and <code>license</code>. Put <code>--converters-dir PATH</code> after each command except <code>extract</code>.</p>
+        <table class="matrix" aria-label="semi-cli 0.2.0 commands">
+          <thead><tr><th>Command</th><th>Purpose</th><th>Main flags</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">list</th><td>Discover converters and direction support</td><td><code>--refresh</code>, <code>--json</code>, <code>--converters-dir</code></td></tr>
+            <tr><th scope="row">load</th><td>Install a converter or register local code</td><td><code>--ref</code>, <code>--local</code>, <code>--force</code>, <code>--no-tom</code></td></tr>
+            <tr><th scope="row">loaded</th><td>Show local versions and defaults</td><td><code>--check-updates</code>, <code>--converters-dir</code></td></tr>
+            <tr><th scope="row">to-ossie</th><td>Import vendor models to Ossie YAML; alias <code>run</code></td><td><code>-i</code>, <code>-o</code>, <code>--converter</code>, <code>--dry-run</code>, <code>--no-overwrite</code>, <code>--extract</code>, <code>--strict</code>, <code>--no-validate</code></td></tr>
+            <tr><th scope="row">from-ossie</th><td>Export one Ossie document to a vendor file; alias <code>export</code></td><td><code>-i</code> and <code>-o</code> are required</td></tr>
+            <tr><th scope="row">extract</th><td>Split one Ossie YAML document into item files</td><td><code>-i</code> or positional file, <code>-o</code>, <code>--force</code></td></tr>
+            <tr><th scope="row">compile</th><td>Rebuild an extracted folder into one Ossie document</td><td><code>-i</code> or positional folder, <code>-o</code>, <code>--force</code>, <code>--no-validate</code></td></tr>
+            <tr><th scope="row">validate</th><td>Check Ossie YAML against the spec</td><td><code>-i</code>, <code>-o</code>, <code>--format text|json</code>, <code>--strict</code></td></tr>
+            <tr><th scope="row">drop</th><td>Remove every loaded version and fork of one name</td><td>converter name, <code>--converters-dir</code></td></tr>
+            <tr><th scope="row">ontology</th><td>Admin-only multi-platform audit, 0.2.0</td><td>See the ontology section below</td></tr>
+            <tr><th scope="row">license</th><td>Print the bundled MIT license</td><td><code>--help</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="chapter article" id="converters" aria-labelledby="converters-title">
+      <div class="wrap">
+        <h2 id="converters-title">How do list, load, and loaded work?</h2>
+        <p><code>list</code> combines the converter index from GitHub with versions loaded in the workspace. The GitHub index is cached for one hour. <code>--refresh</code> checks GitHub immediately. <code>--json</code> prints structured output. The <code>SUPPORTED</code> column shows what this CLI can run: <code>yes</code> for import, <code>export</code> for export, or <code>yes + export</code> for both.</p>
+        <div class="snippet">
+          <div class="bar row between">List converters as JSON</div>
+          <pre><code>semi-cli list --json</code></pre>
+        </div>
+        <p><code>load NAME</code> fetches a trusted converter, its pinned Ossie checkout, and dependencies. <code>--ref</code> accepts a branch, tag, or commit. <code>--force</code> reinstalls that revision. <code>--local PATH</code> replaces <code>--ref</code> and registers a Python project in place without fetching the spec. 0.2.0 uses <code>--local</code> for <code>lakehouse</code> and <code>unity-catalog</code> when those converters are not already loaded.</p>
+        <div class="snippet">
+          <div class="bar row between">Load Snowflake, or register a local converter</div>
+          <pre><code>semi-cli load snowflake
+semi-cli load unity-catalog --local PATH
+semi-cli loaded --check-updates</code></pre>
+        </div>
+        <p>Select a loaded version with <code>NAME@VERSION</code>. The newest upstream commit wins by default. On Windows, if <code>load</code> reports a path-length error, retry with a short converters directory such as <code>C:\ossie</code>.</p>
+      </div>
+    </section>
+
+    <section class="chapter tint article" id="convert" aria-labelledby="convert-title">
+      <div class="wrap">
+        <h2 id="convert-title">How do to-ossie and from-ossie work?</h2>
+        <p><code>to-ossie</code> converts a vendor model file or folder to Apache Ossie YAML. Give <code>-i</code> a model or folder and <code>-o</code> an output folder. Defaults are <code>input/</code> and <code>output/</code>. A normal import writes one YAML document and a report per model. <code>--converter</code> can replace the positional name. Options after <code>--</code> go to the converter.</p>
+        <ul>
+          <li><code>--dry-run</code> shows converter commands without running them.</li>
+          <li><code>--no-overwrite</code> skips models whose output files already exist.</li>
+          <li><code>--extract</code> keeps split files only and replaces an earlier extraction.</li>
+          <li><code>--strict</code> fails a lossy conversion when the converter supports strict mode.</li>
+          <li><code>--no-validate</code> skips the default spec check.</li>
+        </ul>
+        <div class="snippet">
+          <div class="bar row between">Preview a dbt import, then convert Microsoft with extract</div>
+          <pre><code>semi-cli to-ossie dbt -i shop/target/semantic_manifest.json -o out --dry-run
+semi-cli to-ossie microsoft -i models -o out --strict --extract
+semi-cli to-ossie microsoft -i model.bim -o out -- --translate-dax</code></pre>
+        </div>
+        <p>0.2.0 also accepts <code>lakehouse</code>, <code>unity-catalog</code>, and the built-in <code>ossie</code> passthrough. If <code>lakehouse</code> or <code>unity-catalog</code> is not loaded, <code>to-ossie</code> exits <code>2</code> and names the <code>--local</code> load path.</p>
+        <p><code>from-ossie</code> converts one compiled Ossie YAML document to a vendor file. Both <code>-i</code> and <code>-o</code> are required. Parent folders are created. Export adapters in 0.2.0 are <code>snowflake</code> and <code>databricks</code>.</p>
+        <div class="snippet">
+          <div class="bar row between">Export to Snowflake Cortex Analyst YAML</div>
+          <pre><code>semi-cli from-ossie snowflake -i orders.ossie.yaml -o out/orders.yml</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter article" id="edit-validate" aria-labelledby="edit-validate-title">
+      <div class="wrap">
+        <h2 id="edit-validate-title">How do extract, compile, and validate work?</h2>
+        <p><code>extract</code> splits one Ossie YAML document into a root file plus item files for datasets, relationships, metrics, and nonportable extensions when present. The original file stays in place. Pass the file positionally or with <code>-i</code>. Omit <code>-o</code> to create a sibling folder named after the model. <code>--force</code> replaces an earlier extraction. <code>extract</code> does not run spec validation. In an Ossie workflow, "serialize the files" means run <code>extract</code>.</p>
+        <div class="snippet">
+          <div class="bar row between">Extract, validate, and compile the sample model</div>
+          <pre><code>semi-cli extract -i orders.ossie.yaml -o work/orders
+semi-cli validate -i work/orders --format json
+semi-cli compile work/orders -o out/orders.ossie.yaml</code></pre>
+        </div>
+        <p><code>compile</code> reads the extracted folder, positionally or with <code>-i</code>, and writes one document. The default target is the root filename beside the folder. <code>--force</code> replaces an existing file. The CLI writes before it checks the model unless you pass <code>--no-validate</code>.</p>
+        <p><code>validate</code> checks a file, an extracted folder, or a tree of <code>*.ossie.yaml</code> documents. Problems are reported as <code>file:line:column</code>. <code>--format json</code> prints an array unless <code>-o</code> is set. <code>--strict</code> treats warnings as errors. Do not validate vendor output as Ossie YAML.</p>
+      </div>
+    </section>
+
+    <section class="chapter tint article" id="ontology" aria-labelledby="ontology-title">
+      <div class="wrap">
+        <h2 id="ontology-title">What does the ontology command group do?</h2>
+        <p>semi-cli 0.2.0 adds <code>ontology</code> for an admin-only multi-platform audit. The operator is assumed to have full access to every platform. Permissions, RBAC, and security modeling are out of scope. Convert each platform into <code>sources/&lt;platform&gt;/</code> first. Later ontology commands read those files and do not rewrite them.</p>
+        <p>Subcommands: <code>init</code>, <code>add-concept</code>, <code>relate</code>, <code>map</code>, <code>link</code>, <code>consolidate</code>, <code>check</code>, <code>set-truth</code>, <code>sot</code>, <code>merge</code>, <code>audit</code>, and <code>validate</code>. Most writing commands accept <code>--dry-run</code> and <code>--json</code>. Ontology documents use the upstream root key <code>concepts</code>. Mapping files are named <code>&lt;platform&gt;-&lt;model&gt;.mapping.yaml</code> in lowercase.</p>
+        <div class="snippet">
+          <div class="bar row between">Admin-only ontology audit sequence</div>
+          <pre><code>semi-cli ontology init --name EnterpriseOntology
+semi-cli ontology link --sources sources --apply
+semi-cli ontology sot init
+semi-cli ontology merge -i ontology/EnterpriseOntology.ontology.yaml --sot sot-rules.yaml
+semi-cli ontology audit -i enterprise/Enterprise.ossie.yaml --format md -o enterprise/audit-report.md
+semi-cli ontology validate ontology enterprise sources</code></pre>
+        </div>
+        <p><code>ontology link --apply</code> writes high-confidence concepts, mappings, and relationships. Lower-confidence matches go to <code>ontology/link-proposals.yaml</code>. <code>ontology sot set</code> accepts <code>--property</code>, <code>--source</code>, and optional <code>--fallback</code>. Ask before <code>--apply</code>, <code>--force</code>, or replacing files. Full examples are on the <a href="../#ontology-workflow">home guide</a>.</p>
+      </div>
+    </section>
+
+    <section class="chapter article" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <h2 id="faq-title">Frequently asked questions</h2>
+        <h3>How do I install semi-cli?</h3>
+        <p>Install Python 3.11.4 or newer and pipx, then run <code>pipx install semi-cli</code> and <code>semi-cli --version</code>. Pin a version in reproducible jobs, for example <code>pipx install semi-cli==0.2.0</code>. No source checkout, GitHub sign-in, or separate uv install is required.</p>
+        <h3>Which semi-cli commands import and export models?</h3>
+        <p>Use <code>semi-cli to-ossie NAME -i INPUT -o DIR</code> to import a vendor model into Apache Ossie YAML. <code>run</code> is an alias. Use <code>semi-cli from-ossie NAME -i YAML -o FILE</code> to export one Ossie document to a vendor file. <code>export</code> is an alias. Load the converter first with <code>semi-cli load NAME</code>.</p>
+        <h3>What do semi-cli exit codes mean?</h3>
+        <p>Exit <code>0</code> means command success. Exit <code>1</code> means processing or validation failure. Exit <code>2</code> means usage or an unsupported operation, including a missing <code>lakehouse</code> or <code>unity-catalog</code> converter.</p>
+        <h3>How do I see flags for one command?</h3>
+        <p>Run <code>semi-cli --help</code> for the command list, or <code>semi-cli COMMAND --help</code> for one command. Use <code>semi-cli microsoft --help</code> to see a loaded converter's import or export options. Converter-specific options go after <code>--</code> on <code>to-ossie</code> or <code>from-ossie</code>.</p>
+        <h3>Is this CLI reference for an official Apache release?</h3>
+        <p>No. semi-cli is an independent community CLI for Apache Ossie (incubating). It is not an official Apache Software Foundation project or release. The package was renamed from <code>ossie-cli</code> to <code>semi-cli</code> in version 0.1.5 for Apache trademark reasons.</p>
+        <div class="related">
+          <article>
+            <h3>What is Apache Ossie?</h3>
+            <p>The spec, converters, and how this independent CLI uses them.</p>
+            <a class="plain-link" href="../apache-ossie/">Read the Ossie page</a>
+          </article>
+          <article>
+            <h3>Unity Catalog and Power BI</h3>
+            <p>Import scope, load prerequisites, and the missing Power BI export.</p>
+            <a class="plain-link" href="../unity-catalog-to-power-bi/">Read the Unity Catalog page</a>
+          </article>
+          <article>
+            <h3>Home guide</h3>
+            <p>Quickstart, converter matrix, and copyable command examples.</p>
+            <a class="plain-link" href="../#commands">Open the home command guide</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap row between">
+      <a class="brand" href="../">semi-cli</a>
+      <div class="row">
+        <a href="../apache-ossie/">Apache Ossie and semi-cli</a>
+        <a href="../unity-catalog-to-power-bi/">Unity Catalog</a>
+        <a href="../cli-reference/">CLI reference</a>
+        <a href="https://ossie.apache.org/?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=cli-footer-apache-ossie">Apache Ossie</a>
+        <a href="https://github.com/MikeCarlo/semi-cli-community/discussions?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=cli-footer-discussions">Discussions</a>
+        <a href="#top">Back to top &uarr;</a>
+      </div>
+    </div>
+    <p class="wrap">SEMI-CLI is licensed under the <a href="../LICENSE" download>MIT License</a> and provided &ldquo;as is,&rdquo; without warranty. Third-party components are subject to their own licenses.</p>
+    <p class="wrap">SEMI-CLI and semi-cli.tips are an independent, third-party project and are not affiliated with, endorsed by, or sponsored by the <a href="https://www.apache.org/?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=cli-footer-asf">Apache Software Foundation</a> or the <a href="https://ossie.apache.org/?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=cli-footer-disclaimer-apache-ossie">Apache Ossie</a> project. Apache&reg;, <a href="https://ossie.apache.org/?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=cli-footer-trademark-apache-ossie">Apache Ossie</a> (incubating), and Ossie&trade; are either registered trademarks or trademarks of the <a href="https://www.apache.org/?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=cli-footer-trademark-asf">Apache Software Foundation</a> in the United States and/or other countries.</p>
+  </footer>
+  <script>
+    const themeButton = document.querySelector(".theme");
+    themeButton.hidden = false;
+    themeButton.addEventListener("click", () => {
+      const root = document.documentElement;
+      root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    });
+    for (const snippet of document.querySelectorAll(".snippet")) {
+      const code = snippet.querySelector("code");
+      let bar = snippet.querySelector(".bar");
+      const button = document.createElement("button");
+      button.className = "copy";
+      button.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy</span>';
+      bar.append(button);
+      button.addEventListener("click", async () => {
+        const label = button.querySelector("span");
+        try {
+          await navigator.clipboard.writeText(code.textContent);
+          label.textContent = "Copied!";
+        } catch (error) {
+          label.textContent = "Copy failed";
+        }
+        setTimeout(() => { label.textContent = "Copy"; }, 2400);
+      });
+    }
+  </script>
+</body>
+</html>

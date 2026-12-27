@@ -31,10 +31,13 @@ jobs:
       - name: Stage the guide, license, and agent resources
         run: |
           mkdir _site
-          cp docs/site/index.html docs/site/orders.ossie.yaml docs/site/og-image.png docs/site/robots.txt docs/site/sitemap.xml docs/site/llms.txt docs/site/llms-full.txt LICENSE _site/
+          cp docs/site/index.html docs/site/orders.ossie.yaml docs/site/og-image.png docs/site/robots.txt docs/site/sitemap.xml docs/site/llms.txt docs/site/llms-full.txt docs/site/answer.css LICENSE _site/
           sed 's|](\.github/skills/|](skills/|g' AGENTS.md > _site/AGENTS.md
           for skill in semi-convert semi-edit semi-validate; do
             install -Dm644 ".github/skills/$skill/SKILL.md" "_site/skills/$skill/SKILL.md"
+          done
+          for page in apache-ossie unity-catalog-to-power-bi cli-reference; do
+            install -Dm644 "docs/site/$page/index.html" "_site/$page/index.html"
           done
       - uses: actions/upload-pages-artifact@v5
         with:

@@ -82,8 +82,11 @@ To upgrade an existing PyPI install, run `pipx upgrade semi-cli`.
   The [split-files guide](https://semi-cli.tips/#extract-workflow) shows the
   folder layout and `to-ossie --extract`.
 
-See the [command reference](https://semi-cli.tips/#commands) and
-[agent instructions](https://semi-cli.tips/AGENTS.md) for the full workflows.
+See the [command reference](https://semi-cli.tips/#commands),
+[CLI reference](https://semi-cli.tips/cli-reference/),
+[Apache Ossie overview](https://semi-cli.tips/apache-ossie/),
+[Unity Catalog notes](https://semi-cli.tips/unity-catalog-to-power-bi/),
+and [agent instructions](https://semi-cli.tips/AGENTS.md) for the full workflows.
 
 ## Join the community
 
@@ -105,10 +108,12 @@ from anything you share.
 
 ## Maintain the site
 
-Edit the [guide](docs/site/index.html), the [agent instructions](AGENTS.md),
+Edit the [guide](docs/site/index.html), the answer pages under
+`docs/site/apache-ossie/`, `docs/site/unity-catalog-to-power-bi/`, and
+`docs/site/cli-reference/`, the [agent instructions](AGENTS.md),
 or the [agent skills](.github/skills/). Open the HTML file locally to preview
 the guide; the [Pages workflow](.github/workflows/pages.yml) stages the
-linked downloads alongside it.
+linked downloads, shared stylesheet, and answer pages alongside it.
 
 GitHub Pages uses **GitHub Actions** as its source. Site changes on `main`
 deploy automatically, or you can run **Publish documentation** from the
