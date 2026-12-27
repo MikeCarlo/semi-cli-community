@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unity Catalog to Power BI with semi-cli | Apache Ossie</title>
+  <meta name="description" content="semi-cli imports Unity Catalog OSS exports into Apache Ossie YAML. It does not export Ossie models to Power BI. Independent community CLI.">
+  <link rel="canonical" href="https://semi-cli.tips/unity-catalog-to-power-bi/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="SEMI-CLI">
+  <meta property="og:url" content="https://semi-cli.tips/unity-catalog-to-power-bi/">
+  <meta property="og:title" content="Unity Catalog to Power BI with semi-cli | Apache Ossie">
+  <meta property="og:description" content="semi-cli imports Unity Catalog OSS exports into Apache Ossie YAML. It does not export Ossie models to Power BI. Independent community CLI.">
+  <meta property="og:image" content="https://semi-cli.tips/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="semi-cli computer bot mascot turning a database into YAML, with the tagline Semantic models. One CLI.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Unity Catalog to Power BI with semi-cli | Apache Ossie">
+  <meta name="twitter:description" content="semi-cli imports Unity Catalog OSS exports into Apache Ossie YAML. It does not export Ossie models to Power BI. Independent community CLI.">
+  <meta name="twitter:image" content="https://semi-cli.tips/og-image.png">
+  <meta name="twitter:image:alt" content="semi-cli computer bot mascot turning a database into YAML, with the tagline Semantic models. One CLI.">
+  <link rel="alternate" type="text/plain" title="LLM summary" href="../llms.txt">
+  <link rel="stylesheet" href="../answer.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://semi-cli.tips/unity-catalog-to-power-bi/#webpage",
+        "url": "https://semi-cli.tips/unity-catalog-to-power-bi/",
+        "name": "Unity Catalog to Power BI with semi-cli",
+        "description": "semi-cli imports Unity Catalog OSS exports into Apache Ossie YAML. It does not export Ossie models to Power BI. Independent community CLI.",
+        "isPartOf": { "@id": "https://semi-cli.tips/#website" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://semi-cli.tips/unity-catalog-to-power-bi/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "semi-cli", "item": "https://semi-cli.tips/" },
+          { "@type": "ListItem", "position": 2, "name": "Unity Catalog to Power BI with semi-cli", "item": "https://semi-cli.tips/unity-catalog-to-power-bi/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://semi-cli.tips/unity-catalog-to-power-bi/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can semi-cli convert Unity Catalog to Power BI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "semi-cli 0.2.0 can import a Unity Catalog OSS export folder or bundle.json into Apache Ossie YAML with to-ossie unity-catalog. It cannot export Ossie YAML to a Power BI semantic model. The microsoft adapter imports Power BI models; it has no from-ossie export adapter."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What Unity Catalog input does semi-cli accept?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The unity-catalog adapter expects a Unity Catalog OSS export folder or bundle.json. It does not connect to a live Unity Catalog metastore. If the converter is not loaded, to-ossie exits 2 and tells you to register it with semi-cli load unity-catalog --local PATH."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I load the Unity Catalog converter?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If unity-catalog is not already loaded, run semi-cli load unity-catalog --local PATH, pointing PATH at a local unity-catalog converter project whose console command is from-unity-catalog. Then confirm the version with semi-cli loaded."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I compare Unity Catalog and Power BI models?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Import each catalog into its own sources folder as Apache Ossie YAML: to-ossie unity-catalog for the Unity Catalog export, and to-ossie microsoft for the Power BI semantic model. Then use the admin-only ontology workflow to link, merge, and audit those Ossie documents. That comparison does not write a Power BI file."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is semi-cli an official Apache or Microsoft tool?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. semi-cli is an independent community CLI for Apache Ossie (incubating). It is not an official Apache Software Foundation project or release, and it is not a Microsoft Power BI product. The package was renamed from ossie-cli to semi-cli in version 0.1.5 for Apache trademark reasons."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    (() => {
+      const param = new URLSearchParams(window.location.search).get("scoutTheme");
+      const theme =
+        param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "ztrlcli1l0");</script>
+</head>
+<body id="top">
+  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="terminal" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9 0h7"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+  </svg>
+  <header>
+    <nav class="wrap row between" aria-label="Documentation">
+      <a class="brand row" href="../"><svg class="icon" aria-hidden="true"><use href="#terminal"/></svg>semi-cli</a>
+      <div class="nav-links row">
+        <a href="../">Home</a>
+        <a href="../apache-ossie/">Ossie</a>
+        <a href="../unity-catalog-to-power-bi/">Unity Catalog</a>
+        <a href="../cli-reference/">CLI reference</a>
+        <a href="../#quickstart">Quickstart</a>
+        <a href="../#faq">FAQ</a>
+      </div>
+      <div class="row">
+        <button class="theme" type="button" aria-label="Switch color theme" hidden>
+          <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg>
+          <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        </button>
+        <a class="plain-link" href="https://pypi.org/project/semi-cli/?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=uc-nav-pypi">PyPI<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <div class="article-hero wrap">
+      <p class="crumbs"><a href="../">semi-cli</a> / Unity Catalog</p>
+      <h1>Can semi-cli convert Unity Catalog to Power BI?</h1>
+      <p class="intro">semi-cli 0.2.0 can import a Unity Catalog OSS export into Apache Ossie (incubating) YAML. It cannot write a Power BI semantic model from that YAML. Power BI support in semi-cli is import-only.</p>
+      <p class="note tldr"><strong>TL;DR:</strong> Use <code>to-ossie unity-catalog</code> on a Unity Catalog OSS export folder or <code>bundle.json</code>. Use <code>to-ossie microsoft</code> to import Power BI. There is no <code>from-ossie microsoft</code> export. You can compare both catalogs as Ossie YAML, including with the admin-only ontology audit.</p>
+      <p class="note disclaimer">Trademark notice: semi-cli was renamed from <code>ossie-cli</code> in version 0.1.5 for Apache trademark reasons. semi-cli is an independent community CLI for Apache Ossie (incubating). It is not an official Apache Software Foundation project or release.</p>
+    </div>
+
+    <section class="chapter article" aria-labelledby="what-is-implemented">
+      <div class="wrap">
+        <h2 id="what-is-implemented">What Unity Catalog support does semi-cli implement?</h2>
+        <p>semi-cli 0.2.0 registers a <code>unity-catalog</code> import adapter. The published CLI describes the input as a Unity Catalog OSS export folder or <code>bundle.json</code>. The adapter calls the converter verb <code>from-unity-catalog</code>. The alias <code>unity_catalog</code> is also registered.</p>
+        <p>This adapter does not open a live Unity Catalog metastore, and it does not export Ossie YAML back to Unity Catalog. Databricks Metric View import and export use the separate <code>databricks</code> adapter.</p>
+        <p>If the Unity Catalog converter is not loaded, <code>to-ossie</code> exits <code>2</code> with this message:</p>
+        <div class="snippet">
+          <div class="bar row between">Exit 2 when unity-catalog is not loaded</div>
+          <pre><code>error: the Unity Catalog OSS converter is not loaded. Register it with `semi-cli load unity-catalog --local PATH` (unity-catalog/, `from-unity-catalog`), or copy an Ossie document with `semi-cli to-ossie ossie -i MODEL.ossie.yaml -o sources/unity-catalog --extract`</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter tint article" aria-labelledby="import-unity-catalog">
+      <div class="wrap">
+        <h2 id="import-unity-catalog">How do I import a Unity Catalog export into Ossie YAML?</h2>
+        <p>Install semi-cli 0.2.0, register the local converter, then import into a new output folder. Preview with <code>--dry-run</code> before writing files.</p>
+        <div class="snippet">
+          <div class="bar row between">Register the local Unity Catalog converter</div>
+          <pre><code>semi-cli load unity-catalog --local PATH</code></pre>
+        </div>
+        <div class="snippet">
+          <div class="bar row between">Preview the Unity Catalog import</div>
+          <pre><code>semi-cli to-ossie unity-catalog -i input/unity-catalog -o sources/unity-catalog --dry-run</code></pre>
+        </div>
+        <div class="snippet">
+          <div class="bar row between">Import and split the Ossie YAML</div>
+          <pre><code>semi-cli to-ossie unity-catalog -i input/unity-catalog -o sources/unity-catalog --extract</code></pre>
+        </div>
+        <p>Replace <code>PATH</code> with the local converter project. Replace <code>input/unity-catalog</code> with your export folder or <code>bundle.json</code>. <code>--extract</code> replaces an earlier extraction in that folder. Ask before replacing files. Then validate the Ossie output:</p>
+        <div class="snippet">
+          <div class="bar row between">Validate the imported Ossie documents</div>
+          <pre><code>semi-cli validate -i sources/unity-catalog --format json</code></pre>
+        </div>
+        <p>If you already have Ossie YAML, skip the converter and copy it with <code>semi-cli to-ossie ossie -i MODEL.ossie.yaml -o sources/unity-catalog --extract</code>.</p>
+      </div>
+    </section>
+
+    <section class="chapter article" aria-labelledby="power-bi-limit">
+      <div class="wrap">
+        <h2 id="power-bi-limit">Can semi-cli export that Ossie model to Power BI?</h2>
+        <p>No. semi-cli 0.2.0 export adapters are <code>snowflake</code> (Cortex Analyst YAML) and <code>databricks</code> (Metric View YAML, revision-dependent). The <code>microsoft</code> adapter is import-only. It reads Power BI <code>.bim</code>, <code>.pbip</code>, <code>.SemanticModel</code>, or TMDL folders and writes Apache Ossie YAML. It does not write a Power BI semantic model.</p>
+        <p>Microsoft conversion handles semantic models, not report visuals. BIM-only imports can use <code>semi-cli load microsoft --no-tom</code>. PBIP and TMDL imports need a full load and the .NET 10 SDK.</p>
+        <div class="snippet">
+          <div class="bar row between">Import a Power BI semantic model into Ossie YAML</div>
+          <pre><code>semi-cli load microsoft
+semi-cli to-ossie microsoft -i input/powerbi -o sources/powerbi --extract</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter tint article" aria-labelledby="compare-catalogs">
+      <div class="wrap">
+        <h2 id="compare-catalogs">How can I compare Unity Catalog and Power BI models?</h2>
+        <p>After both catalogs are Ossie YAML, keep each platform in its own <code>sources/&lt;platform&gt;/</code> folder. Later ontology commands read those files and do not rewrite them. The ontology workflow is admin-only. Permissions, RBAC, and security modeling are out of scope.</p>
+        <div class="snippet">
+          <div class="bar row between">Import both catalogs, then start the ontology audit</div>
+          <pre><code>semi-cli to-ossie unity-catalog -i input/unity-catalog -o sources/unity-catalog --extract
+semi-cli to-ossie microsoft -i input/powerbi -o sources/powerbi --extract
+semi-cli ontology init --name EnterpriseOntology
+semi-cli ontology link --sources sources --apply
+semi-cli ontology sot init
+semi-cli ontology merge -i ontology/EnterpriseOntology.ontology.yaml --sot sot-rules.yaml
+semi-cli ontology audit -i enterprise/Enterprise.ossie.yaml --format md -o enterprise/audit-report.md
+semi-cli ontology validate ontology enterprise sources</code></pre>
+        </div>
+        <p><code>ontology link</code> matches strongest evidence first: physical source, normalized name, overlapping keys and fields, then relationships. <code>--apply</code> writes high-confidence concepts, mappings, and relationships. Lower-confidence matches go to <code>ontology/link-proposals.yaml</code>. Ontology documents use the upstream root key <code>concepts</code>. Schema validity does not mean the catalogs agree. Read the audit report.</p>
+      </div>
+    </section>
+
+    <section class="chapter article" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <h2 id="faq-title">Frequently asked questions</h2>
+        <h3>Can semi-cli convert Unity Catalog to Power BI?</h3>
+        <p>semi-cli 0.2.0 can import a Unity Catalog OSS export folder or <code>bundle.json</code> into Apache Ossie YAML with <code>to-ossie unity-catalog</code>. It cannot export Ossie YAML to a Power BI semantic model. The <code>microsoft</code> adapter imports Power BI models; it has no <code>from-ossie</code> export adapter.</p>
+        <h3>What Unity Catalog input does semi-cli accept?</h3>
+        <p>The <code>unity-catalog</code> adapter expects a Unity Catalog OSS export folder or <code>bundle.json</code>. It does not connect to a live Unity Catalog metastore. If the converter is not loaded, <code>to-ossie</code> exits <code>2</code> and tells you to register it with <code>semi-cli load unity-catalog --local PATH</code>.</p>
+        <h3>How do I load the Unity Catalog converter?</h3>
+        <p>If <code>unity-catalog</code> is not already loaded, run <code>semi-cli load unity-catalog --local PATH</code>, pointing <code>PATH</code> at a local <code>unity-catalog</code> converter project whose console command is <code>from-unity-catalog</code>. Then confirm the version with <code>semi-cli loaded</code>.</p>
+        <h3>How can I compare Unity Catalog and Power BI models?</h3>
+        <p>Import each catalog into its own <code>sources</code> folder as Apache Ossie YAML: <code>to-ossie unity-catalog</code> for the Unity Catalog export, and <code>to-ossie microsoft</code> for the Power BI semantic model. Then use the admin-only ontology workflow to link, merge, and audit those Ossie documents. That comparison does not write a Power BI file.</p>
+        <h3>Is semi-cli an official Apache or Microsoft tool?</h3>
+        <p>No. semi-cli is an independent community CLI for Apache Ossie (incubating). It is not an official Apache Software Foundation project or release, and it is not a Microsoft Power BI product. The package was renamed from <code>ossie-cli</code> to <code>semi-cli</code> in version 0.1.5 for Apache trademark reasons.</p>
+        <div class="related">
+          <article>
+            <h3>What is Apache Ossie?</h3>
+            <p>How the spec and this independent CLI fit together.</p>
+            <a class="plain-link" href="../apache-ossie/">Read the Ossie page</a>
+          </article>
+          <article>
+            <h3>CLI reference</h3>
+            <p>Flags for load, to-ossie, validate, and ontology.</p>
+            <a class="plain-link" href="../cli-reference/">Open the CLI reference</a>
+          </article>
+          <article>
+            <h3>Home guide</h3>
+            <p>Converter matrix and the full ontology workflow.</p>
+            <a class="plain-link" href="../#ontology-workflow">Open the ontology guide</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap row between">
+      <a class="brand" href="../">semi-cli</a>
+      <div class="row">
+        <a href="../apache-ossie/">Apache Ossie and semi-cli</a>
+        <a href="../unity-catalog-to-power-bi/">Unity Catalog</a>
+        <a href="../cli-reference/">CLI reference</a>
+        <a href="https://ossie.apache.org/?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=uc-footer-apache-ossie">Apache Ossie</a>
+        <a href="https://github.com/MikeCarlo/semi-cli-community/discussions?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=uc-footer-discussions">Discussions</a>
+        <a href="#top">Back to top &uarr;</a>
+      </div>
+    </div>
+    <p class="wrap">SEMI-CLI is licensed under the <a href="../LICENSE" download>MIT License</a> and provided &ldquo;as is,&rdquo; without warranty. Third-party components are subject to their own licenses.</p>
+    <p class="wrap">SEMI-CLI and semi-cli.tips are an independent, third-party project and are not affiliated with, endorsed by, or sponsored by the <a href="https://www.apache.org/?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=uc-footer-asf">Apache Software Foundation</a> or the <a href="https://ossie.apache.org/?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=uc-footer-disclaimer-apache-ossie">Apache Ossie</a> project. Apache&reg;, <a href="https://ossie.apache.org/?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=uc-footer-trademark-apache-ossie">Apache Ossie</a> (incubating), and Ossie&trade; are either registered trademarks or trademarks of the <a href="https://www.apache.org/?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=uc-footer-trademark-asf">Apache Software Foundation</a> in the United States and/or other countries.</p>
+  </footer>
+  <script>
+    const themeButton = document.querySelector(".theme");
+    themeButton.hidden = false;
+    themeButton.addEventListener("click", () => {
+      const root = document.documentElement;
+      root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    });
+    for (const snippet of document.querySelectorAll(".snippet")) {
+      const code = snippet.querySelector("code");
+      let bar = snippet.querySelector(".bar");
+      const button = document.createElement("button");
+      button.className = "copy";
+      button.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy</span>';
+      bar.append(button);
+      button.addEventListener("click", async () => {
+        const label = button.querySelector("span");
+        try {
+          await navigator.clipboard.writeText(code.textContent);
+          label.textContent = "Copied!";
+        } catch (error) {
+          label.textContent = "Copy failed";
+        }
+        setTimeout(() => { label.textContent = "Copy"; }, 2400);
+      });
+    }
+  </script>
+</body>
+</html>

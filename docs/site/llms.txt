@@ -52,6 +52,9 @@ Ontology files use the upstream root key `concepts`. Later steps do not rewrite 
 ## Documentation & Agent Resources
 
 - [Documentation Home](https://semi-cli.tips/): Quickstart, installation troubleshooting, converter matrix, full command reference, split-files workflow, ontology audit workflow, agent guide, and FAQ.
+- [What is Apache Ossie (incubating)?](https://semi-cli.tips/apache-ossie/): What the Ossie spec is, and how independent semi-cli runs converters and validates YAML.
+- [Unity Catalog to Power BI with semi-cli](https://semi-cli.tips/unity-catalog-to-power-bi/): Unity Catalog OSS import scope, `--local` load prerequisite, and the fact that semi-cli does not export Ossie YAML to Power BI.
+- [semi-cli CLI reference](https://semi-cli.tips/cli-reference/): Installation, commands, flags, and examples for semi-cli 0.2.0.
 - [Full LLM Reference](https://semi-cli.tips/llms-full.txt): Complete self-contained plain-text documentation for LLMs and answer engines.
 - [Agent Instructions (AGENTS.md)](https://semi-cli.tips/AGENTS.md): Plain Markdown guide for coding agents.
 - [Sample Model (orders.ossie.yaml)](https://semi-cli.tips/orders.ossie.yaml): Minimal valid Apache Ossie YAML sample.

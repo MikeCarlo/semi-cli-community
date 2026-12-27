@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>semi-cli | Apache Ossie Semantic Model CLI</title>
-  <meta name="description" content="Convert Power BI, dbt, Cube, Omni, Databricks, Lakehouse, Unity Catalog, and Snowflake semantic models with semi-cli, an independent CLI for Apache Ossie (incubating) YAML. 0.2.0 adds an admin-only ontology audit workflow.">
+  <meta name="description" content="Independent CLI for Apache Ossie (incubating) YAML. Import vendor semantic models, validate them, and export to Snowflake or Databricks.">
   <link rel="canonical" href="https://semi-cli.tips/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SEMI-CLI">
   <meta property="og:url" content="https://semi-cli.tips/">
   <meta property="og:title" content="semi-cli | Apache Ossie Semantic Model CLI">
-  <meta property="og:description" content="Convert Power BI, dbt, Cube, Omni, Databricks, Lakehouse, Unity Catalog, and Snowflake semantic models with semi-cli, an independent CLI for Apache Ossie (incubating) YAML. 0.2.0 adds an admin-only ontology audit workflow.">
+  <meta property="og:description" content="Independent CLI for Apache Ossie (incubating) YAML. Import vendor semantic models, validate them, and export to Snowflake or Databricks.">
   <meta property="og:image" content="https://semi-cli.tips/og-image.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
   <meta property="og:image:alt" content="semi-cli computer bot mascot turning a database into YAML, with the tagline Semantic models. One CLI.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="semi-cli | Apache Ossie Semantic Model CLI">
-  <meta name="twitter:description" content="Convert Power BI, dbt, Cube, Omni, Databricks, Lakehouse, Unity Catalog, and Snowflake semantic models with semi-cli, an independent CLI for Apache Ossie (incubating) YAML. 0.2.0 adds an admin-only ontology audit workflow.">
+  <meta name="twitter:description" content="Independent CLI for Apache Ossie (incubating) YAML. Import vendor semantic models, validate them, and export to Snowflake or Databricks.">
   <meta name="twitter:image" content="https://semi-cli.tips/og-image.png">
   <meta name="twitter:image:alt" content="semi-cli computer bot mascot turning a database into YAML, with the tagline Semantic models. One CLI.">
   <link rel="alternate" type="text/markdown" title="Agent instructions" href="AGENTS.md">
@@ -37,7 +37,7 @@
           "ossie-cli"
         ],
         "url": "https://semi-cli.tips/",
-        "description": "Convert Power BI, dbt, Cube, Omni, Databricks, Lakehouse, Unity Catalog, and Snowflake semantic models with semi-cli, an independent CLI for Apache Ossie (incubating) YAML. 0.2.0 adds an admin-only ontology audit workflow."
+        "description": "Independent CLI for Apache Ossie (incubating) YAML. Import vendor semantic models, validate them, and export to Snowflake or Databricks."
       },
       {
         "@type": "SoftwareApplication",
@@ -55,7 +55,7 @@
         "installUrl": "https://pypi.org/project/semi-cli/",
         "license": "https://semi-cli.tips/LICENSE",
         "codeRepository": "https://github.com/MikeCarlo/semi-cli-community",
-        "description": "Convert Power BI, dbt, Cube, Omni, Databricks, Lakehouse, Unity Catalog, and Snowflake semantic models with semi-cli, an independent CLI for Apache Ossie (incubating) YAML. 0.2.0 adds an admin-only ontology audit workflow.",
+        "description": "Independent CLI for Apache Ossie (incubating) YAML. Import vendor semantic models, validate them, and export to Snowflake or Databricks.",
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -363,6 +363,14 @@
     .agent-intro li { padding-left: 8px; }
     .agent-intro li::marker { color: var(--cp-accent); font: bold 1rem var(--mono); }
     .agent-intro li + li { margin-top: 12px; }
+    .guide-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 28px; }
+    .guide-cards article {
+      border: 1px solid var(--cp-border); border-radius: 16px; padding: 24px; background: var(--cp-surface);
+      display: flex; flex-direction: column;
+    }
+    .guide-cards h3 { font: bold 1.12rem var(--mono); color: var(--cp-text); letter-spacing: -.025em; }
+    .guide-cards p { margin-top: 12px; flex: 1; }
+    .guide-cards .plain-link { align-self: flex-start; margin-top: 16px; }
     .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 40px 0 24px; }
     .skills article {
       border: 1px solid var(--cp-border); border-radius: 16px; padding: 24px; background: var(--cp-surface);
@@ -377,7 +385,7 @@
     footer .brand { font-size: 1.1rem; }
     footer p { margin-top: 12px; font-size: .88rem; color: var(--cp-secondary); }
     footer p a { font-size: inherit; text-decoration: underline; }
-    @media (max-width: 1236px) {
+    @media (max-width: 1360px) {
       .nav-external { display: none; }
     }
     @media (max-width: 1050px) {
@@ -397,7 +405,7 @@
       h1 { font-size: clamp(2rem, 10vw, 4.45rem); }
       .hero-art { width: min(90%, 440px); margin: 0 auto; }
       .intro { margin-top: 24px; }
-      .split, .agent-intro, .skills { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+      .split, .agent-intro, .skills, .guide-cards { grid-template-columns: minmax(0, 1fr); gap: 24px; }
       .sticky { position: static; }
       .search { margin-bottom: 0; }
       .skills { gap: 12px; margin-top: 24px; }
@@ -460,6 +468,7 @@
       <a class="brand row" href="#top"><svg class="icon" aria-hidden="true"><use href="#terminal"/></svg>semi-cli</a>
       <div class="nav-links row">
         <a href="#quickstart">Quickstart</a>
+        <a href="#guides">Guides</a>
         <a href="#converters">Converters</a>
         <a href="#commands">Commands</a>
         <a href="#ontology-workflow">Ontology</a>
@@ -492,6 +501,7 @@
         <div class="actions row">
           <a class="button" href="#quickstart">Get started <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
           <a class="button secondary" href="#commands"><svg class="icon" aria-hidden="true"><use href="#terminal"/></svg>Browse commands</a>
+          <a class="plain-link" href="#guides">Read the answer pages <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </div>
       <div class="hero-art">
@@ -566,6 +576,30 @@
         </svg>
       </div>
     </div>
+    <section class="chapter" id="guides" aria-labelledby="guides-title">
+      <div class="wrap">
+        <div class="label row"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Guides</div>
+        <h2 id="guides-title">Answer pages</h2>
+        <p>These pages answer common questions about Apache Ossie (incubating), Unity Catalog imports, and the semi-cli command line. semi-cli is an independent community CLI. It is not an official Apache Software Foundation project or release.</p>
+        <div class="guide-cards">
+          <article>
+            <h3>What is Apache Ossie?</h3>
+            <p>The incubating YAML spec for semantic metadata, and how semi-cli runs Ossie converters and validates the YAML they exchange.</p>
+            <a class="plain-link" href="apache-ossie/">Read the Ossie page <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </article>
+          <article>
+            <h3>Unity Catalog and Power BI</h3>
+            <p>Import a Unity Catalog OSS export into Ossie YAML. semi-cli does not export Ossie models to Power BI.</p>
+            <a class="plain-link" href="unity-catalog-to-power-bi/">Read the Unity Catalog page <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </article>
+          <article>
+            <h3>CLI reference</h3>
+            <p>Installation, commands, flags, and examples for semi-cli 0.2.0, including extract, validate, and ontology.</p>
+            <a class="plain-link" href="cli-reference/">Open the CLI reference <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </article>
+        </div>
+      </div>
+    </section>
     <section class="chapter tint" id="quickstart" aria-labelledby="start-title">
       <div class="wrap split">
         <div>
@@ -1358,6 +1392,9 @@ metrics:
     <div class="wrap row between">
       <a class="brand" href="#top">semi-cli</a>
       <div class="row">
+        <a href="apache-ossie/">What is Apache Ossie?</a>
+        <a href="unity-catalog-to-power-bi/">Unity Catalog</a>
+        <a href="cli-reference/">CLI reference</a>
         <a href="https://ossie.apache.org/?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=footer-apache-ossie">Apache Ossie</a>
         <a href="https://ossie.apache.org/community/?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=footer-apache-ossie-community">Apache Ossie community</a>
         <a href="https://github.com/apache/ossie-converters?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=footer-ossie-converters">Apache Ossie converters</a>

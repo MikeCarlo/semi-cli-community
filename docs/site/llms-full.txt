@@ -132,9 +132,20 @@ semi-cli 0.2.0 adds an admin-only `ontology` command group for multi-platform au
 ### How do I install and run semi-cli?
 Install Python 3.11.4 or newer and `pipx` on Windows, macOS, or Linux, then run `pipx install semi-cli`. No source checkout, GitHub sign-in, or separate `uv` install is required. Load a converter with `semi-cli load snowflake`, validate a model with `semi-cli validate -i orders.ossie.yaml`, and export with `semi-cli from-ossie snowflake -i orders.ossie.yaml -o out/orders.yml`. Microsoft PBIP and TMDL imports also require the .NET 10 SDK. `pipx install semi-cli` currently installs 0.2.0.
 
+## Answer pages
+
+- What is Apache Ossie (incubating)?: https://semi-cli.tips/apache-ossie/
+- Unity Catalog to Power BI with semi-cli: https://semi-cli.tips/unity-catalog-to-power-bi/
+- semi-cli CLI reference: https://semi-cli.tips/cli-reference/
+
+These pages state that semi-cli is an independent community CLI for Apache Ossie (incubating), not an official Apache Software Foundation project or release. The Unity Catalog page covers the 0.2.0 import adapter for a Unity Catalog OSS export folder or `bundle.json`. If that converter is not loaded, `to-ossie` exits 2 and names `semi-cli load unity-catalog --local PATH`. semi-cli has no Power BI export adapter.
+
 ## Verified Links
 
 - Home: https://semi-cli.tips/
+- What is Apache Ossie (incubating)?: https://semi-cli.tips/apache-ossie/
+- Unity Catalog to Power BI: https://semi-cli.tips/unity-catalog-to-power-bi/
+- CLI reference: https://semi-cli.tips/cli-reference/
 - LLM summary: https://semi-cli.tips/llms.txt
 - Agent instructions: https://semi-cli.tips/AGENTS.md
 - Sample model: https://semi-cli.tips/orders.ossie.yaml
