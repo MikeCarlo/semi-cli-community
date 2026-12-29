@@ -257,17 +257,39 @@ semi-cli compile work/orders -o out/orders.ossie.yaml</code></pre>
       <div class="wrap">
         <h2 id="ontology-title">What does the ontology command group do?</h2>
         <p>semi-cli 0.2.0 adds <code>ontology</code> for an admin-only multi-platform audit. The operator is assumed to have full access to every platform. Permissions, RBAC, and security modeling are out of scope. Convert each platform into <code>sources/&lt;platform&gt;/</code> first. Later ontology commands read those files and do not rewrite them.</p>
-        <p>Subcommands: <code>init</code>, <code>add-concept</code>, <code>relate</code>, <code>map</code>, <code>link</code>, <code>consolidate</code>, <code>check</code>, <code>set-truth</code>, <code>sot</code>, <code>merge</code>, <code>audit</code>, and <code>validate</code>. Most writing commands accept <code>--dry-run</code> and <code>--json</code>. Ontology documents use the upstream root key <code>concepts</code>. Mapping files are named <code>&lt;platform&gt;-&lt;model&gt;.mapping.yaml</code> in lowercase.</p>
+        <p>Subcommands: <code>init</code>, <code>add-concept</code>, <code>relate</code>, <code>map</code>, <code>link</code>, <code>compare</code>, <code>consolidate</code>, <code>check</code>, <code>set-truth</code>, <code>sot</code>, <code>merge</code>, <code>audit</code>, and <code>validate</code>. Most writing commands accept <code>--dry-run</code> and <code>--json</code>. Ontology documents use the upstream root key <code>concepts</code>. Mapping files are named <code>&lt;platform&gt;-&lt;model&gt;.mapping.yaml</code> in lowercase. The next CLI release adds identity checks, <code>compare</code>, and <code>link --approve</code> / <code>--reject</code>. Those commands are not in 0.2.0.</p>
         <div class="snippet">
-          <div class="bar row between">Admin-only ontology audit sequence</div>
-          <pre><code>semi-cli ontology init --name EnterpriseOntology
-semi-cli ontology link --sources sources --apply
-semi-cli ontology sot init
+          <div class="bar row between">Preview candidates as JSON</div>
+          <pre><code>semi-cli ontology link --sources sources --dry-run --json</code></pre>
+        </div>
+        <div class="snippet">
+          <div class="bar row between">Compare one named pair</div>
+          <pre><code>semi-cli ontology compare --left "sap:erp:Customer Sales Area" --right crm:sales:customer_sales_area --json</code></pre>
+        </div>
+        <div class="snippet">
+          <div class="bar row between">Create the draft ontology</div>
+          <pre><code>semi-cli ontology init --name EnterpriseOntology</code></pre>
+        </div>
+        <div class="snippet">
+          <div class="bar row between">Apply compatible clean matches</div>
+          <pre><code>semi-cli ontology link --sources sources --apply</code></pre>
+        </div>
+        <div class="snippet">
+          <div class="bar row between">Approve one remaining link</div>
+          <pre><code>semi-cli ontology link --approve --concept "Customer Sales Area" --member "sap:erp:Customer Sales Area" --member crm:sales:customer_sales_area --key crm:sales:customer_sales_area --reason "CRM sales area is intentionally aggregated across divisions."</code></pre>
+        </div>
+        <div class="snippet">
+          <div class="bar row between">Reject one remaining group</div>
+          <pre><code>semi-cli ontology link --reject --concept "Customer Sales Area" --member "sap:erp:Customer Sales Area" --member crm:sales:customer_sales_area --reason "These catalogs use different sales-area grains."</code></pre>
+        </div>
+        <div class="snippet">
+          <div class="bar row between">Continue the audit after reviewed links</div>
+          <pre><code>semi-cli ontology sot init
 semi-cli ontology merge -i ontology/EnterpriseOntology.ontology.yaml --sot sot-rules.yaml
 semi-cli ontology audit -i enterprise/Enterprise.ossie.yaml --format md -o enterprise/audit-report.md
 semi-cli ontology validate ontology enterprise sources</code></pre>
         </div>
-        <p><code>ontology link --apply</code> writes high-confidence concepts, mappings, and relationships. Lower-confidence matches go to <code>ontology/link-proposals.yaml</code>. <code>ontology sot set</code> accepts <code>--property</code>, <code>--source</code>, and optional <code>--fallback</code>. Ask before <code>--apply</code>, <code>--force</code>, or replacing files. Full examples are on the <a href="../#ontology-workflow">home guide</a>.</p>
+        <p>Preview works even when no ontology file exists yet. Read <code>confidence</code> and <code>identity</code> separately. <code>--apply</code> writes only compatible groups and holds back mismatches, unknown identity, current rejections, and stale decisions. Then approve or reject remaining pairs. <code>ontology sot set</code> accepts <code>--property</code>, <code>--source</code>, and optional <code>--fallback</code>. Ask before <code>init</code>, <code>--apply</code>, <code>--approve</code>, <code>--reject</code>, <code>--force</code>, or replacing files. Full examples are on the <a href="../#ontology-workflow">home guide</a>.</p>
       </div>
     </section>
 

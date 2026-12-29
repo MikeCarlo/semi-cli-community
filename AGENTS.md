@@ -48,6 +48,7 @@ Use explicit input and output paths. Quote paths containing spaces.
 | Serialize an Apache Ossie YAML model into separate files, or edit individual items | [semi-edit](.github/skills/semi-edit/SKILL.md) | `extract` to serialize; `validate` and `compile` to verify |
 | Check YAML or diagnose errors | [semi-validate](.github/skills/semi-validate/SKILL.md) | `validate -i PATH --format json` |
 | Link platform catalogs, apply Source-of-Truth rules, merge, and audit (0.2.0, admin-only) | this file, section below | `ontology init`, `ontology link`, `ontology sot`, `ontology merge`, `ontology audit` |
+| Judge whether catalogs describe the same concept and key | [semi-ontology-link](.github/skills/semi-ontology-link/SKILL.md) | `ontology link --dry-run --json`, `ontology compare`, `ontology link --approve`, `ontology link --reject`, `ontology link --apply` |
 
 In an Ossie workflow, **"serialize the files"** or a request for **"serialized
 files"** means run `semi-cli extract -i MODEL.ossie.yaml -o NEW_FOLDER`. This
@@ -68,15 +69,25 @@ Admin-only multi-platform audit (0.2.0; full access assumed; no
 RBAC). Convert each platform into `sources/<platform>/`. Later ontology
 commands read those files and do not rewrite them. Ontology documents use the
 upstream root key `concepts`. Mapping files are named
-`<platform>-<model>.mapping.yaml` in lowercase.
+`<platform>-<model>.mapping.yaml` in lowercase. Item ids are
+`platform:model:dataset`. Quote ids that contain spaces.
+
+The next CLI release adds identity checks, `ontology compare`, and
+`ontology link --approve` / `--reject`. Those commands are not in 0.2.0.
+Until that release is published, keep using the 0.2.0 preview and `--apply`
+flags that the installed CLI documents.
 
 ```text
 semi-cli to-ossie databricks -i input/databricks -o sources/databricks --extract
 semi-cli to-ossie lakehouse -i input/lakehouse -o sources/lakehouse --extract
 semi-cli to-ossie microsoft -i input/powerbi -o sources/powerbi --extract
 semi-cli to-ossie ossie -i model.ossie.yaml -o sources/<platform> --extract
+semi-cli ontology link --sources sources --dry-run --json
+semi-cli ontology compare --left PLATFORM:MODEL:DATASET --right PLATFORM:MODEL:DATASET --json
 semi-cli ontology init --name EnterpriseOntology
 semi-cli ontology link --sources sources --apply
+semi-cli ontology link --approve --concept NAME --member ITEM --member ITEM --key ITEM --reason TEXT
+semi-cli ontology link --reject --concept NAME --member ITEM --member ITEM --reason TEXT
 semi-cli ontology sot init
 semi-cli ontology merge -i ontology/EnterpriseOntology.ontology.yaml --sot sot-rules.yaml
 semi-cli ontology audit -i enterprise/Enterprise.ossie.yaml --format md -o enterprise/audit-report.md
@@ -84,11 +95,32 @@ semi-cli ontology validate ontology enterprise sources
 ```
 
 `ontology link` matches strongest evidence first: physical source, normalized
-name, overlapping keys and fields, then relationships. `--apply` writes
-high-confidence concepts, mappings, and relationships. Lower-confidence
-matches go to `ontology/link-proposals.yaml`. Use `ontology add-concept`,
+name, overlapping keys and fields, then relationships. Preview with
+`--dry-run --json` even when no ontology file exists yet. Read `confidence`
+and `identity` separately. `identity.status` is `compatible`, `mismatch`, or
+`unknown`. Identity compares declared `primary_key` count, names, and
+datatypes only. A missing declared key is `unknown`. Use `ontology compare`
+for a named pair that `link` did not group. Compare writes nothing.
+
+A clean match has the requested confidence, usually `high`, spans at least
+two platforms, has `identity.status` `compatible`, has no current rejection,
+and has no stale decision. After one batch approval, `--apply` writes only
+those compatible groups. It holds back `mismatch`, `unknown`, current
+rejections, and stale decisions in `result.held_back`. Then review each
+remaining pair. `--approve` writes that one concept, its mappings, and the
+history entry. `--reject` records the refusal. `--approve` and `--reject`
+require `--concept`, at least two `--member` values, and `--reason`.
+Approval also requires `--key` or repeated `--key-field ITEM.FIELD`.
+`--apply`, `--approve`, and `--reject` are mutually exclusive.
+
+`ontology map` keeps `--expression CONCEPT=DATASET.FIELD` for a one-field
+identifier. When `identify_by` has more than one name, pass repeatable
+`--identify CONCEPT.RELATIONSHIP=DATASET.FIELD`. Use `ontology add-concept`,
 `relate`, `map`, `consolidate`, `check`, `set-truth`, and `sot set|show` as
-needed. Ask before `--apply`, `--extract`, or replacing files.
+needed. Ask before `ontology init`, `--apply`, `--approve`, `--reject`,
+`--extract`, or replacing files. Review identity and any saved decision
+before treating a link as final. Schema validity does not mean two catalogs
+describe the same grain.
 
 Load only a missing, trusted converter with `semi-cli load NAME`. This uses
 the network, installs dependencies and can change the workspace's shared
@@ -117,7 +149,9 @@ semi-cli from-ossie snowflake -i orders.ossie.yaml -o out/orders.yml
 ## Guardrails and handoff
 
 - Respect existing edits. Get explicit approval before `drop`, `--force`,
-  replacing files or `to-ossie --extract` (it replaces prior extractions).
+  replacing files, `ontology init`, `ontology link --apply`,
+  `ontology link --approve`, `ontology link --reject`, or
+  `to-ossie --extract` (it replaces prior extractions).
   `drop NAME` removes **all** managed versions and forks of that exact name.
 - `to-ossie` writes to a **folder**; `from-ossie` writes one **file**.
   Preview imports with `--dry-run`, then use `--no-overwrite`. Check for

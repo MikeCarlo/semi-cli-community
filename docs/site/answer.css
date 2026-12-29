@@ -233,7 +233,7 @@ summary span { color: var(--cp-secondary); font-size: .96rem; }
 .agent-intro li { padding-left: 8px; }
 .agent-intro li::marker { color: var(--cp-accent); font: bold 1rem var(--mono); }
 .agent-intro li + li { margin-top: 12px; }
-.skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 40px 0 24px; }
+.skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin: 40px 0 24px; }
 .skills article {
   border: 1px solid var(--cp-border); border-radius: 16px; padding: 24px; background: var(--cp-surface);
   display: flex; flex-direction: column;

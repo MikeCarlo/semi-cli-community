@@ -111,7 +111,7 @@
             "name": "What does the semi-cli ontology command group do?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "semi-cli 0.2.0 adds an admin-only ontology command group for multi-platform audit. Convert each platform into sources/<platform>/, then run ontology init, ontology link --apply, ontology sot, ontology merge, ontology audit, and ontology validate. Ontology files use the Apache Ossie root key concepts. Permissions, RBAC, and security modeling are out of scope."
+              "text": "semi-cli 0.2.0 adds an admin-only ontology command group for multi-platform audit. Convert each platform into sources/<platform>/. The next CLI release adds identity checks, ontology compare, and ontology link --approve and --reject. Preview with ontology link --dry-run --json, apply clean compatible matches, then approve or reject remaining pairs. Continue with ontology sot, ontology merge, ontology audit, and ontology validate. Ontology files use the Apache Ossie root key concepts. Permissions, RBAC, and security modeling are out of scope."
             }
           }
         ]
@@ -371,7 +371,7 @@
     .guide-cards h3 { font: bold 1.12rem var(--mono); color: var(--cp-text); letter-spacing: -.025em; }
     .guide-cards p { margin-top: 12px; flex: 1; }
     .guide-cards .plain-link { align-self: flex-start; margin-top: 16px; }
-    .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 40px 0 24px; }
+    .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin: 40px 0 24px; }
     .skills article {
       border: 1px solid var(--cp-border); border-radius: 16px; padding: 24px; background: var(--cp-surface);
       display: flex; flex-direction: column;
@@ -460,7 +460,7 @@
   <a class="banner row" href="#agents">
     <svg class="icon" aria-hidden="true"><use href="#robot"/></svg>
     <strong>Agents Start Here</strong>
-    <span>Get the project brief and 3 ready-to-use skills</span>
+    <span>Get the project brief and 4 ready-to-use skills</span>
     <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
   </a>
   <header>
@@ -992,7 +992,7 @@ invalid key 'descripton' (did you mean 'description'?)</code></pre>
           <details id="ontology">
             <summary><b>ontology</b><span>Admin-only multi-platform audit &middot; 0.2.0</span></summary>
             <p>0.2.0 adds this command group. It is admin-only: the operator is assumed to have full access to every platform. Permissions, RBAC, and security modeling are out of scope. Ontology documents use the upstream Apache Ossie root key <code>concepts</code>. Mapping files are named <code>&lt;platform&gt;-&lt;model&gt;.mapping.yaml</code> in lowercase so <code>sales</code> and <code>Sales</code> stay distinct on case-insensitive filesystems. Later steps read <code>sources/</code> and do not rewrite those files. See <a href="#ontology-workflow">the full workflow</a>.</p>
-            <p>Open a subcommand below for two copyable examples. Use <code>semi-cli ontology SUBCOMMAND --help</code> for exact flags. Preview writing commands with <code>--dry-run</code>. Ask before <code>--apply</code>, <code>--force</code>, or replacing files.</p>
+            <p>Open a subcommand below for two copyable examples. Use <code>semi-cli ontology SUBCOMMAND --help</code> for exact flags. Preview writing commands with <code>--dry-run</code>. The next CLI release adds identity checks, <code>compare</code>, and <code>link --approve</code> / <code>--reject</code>. Ask before <code>init</code>, <code>--apply</code>, <code>--approve</code>, <code>--reject</code>, <code>--force</code>, or replacing files.</p>
             <div class="snippet">
               <div class="bar row between">List ontology subcommands</div>
               <pre><code>semi-cli ontology --help</code></pre>
@@ -1034,7 +1034,7 @@ invalid key 'descripton' (did you mean 'description'?)</code></pre>
               </details>
               <details id="ontology-map">
                 <summary><b>map</b><span>Map one catalog document onto the ontology</span></summary>
-                <p class="example-note">Writes a lowercase mapping file such as <code>ontology/mappings/powerbi-sales.mapping.yaml</code>.</p>
+                <p class="example-note">Writes a lowercase mapping file such as <code>ontology/mappings/powerbi-sales.mapping.yaml</code>. Keep <code>--expression CONCEPT=DATASET.FIELD</code> for a one-field identifier. When <code>identify_by</code> has more than one name, pass repeatable <code>--identify CONCEPT.RELATIONSHIP=DATASET.FIELD</code>.</p>
                 <div class="snippet">
                   <div class="bar row between">Map the Power BI Sales catalog</div>
                   <pre><code>semi-cli ontology map -i sources/powerbi/Sales.ossie.yaml --ontology ontology/EnterpriseOntology.ontology.yaml --catalog powerbi --bind "Dim Customer=Dim Customer" --expression "Dim Customer=Dim Customer.Customer Key" --field "Dim Customer.name=Dim Customer.Customer Name"</code></pre>
@@ -1043,17 +1043,54 @@ invalid key 'descripton' (did you mean 'description'?)</code></pre>
                   <div class="bar row between">Preview the Databricks gold mapping</div>
                   <pre><code>semi-cli ontology map -i sources/databricks/gold.ossie.yaml --ontology ontology/EnterpriseOntology.ontology.yaml --catalog databricks --bind "Dim Customer=dim_customer" --expression "Dim Customer=dim_customer.customer_id" --field "Dim Customer.name=dim_customer.customer_name" --dry-run --json</code></pre>
                 </div>
+                <div class="snippet">
+                  <div class="bar row between">Map a composite sales-area key</div>
+                  <pre><code>semi-cli ontology map -i sources/crm/sales.ossie.yaml --ontology ontology/EnterpriseOntology.ontology.yaml --catalog crm --bind "Customer Sales Area=customer_sales_area" --identify "Customer Sales Area.sales_org=customer_sales_area.sales_org" --identify "Customer Sales Area.dist_channel=customer_sales_area.dist_channel" --identify "Customer Sales Area.customer_id=customer_sales_area.customer_id"</code></pre>
+                </div>
               </details>
               <details id="ontology-link">
-                <summary><b>link</b><span>Discover and apply cross-platform concept links</span></summary>
-                <p class="example-note">Matches strongest evidence first. <code>--apply</code> writes high-confidence concepts, mappings, and relationships. Lower-confidence matches go to <code>ontology/link-proposals.yaml</code>.</p>
+                <summary><b>link</b><span>Discover, review, and write concept links</span></summary>
+                <p class="example-note">Matches strongest evidence first: physical source, normalized name, overlapping keys and fields, then relationships. Preview with <code>--dry-run --json</code> even when no ontology file exists yet. The next CLI release adds declared-key <code>identity</code> and saved <code>decision</code> fields. Read <code>confidence</code> and <code>identity</code> separately. <code>identity.status</code> is <code>compatible</code>, <code>mismatch</code>, or <code>unknown</code>. Identity compares declared <code>primary_key</code> count, names, and datatypes only. A missing declared key is <code>unknown</code>. <code>--apply</code> writes a group only when confidence meets the threshold, the group spans at least two platforms, and identity is <code>compatible</code>, or a still-valid approval covers that exact member set. It holds back <code>mismatch</code>, <code>unknown</code>, current rejections, and stale decisions in <code>result.held_back</code>. <code>--apply</code>, <code>--approve</code>, and <code>--reject</code> are mutually exclusive.</p>
                 <div class="snippet">
-                  <div class="bar row between">Apply high-confidence links</div>
+                  <div class="bar row between">Preview every candidate as JSON</div>
+                  <pre><code>semi-cli ontology link --sources sources --dry-run --json</code></pre>
+                </div>
+                <div class="snippet">
+                  <div class="bar row between">Preview matches without writing</div>
+                  <pre><code>semi-cli ontology link --sources sources --json</code></pre>
+                </div>
+                <div class="snippet">
+                  <div class="bar row between">Apply compatible high-confidence links</div>
                   <pre><code>semi-cli ontology link --sources sources --apply</code></pre>
                 </div>
                 <div class="snippet">
                   <div class="bar row between">Preview medium-confidence matches as JSON</div>
                   <pre><code>semi-cli ontology link --sources sources --min-confidence medium --dry-run --json</code></pre>
+                </div>
+                <div class="snippet">
+                  <div class="bar row between">Approve one reviewed link</div>
+                  <pre><code>semi-cli ontology link --approve --concept "Customer Sales Area" --member "sap:erp:Customer Sales Area" --member crm:sales:customer_sales_area --key crm:sales:customer_sales_area --align "sap:erp:Customer Sales Area.KUNNR=crm:sales:customer_sales_area.customer_id" --reason "CRM sales area is intentionally aggregated across divisions."</code></pre>
+                </div>
+                <div class="snippet">
+                  <div class="bar row between">Approve with named key fields</div>
+                  <pre><code>semi-cli ontology link --approve --concept "Customer Sales Area" --member "warehouse:mart:CustomerSalesArea" --member crm:sales:customer_sales_area --key-field "warehouse:mart:CustomerSalesArea.sales_org" --key-field "warehouse:mart:CustomerSalesArea.dist_channel" --key-field "warehouse:mart:CustomerSalesArea.customer_id" --key-field crm:sales:customer_sales_area.sales_org --key-field crm:sales:customer_sales_area.dist_channel --key-field crm:sales:customer_sales_area.customer_id --reason "Each catalog uses these three fields as the sales-area key."</code></pre>
+                </div>
+                <div class="snippet">
+                  <div class="bar row between">Reject one group</div>
+                  <pre><code>semi-cli ontology link --reject --concept "Customer Sales Area" --member "sap:erp:Customer Sales Area" --member crm:sales:customer_sales_area --reason "These catalogs use different sales-area grains."</code></pre>
+                </div>
+                <p><code>link --json</code> preview candidates keep <code>concept</code>, <code>confidence</code>, <code>evidence</code>, <code>platforms</code>, and <code>items</code>. Each item includes <code>id</code>, <code>primary_key</code>, and <code>declared_key</code>. Each candidate also includes <code>identity</code> and <code>decision</code>. <code>identity.reasons</code> values are <code>missing_declared_key</code>, <code>missing_key_field</code>, <code>missing_datatype</code>, <code>key_field_count</code>, <code>key_field_names</code>, and <code>key_field_types</code>. Each <code>identity.pairs[]</code> object has <code>left</code>, <code>right</code>, <code>status</code>, <code>reasons</code>, <code>left_key</code>, <code>right_key</code>, <code>count.left</code>, <code>count.right</code>, <code>unpaired_left</code>, <code>unpaired_right</code>, <code>type_mismatches[]</code>, <code>order_differs</code>, and <code>pairs[]</code>. <code>order_differs</code> is informational. <code>decision</code> is <code>null</code> when nothing is saved. Otherwise it has <code>action</code>, <code>reason</code>, <code>chosen_key</code>, <code>concept</code>, <code>stale</code>, <code>identify_by</code>, and <code>decided_at</code>. Preview <code>result.decisions</code> lists the latest decision for pairs <code>link</code> did not rediscover. <code>link --approve --json</code> returns <code>result.decision</code>, <code>result.gaps</code>, and <code>result.changed</code>.</p>
+              </details>
+              <details id="ontology-compare">
+                <summary><b>compare</b><span>Compare one named dataset pair</span></summary>
+                <p class="example-note">The next CLI release adds <code>compare</code>. It writes nothing. Use it for a pair <code>link</code> would not discover. Exit <code>0</code> when the comparison ran. Exit <code>2</code> for a bad id or missing dataset. Item ids are <code>platform:model:dataset</code>. Quote ids that contain spaces. <code>compare --json</code> returns the same candidate object, including <code>identity</code> and <code>decision</code>, under <code>result.candidate</code>.</p>
+                <div class="snippet">
+                  <div class="bar row between">Compare two named datasets as JSON</div>
+                  <pre><code>semi-cli ontology compare --left "sap:erp:Customer Sales Area" --right crm:sales:customer_sales_area --json</code></pre>
+                </div>
+                <div class="snippet">
+                  <div class="bar row between">Compare a pair from an explicit sources folder</div>
+                  <pre><code>semi-cli ontology compare --left "sap:erp:Customer Sales Area" --right crm:sales:customer_sales_area --sources sources --json</code></pre>
                 </div>
               </details>
               <details id="ontology-consolidate">
@@ -1235,7 +1272,7 @@ metrics:
         <div class="sticky">
           <div class="label row"><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Audit</div>
           <h2 id="ontology-workflow-title">Link platforms with ontology</h2>
-          <p>0.2.0 can convert each platform into <code>sources/&lt;platform&gt;/</code>, link matching datasets through Apache Ossie concepts, apply Source-of-Truth rules, merge one Enterprise Ossie object, and write an audit report. This is an admin-only workflow. Permissions, RBAC, and security modeling are out of scope.</p>
+          <p>0.2.0 can convert each platform into <code>sources/&lt;platform&gt;/</code>, link matching datasets through Apache Ossie concepts, apply Source-of-Truth rules, merge one Enterprise Ossie object, and write an audit report. The next CLI release adds identity checks, <code>ontology compare</code>, and <code>ontology link --approve</code> / <code>--reject</code>. This is an admin-only workflow. Permissions, RBAC, and security modeling are out of scope.</p>
           <p>Command flags are listed under <a href="#ontology"><code>ontology</code></a>. Release notes are in the <a href="https://github.com/MikeCarlo/semi-cli-community/tree/main/releases/0.2.0?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=ontology-release-020">0.2.0 release notes</a>.</p>
         </div>
         <div>
@@ -1258,17 +1295,33 @@ metrics:
             <pre><code>semi-cli to-ossie ossie -i model.ossie.yaml -o sources/powerbi --extract</code></pre>
           </div>
           <p>If <code>lakehouse</code> or <code>unity-catalog</code> is not loaded, <code>to-ossie</code> exits <code>2</code> and names the <code>--local</code> load path. Use <code>to-ossie ossie</code> when the document is already Ossie YAML.</p>
-          <h3 id="ontology-init-link">Create the ontology and link matches</h3>
-          <p><code>ontology init</code> writes a draft with the upstream root key <code>concepts</code>. <code>ontology link --apply</code> matches datasets strongest evidence first and writes high-confidence concepts, mappings, and relationships. Review <code>ontology/link-proposals.yaml</code> for lower-confidence matches. Mapping files use lowercase <code>&lt;platform&gt;-&lt;model&gt;.mapping.yaml</code> names. More examples are under <a href="#ontology-init"><code>init</code></a> and <a href="#ontology-link"><code>link</code></a>.</p>
+          <h3 id="ontology-init-link">Preview, apply clean matches, then review the rest</h3>
+          <p>Preview every candidate first. The preview works even when no ontology file exists yet. Read match <code>confidence</code> and declared-key <code>identity</code> separately. If a person names a pair that <code>link</code> did not group, compare it. Ask before <code>ontology init</code>. A clean match has the requested confidence, usually <code>high</code>, spans at least two platforms, has <code>identity.status</code> <code>compatible</code>, has no current rejection, and has no stale decision. Apply those compatible groups before individual approvals. Then approve or reject each remaining pair. Mapping files use lowercase <code>&lt;platform&gt;-&lt;model&gt;.mapping.yaml</code> names. More examples are under <a href="#ontology-init"><code>init</code></a>, <a href="#ontology-link"><code>link</code></a>, and <a href="#ontology-compare"><code>compare</code></a>.</p>
+          <div class="snippet">
+            <div class="bar row between">Preview every candidate as JSON</div>
+            <pre><code>semi-cli ontology link --sources sources --dry-run --json</code></pre>
+          </div>
+          <div class="snippet">
+            <div class="bar row between">Compare one named pair</div>
+            <pre><code>semi-cli ontology compare --left "sap:erp:Customer Sales Area" --right crm:sales:customer_sales_area --json</code></pre>
+          </div>
           <div class="snippet">
             <div class="bar row between">Create the draft ontology</div>
             <pre><code>semi-cli ontology init --name EnterpriseOntology</code></pre>
           </div>
           <div class="snippet">
-            <div class="bar row between">Apply high-confidence links</div>
+            <div class="bar row between">Apply compatible clean matches</div>
             <pre><code>semi-cli ontology link --sources sources --apply</code></pre>
           </div>
-          <p>Use <code>add-concept</code>, <code>relate</code>, and <code>map</code> to author items by hand. Use <code>consolidate</code> and <code>check</code> to gather copies and list disagreements.</p>
+          <div class="snippet">
+            <div class="bar row between">Approve one remaining link</div>
+            <pre><code>semi-cli ontology link --approve --concept "Customer Sales Area" --member "sap:erp:Customer Sales Area" --member crm:sales:customer_sales_area --key crm:sales:customer_sales_area --reason "CRM sales area is intentionally aggregated across divisions."</code></pre>
+          </div>
+          <div class="snippet">
+            <div class="bar row between">Reject one remaining group</div>
+            <pre><code>semi-cli ontology link --reject --concept "Customer Sales Area" --member "sap:erp:Customer Sales Area" --member crm:sales:customer_sales_area --reason "These catalogs use different sales-area grains."</code></pre>
+          </div>
+          <p>Use <code>add-concept</code>, <code>relate</code>, and <code>map</code> to author items by hand. Use <code>consolidate</code> and <code>check</code> to gather copies and list disagreements. Review identity and any saved decision before treating a link as final. Schema validity does not mean two catalogs describe the same grain.</p>
           <h3 id="ontology-sot-merge">Set Source-of-Truth rules and merge</h3>
           <p><code>ontology sot</code> writes <code>sot-rules.yaml</code>. <code>set-truth</code> can override one property. Merge resolves each property by that precedence, keeps expression dialects, and writes one Enterprise Ossie object with provenance in <code>OSSIE_KNOWLEDGE_CATALOG</code>.</p>
           <div class="snippet">
@@ -1303,7 +1356,7 @@ metrics:
           <div>
             <div class="label row"><svg class="icon" aria-hidden="true"><use href="#robot"/></svg>Agent guide</div>
             <h2 id="agent-title">Agents Start Here</h2>
-            <p>Working with a coding agent? Give it this brief and a task. The repository also includes a plain Markdown guide and three skills for repeatable workflows.</p>
+            <p>Working with a coding agent? Give it this brief and a task. The repository also includes a plain Markdown guide and four skills for repeatable workflows.</p>
             <div class="actions row">
               <button class="button" id="copy-brief" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy agent brief</span></button>
               <a class="plain-link resource" href="AGENTS.md">Read AGENTS.md <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
@@ -1314,7 +1367,7 @@ metrics:
             <li>Check <code>semi-cli loaded</code> and <code>semi-cli list --json</code>. Use <code>semi-cli load NAME</code> for a missing trusted converter and its spec. Check the supported direction and version.</li>
             <li>Import with <code>semi-cli to-ossie NAME -i INPUT -o DIR --dry-run</code>, then replace the preview flag with <code>--no-overwrite</code>. For edits, <code>extract</code> then <code>compile</code>. Export with <code>semi-cli from-ossie NAME -i YAML -o FILE</code>.</li>
             <li>Run <code>semi-cli validate -i YAML --format json</code> before export or handoff. Exit 0 means success, 1 failure, 2 usage error. Report warnings, paths and skipped checks. Ask before replacing files, using <code>--force</code> or <code>--extract</code>, or running <code>drop</code>.</li>
-            <li>0.2.0: for an admin-only multi-platform audit, convert each platform into <code>sources/&lt;platform&gt;/</code>, then run <code>ontology init</code>, <code>ontology link --apply</code>, <code>ontology sot</code>, <code>ontology merge</code>, <code>ontology audit</code>, and <code>ontology validate</code>. Do not rewrite <code>sources/</code>. Ontology files use the root key <code>concepts</code>.</li>
+            <li>0.2.0: for an admin-only multi-platform audit, convert each platform into <code>sources/&lt;platform&gt;/</code>. The next CLI release adds identity review: preview with <code>ontology link --dry-run --json</code>, compare named pairs, ask before <code>ontology init</code>, apply clean compatible matches, then <code>--approve</code> or <code>--reject</code> remaining pairs. Continue with <code>ontology sot</code>, <code>ontology merge</code>, <code>ontology audit</code>, and <code>ontology validate</code>. Do not rewrite <code>sources/</code>. Ontology files use the root key <code>concepts</code>.</li>
           </ol>
         </div>
         <div class="skills">
@@ -1332,6 +1385,11 @@ metrics:
             <h3 class="row"><svg class="icon" aria-hidden="true"><use href="#check"/></svg>semi-validate</h3>
             <p>“Validate this folder in strict mode. Save JSON reports and list invalid keys with their file and line number.”</p>
             <a class="plain-link resource" href="skills/semi-validate/SKILL.md" aria-label="Read semi-validate skill">Read skill <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+          </article>
+          <article>
+            <h3 class="row"><svg class="icon" aria-hidden="true"><use href="#check"/></svg>semi-ontology-link</h3>
+            <p>“Preview catalog matches, check declared-key identity, apply clean links, then approve or reject the remaining pairs.”</p>
+            <a class="plain-link resource" href="skills/semi-ontology-link/SKILL.md" aria-label="Read semi-ontology-link skill">Read skill <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
           </article>
         </div>
         <p>Open the repo in an agent that supports <code>.github/skills</code> and ask for a task by name. For other agents, supply the linked <code>SKILL.md</code> as context alongside the brief. Each skill includes commands, checks and how to report the result.</p>
@@ -1359,7 +1417,7 @@ metrics:
           <p>For importing into Apache Ossie YAML (<code>semi-cli to-ossie</code>), <code>semi-cli</code> supports Microsoft Power BI (<code>.bim</code>, <code>.pbip</code>, <code>.SemanticModel</code>, and TMDL folders), dbt (<code>semantic_manifest.json</code>), Cube, Omni, and Databricks Metric Views. 0.2.0 also registers <code>lakehouse</code> and <code>unity-catalog</code> import adapters and a built-in <code>to-ossie ossie</code> passthrough for documents that are already Ossie YAML. For exporting from Apache Ossie YAML (<code>semi-cli from-ossie</code>), it supports Snowflake Cortex Analyst YAML and Databricks Metric Views. Run <code>semi-cli list --json</code> to check direction support for each converter.</p>
 
           <h3 id="faq-ontology">What does the semi-cli ontology command group do?</h3>
-          <p><code>semi-cli</code> 0.2.0 adds an admin-only <code>ontology</code> command group for multi-platform audit. Convert each platform into <code>sources/&lt;platform&gt;/</code>, then run <code>ontology init</code>, <code>ontology link --apply</code>, <code>ontology sot</code>, <code>ontology merge</code>, <code>ontology audit</code>, and <code>ontology validate</code>. Ontology files use the Apache Ossie root key <code>concepts</code>. Permissions, RBAC, and security modeling are out of scope. See <a href="#ontology-workflow">Link platforms with ontology</a>.</p>
+          <p><code>semi-cli</code> 0.2.0 adds an admin-only <code>ontology</code> command group for multi-platform audit. Convert each platform into <code>sources/&lt;platform&gt;/</code>. The next CLI release adds identity checks, <code>ontology compare</code>, and <code>ontology link --approve</code> / <code>--reject</code>. Preview matches, apply clean compatible groups, then approve or reject remaining pairs. Continue with <code>ontology sot</code>, <code>ontology merge</code>, <code>ontology audit</code>, and <code>ontology validate</code>. Ontology files use the Apache Ossie root key <code>concepts</code>. Permissions, RBAC, and security modeling are out of scope. See <a href="#ontology-workflow">Link platforms with ontology</a>.</p>
 
           <h3 id="faq-install">How do I install and run semi-cli?</h3>
           <p>Install Python 3.11.4 or newer and <a href="https://pipx.pypa.io/stable/?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=faq-pipx">pipx</a> on Windows, macOS, or Linux, then run <code>pipx install semi-cli</code>. No source checkout, GitHub sign-in, or separate <code>uv</code> install is required. Load a converter with <code>semi-cli load snowflake</code>, validate a model with <code>semi-cli validate -i orders.ossie.yaml</code>, and export with <code>semi-cli from-ossie snowflake -i orders.ossie.yaml -o out/orders.yml</code>. Microsoft PBIP and TMDL imports also require the .NET 10 SDK.</p>

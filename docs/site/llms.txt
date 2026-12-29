@@ -32,22 +32,26 @@ semi-cli from-ossie snowflake -i orders.ossie.yaml -o out/orders.yml
 
 ## Ontology audit (0.2.0)
 
-Admin-only workflow. Convert each platform into `sources/<platform>/`, then:
+Admin-only workflow. Convert each platform into `sources/<platform>/`. The next CLI release adds identity checks, `ontology compare`, and `ontology link --approve` / `--reject`. Preview first, apply clean compatible matches, then approve or reject remaining pairs:
 
 ```text
 semi-cli to-ossie databricks -i input/databricks -o sources/databricks --extract
 semi-cli to-ossie lakehouse -i input/lakehouse -o sources/lakehouse --extract
 semi-cli to-ossie microsoft -i input/powerbi -o sources/powerbi --extract
 semi-cli to-ossie ossie -i model.ossie.yaml -o sources/<platform> --extract
+semi-cli ontology link --sources sources --dry-run --json
+semi-cli ontology compare --left PLATFORM:MODEL:DATASET --right PLATFORM:MODEL:DATASET --json
 semi-cli ontology init --name EnterpriseOntology
 semi-cli ontology link --sources sources --apply
+semi-cli ontology link --approve --concept NAME --member ITEM --member ITEM --key ITEM --reason TEXT
+semi-cli ontology link --reject --concept NAME --member ITEM --member ITEM --reason TEXT
 semi-cli ontology sot init
 semi-cli ontology merge -i ontology/EnterpriseOntology.ontology.yaml --sot sot-rules.yaml
 semi-cli ontology audit -i enterprise/Enterprise.ossie.yaml --format md -o enterprise/audit-report.md
 semi-cli ontology validate ontology enterprise sources
 ```
 
-Ontology files use the upstream root key `concepts`. Later steps do not rewrite `sources/`. Permissions, RBAC, and security modeling are out of scope.
+Ontology files use the upstream root key `concepts`. Later steps do not rewrite `sources/`. Permissions, RBAC, and security modeling are out of scope. Schema validity does not mean two catalogs describe the same grain.
 
 ## Documentation & Agent Resources
 
@@ -61,6 +65,7 @@ Ontology files use the upstream root key `concepts`. Later steps do not rewrite 
 - [Skill: semi-convert](https://semi-cli.tips/skills/semi-convert/SKILL.md): Discover, load, and run import/export converters.
 - [Skill: semi-edit](https://semi-cli.tips/skills/semi-edit/SKILL.md): Extract models into item files, edit, compile, and verify.
 - [Skill: semi-validate](https://semi-cli.tips/skills/semi-validate/SKILL.md): Validate Ossie YAML and diagnose errors in text or JSON.
+- [Skill: semi-ontology-link](https://semi-cli.tips/skills/semi-ontology-link/SKILL.md): Preview catalog matches, check declared-key identity, apply clean links, then approve or reject remaining pairs.
 
 ## Packages, Community & Upstream Apache Ossie
 

@@ -197,6 +197,7 @@ semi-cli to-ossie microsoft -i input/powerbi -o sources/powerbi --extract</code>
           <div class="bar row between">Import both catalogs, then start the ontology audit</div>
           <pre><code>semi-cli to-ossie unity-catalog -i input/unity-catalog -o sources/unity-catalog --extract
 semi-cli to-ossie microsoft -i input/powerbi -o sources/powerbi --extract
+semi-cli ontology link --sources sources --dry-run --json
 semi-cli ontology init --name EnterpriseOntology
 semi-cli ontology link --sources sources --apply
 semi-cli ontology sot init
@@ -204,7 +205,7 @@ semi-cli ontology merge -i ontology/EnterpriseOntology.ontology.yaml --sot sot-r
 semi-cli ontology audit -i enterprise/Enterprise.ossie.yaml --format md -o enterprise/audit-report.md
 semi-cli ontology validate ontology enterprise sources</code></pre>
         </div>
-        <p><code>ontology link</code> matches strongest evidence first: physical source, normalized name, overlapping keys and fields, then relationships. <code>--apply</code> writes high-confidence concepts, mappings, and relationships. Lower-confidence matches go to <code>ontology/link-proposals.yaml</code>. Ontology documents use the upstream root key <code>concepts</code>. Schema validity does not mean the catalogs agree. Read the audit report.</p>
+        <p><code>ontology link</code> matches strongest evidence first: physical source, normalized name, overlapping keys and fields, then relationships. The next CLI release adds identity checks, <code>ontology compare</code>, and <code>ontology link --approve</code> / <code>--reject</code>. Preview first, apply clean compatible matches, then approve or reject remaining pairs. Ontology documents use the upstream root key <code>concepts</code>. Schema validity does not mean the catalogs agree or describe the same grain. Read the audit report.</p>
       </div>
     </section>
 

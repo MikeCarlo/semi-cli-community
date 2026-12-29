@@ -73,6 +73,16 @@ To upgrade an existing PyPI install, run `pipx upgrade semi-cli`.
   Permissions, RBAC, and security modeling are out of scope. See the
   [ontology workflow](https://semi-cli.tips/#ontology-workflow) and the
   [0.2.0 release notes](releases/0.2.0/README.md).
+- **Ontology identity review (next CLI release):** After catalogs sit in
+  `sources/<platform>/`, preview with `ontology link --sources sources
+  --dry-run --json`. Read match `confidence` and declared-key `identity`
+  separately. Use `ontology compare` for a named pair. Apply clean,
+  compatible matches with `ontology link --apply`, then record remaining
+  pairs with `ontology link --approve` or `ontology link --reject`. These
+  commands are not in 0.2.0. Ask before `ontology init`, `--apply`,
+  `--approve`, `--reject`, or replacing files. Schema validity does not
+  mean two catalogs describe the same grain. See the
+  [semi-ontology-link skill](.github/skills/semi-ontology-link/SKILL.md).
 - **Microsoft:** BIM imports can use `load microsoft --no-tom`. PBIP and
   TMDL imports need a full load and the .NET 10 SDK. Conversion handles
   semantic models, not report visuals.
@@ -111,9 +121,11 @@ from anything you share.
 Edit the [guide](docs/site/index.html), the answer pages under
 `docs/site/apache-ossie/`, `docs/site/unity-catalog-to-power-bi/`, and
 `docs/site/cli-reference/`, the [agent instructions](AGENTS.md),
-or the [agent skills](.github/skills/). Open the HTML file locally to preview
-the guide; the [Pages workflow](.github/workflows/pages.yml) stages the
-linked downloads, shared stylesheet, and answer pages alongside it.
+or the [agent skills](.github/skills/), including
+[semi-ontology-link](.github/skills/semi-ontology-link/SKILL.md).
+Open the HTML file locally to preview the guide; the
+[Pages workflow](.github/workflows/pages.yml) stages the linked downloads,
+shared stylesheet, and answer pages alongside it.
 
 GitHub Pages uses **GitHub Actions** as its source. Site changes on `main`
 deploy automatically, or you can run **Publish documentation** from the

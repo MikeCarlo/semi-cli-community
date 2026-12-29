@@ -91,11 +91,15 @@ semi-cli to-ossie ossie -i model.ossie.yaml -o sources/<platform> --extract
 
 Then run:
 
+- `semi-cli ontology link --sources sources --dry-run --json`
+- `semi-cli ontology compare --left PLATFORM:MODEL:DATASET --right PLATFORM:MODEL:DATASET [--sources sources] [--json]` (next CLI release)
 - `semi-cli ontology init --name EnterpriseOntology`
+- `semi-cli ontology link --sources sources --apply [--min-confidence high|medium] [--dry-run] [--json]`
+- `semi-cli ontology link --approve --concept NAME --member ITEM --member ITEM --key ITEM --reason TEXT [--align ITEM.FIELD=ITEM.FIELD] [--key-field ITEM.FIELD] [--dry-run] [--json]` (next CLI release)
+- `semi-cli ontology link --reject --concept NAME --member ITEM --member ITEM --reason TEXT [--dry-run] [--json]` (next CLI release)
 - `semi-cli ontology add-concept`
 - `semi-cli ontology relate`
 - `semi-cli ontology map`
-- `semi-cli ontology link --sources sources [--apply] [--min-confidence high|medium] [--dry-run] [--json]`
 - `semi-cli ontology consolidate`
 - `semi-cli ontology check`
 - `semi-cli ontology set-truth --property PATTERN --source PLATFORM`
@@ -106,7 +110,7 @@ Then run:
 - `semi-cli ontology audit -i enterprise/Enterprise.ossie.yaml [--format md|json] [-o enterprise/audit-report.md] [--strict] [--json]`
 - `semi-cli ontology validate ontology enterprise sources`
 
-`ontology link` matches datasets across `sources/<platform>/` strongest evidence first: physical source, normalized name, overlapping keys and fields, then relationships. `--apply` writes high-confidence concepts, mappings, and relationships. Lower-confidence matches go to `ontology/link-proposals.yaml`.
+`ontology link` matches datasets across `sources/<platform>/` strongest evidence first: physical source, normalized name, overlapping keys and fields, then relationships. Preview with `--dry-run --json` even when no ontology file exists yet. The next CLI release reports declared-key `identity` separately from match `confidence`. `identity.status` is `compatible`, `mismatch`, or `unknown`. `--apply` writes only compatible groups that meet the confidence threshold and span at least two platforms. It holds back mismatches, unknown identity, current rejections, and stale decisions. Use `ontology compare` for a named pair `link` did not group. After applying clean matches, record remaining pairs with `--approve` or `--reject`. `--approve` and `--reject` require `--concept`, at least two `--member` values, and `--reason`. Approval also requires `--key` or repeated `--key-field ITEM.FIELD`. Schema validity does not mean two catalogs describe the same grain.
 
 Source-of-Truth precedence is `set-truth` override, exact property, per-concept rule, attribute default, then global default. `ontology merge` resolves properties by those rules and fallbacks, keeps expression dialects, and writes one Enterprise Ossie object with provenance in `OSSIE_KNOWLEDGE_CATALOG`. `ontology audit` writes Markdown and JSON reports with statuses `aligned`, `resolved_by_sot`, `fallback_used`, `unresolved`, `sot_missing`, `drift`, and `unmapped`.
 
@@ -127,7 +131,7 @@ semi-cli was originally published as `ossie-cli` (through version 0.1.4). Starti
 For importing into Apache Ossie YAML (`semi-cli to-ossie`), semi-cli supports Microsoft Power BI (`.bim`, `.pbip`, `.SemanticModel`, and TMDL folders), dbt (`semantic_manifest.json`), Cube, Omni, and Databricks Metric Views. 0.2.0 also registers `lakehouse` and `unity-catalog` import adapters and a built-in `to-ossie ossie` passthrough. For exporting from Apache Ossie YAML (`semi-cli from-ossie`), it supports Snowflake Cortex Analyst YAML and Databricks Metric Views. Run `semi-cli list --json` to check direction support for each converter.
 
 ### What does the semi-cli ontology command group do?
-semi-cli 0.2.0 adds an admin-only `ontology` command group for multi-platform audit. Convert each platform into `sources/<platform>/`, then run `ontology init`, `ontology link --apply`, `ontology sot`, `ontology merge`, `ontology audit`, and `ontology validate`. Ontology files use the Apache Ossie root key `concepts`. Permissions, RBAC, and security modeling are out of scope.
+semi-cli 0.2.0 adds an admin-only `ontology` command group for multi-platform audit. Convert each platform into `sources/<platform>/`. The next CLI release adds identity checks, `ontology compare`, and `ontology link --approve` / `--reject`. Preview matches, apply clean compatible groups, then approve or reject remaining pairs. Continue with `ontology sot`, `ontology merge`, `ontology audit`, and `ontology validate`. Ontology files use the Apache Ossie root key `concepts`. Permissions, RBAC, and security modeling are out of scope.
 
 ### How do I install and run semi-cli?
 Install Python 3.11.4 or newer and `pipx` on Windows, macOS, or Linux, then run `pipx install semi-cli`. No source checkout, GitHub sign-in, or separate `uv` install is required. Load a converter with `semi-cli load snowflake`, validate a model with `semi-cli validate -i orders.ossie.yaml`, and export with `semi-cli from-ossie snowflake -i orders.ossie.yaml -o out/orders.yml`. Microsoft PBIP and TMDL imports also require the .NET 10 SDK. `pipx install semi-cli` currently installs 0.2.0.
@@ -153,6 +157,7 @@ These pages state that semi-cli is an independent community CLI for Apache Ossie
   - https://semi-cli.tips/skills/semi-convert/SKILL.md
   - https://semi-cli.tips/skills/semi-edit/SKILL.md
   - https://semi-cli.tips/skills/semi-validate/SKILL.md
+  - https://semi-cli.tips/skills/semi-ontology-link/SKILL.md
 - PyPI: https://pypi.org/project/semi-cli/
 - Community repo: https://github.com/MikeCarlo/semi-cli-community
 - Release notes: https://github.com/MikeCarlo/semi-cli-community/tree/main/releases
