@@ -88,7 +88,6 @@ semi-cli ontology init --name EnterpriseOntology
 semi-cli ontology link --sources sources --apply
 semi-cli ontology compare --left "sap:erp:Customer Sales Area" --right crm:sales:customer_sales_area --json
 semi-cli ontology link --approve --concept "Customer Sales Area" --member "sap:erp:Customer Sales Area" --member crm:sales:customer_sales_area --key crm:sales:customer_sales_area --align "sap:erp:Customer Sales Area.VKORG=crm:sales:customer_sales_area.sales_org" --align "sap:erp:Customer Sales Area.VTWEG=crm:sales:customer_sales_area.dist_channel" --align "sap:erp:Customer Sales Area.KUNNR=crm:sales:customer_sales_area.customer_id" --reason "CRM sales area is intentionally aggregated across divisions."
-semi-cli ontology link --sources sources --apply
 semi-cli ontology link --reject --concept "Ledger Account" --member finance:finance:ledger_account --member books:books:account_dim --reason "These catalogs use different account grains."
 semi-cli ontology sot init
 semi-cli ontology merge -i ontology/EnterpriseOntology.ontology.yaml --sot sot-rules.yaml
@@ -97,22 +96,42 @@ semi-cli ontology validate ontology enterprise sources
 ```
 
 Preview with `--dry-run --json` even when no ontology file exists yet.
-Without `--apply`, `link` is still a preview. Read `confidence` and
-`identity` separately. A missing declared key makes identity `unknown` or,
-with other key differences, `mismatch`. Use `ontology compare` for a named
-pair, including a pair `link` did not group. Compare writes nothing.
-`--sources` defaults to `sources`. `--min-confidence` defaults to `high`.
+Read `confidence` and `identity` separately. `link --json` preview
+`result.candidates[]` keeps `concept`, `confidence`, `evidence`,
+`platforms`, and `items`. Each item includes `id`, `primary_key`, and
+`declared_key`. Each candidate also includes `identity` and `decision`.
+`identity.status` is `compatible`, `mismatch`, or `unknown`.
+`identity.reasons` values are `missing_declared_key`, `missing_key_field`,
+`missing_datatype`, `key_field_count`, `key_field_names`, and
+`key_field_types`. Each `identity.pairs[]` object has `left`, `right`,
+`status`, `reasons`, `left_key`, `right_key`, `count.left`, `count.right`,
+`unpaired_left`, `unpaired_right`, `type_mismatches[]`, `order_differs`,
+and `pairs[]`. `decision` is `null` when nothing is saved. Otherwise it
+has `action`, `reason`, `chosen_key`, `concept`, `stale`, `identify_by`,
+and `decided_at`. Preview `result.decisions` lists the latest decision for
+pairs `link` did not rediscover. Use `ontology compare` for a named pair
+that `link` did not group. `compare --json` returns the same candidate
+under `result.candidate`. Compare writes nothing. Exit `2` for a bad id
+or missing dataset.
 
-After one batch approval, `--apply` writes compatible high-confidence
-groups. It holds back mismatched or unknown keys, current rejections, and
-stale decisions. A verified apply reports
-`applied 1 concept(s), 0 proposal(s), 1 held back`. Then review each
-remaining pair. `--approve` writes that one concept, its mappings, and the
-history entry. `--reject` records the refusal. `--approve` and `--reject`
-require `--concept`, at least two `--member` values, and `--reason`.
-Approval also requires `--key` or `--key-field`. Use `--align` only after
-the person confirms a field pairing. `--apply`, `--approve`, and `--reject`
-are mutually exclusive.
+Use the saved decision before asking again. A current `reject` is skipped.
+A current `approve` is already decided. `stale: true` means a declared key
+changed, so raise the pair again. `decision: null` still needs review when
+the pair is not a clean match. A clean match has the requested confidence,
+usually `high`, spans at least two platforms, has `identity.status`
+`compatible`, has no current rejection, and has no stale decision.
+
+After one batch approval, `--apply` writes only compatible groups. It
+holds back `mismatch`, `unknown`, current rejections, and stale decisions
+in `result.held_back`. Each held-back item includes `decision`. A verified
+apply reports `applied 1 concept(s), 0 proposal(s), 1 held back`. Then
+approve or reject each problem match. `--approve` writes that one concept,
+its mappings, and the history entry. `link --approve --json` returns
+`result.decision`, `result.gaps`, and `result.changed`. `--reject` records
+the refusal. `--approve` and `--reject` require `--concept`, at least two
+`--member` values, and `--reason`. Approval also requires `--key` or
+`--key-field`. Use `--align` only after the person confirms a field
+pairing. `--apply`, `--approve`, and `--reject` are mutually exclusive.
 
 `ontology map` keeps `--expression CONCEPT=DATASET.FIELD` for a one-field
 identifier. When `identify_by` has more than one relationship, pass

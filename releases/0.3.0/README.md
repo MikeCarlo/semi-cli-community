@@ -22,20 +22,38 @@ contain spaces. The CLI never prompts.
   `--sources sources`, `--min-confidence high`, and
   `--mappings <ontology-dir>/mappings`. A verified preview reports
   Customer Sales Area as `high` / `mismatch` and Order Line as `high` /
-  `compatible`.
+  `compatible`. `result.candidates[]` keeps `concept`, `confidence`,
+  `evidence`, `platforms`, and `items`. Each item includes `id`,
+  `primary_key`, and `declared_key`. Each candidate also includes
+  `identity` and `decision`. `identity.status` is `compatible`,
+  `mismatch`, or `unknown`. `identity.reasons` values are
+  `missing_declared_key`, `missing_key_field`, `missing_datatype`,
+  `key_field_count`, `key_field_names`, and `key_field_types`. Each
+  `identity.pairs[]` object has `left`, `right`, `status`, `reasons`,
+  `left_key`, `right_key`, `count`, `unpaired_left`, `unpaired_right`,
+  `type_mismatches`, `order_differs`, and `pairs`. `decision` is `null`
+  when nothing is saved. Otherwise it has `action`, `reason`,
+  `chosen_key`, `concept`, `stale`, `identify_by`, and `decided_at`.
+  `result.decisions` lists the latest decision for pairs `link` did not
+  rediscover.
 - `ontology compare --left ITEM --right ITEM` compares declared keys for
   one named pair, including pairs `link` would not discover. It writes
   nothing. Defaults: `--ontology-dir ontology/`, `--sources sources`.
-  Optional flags: `--json`, `-h`, `--help`.
+  Optional flags: `--json`, `-h`, `--help`. `compare --json` returns the
+  candidate under `result.candidate`. Exit `0` when the comparison ran.
+  Exit `2` for a bad id or missing dataset.
 - `ontology link --sources sources --apply` writes compatible
   high-confidence groups. It holds back mismatched or unknown keys,
-  current rejections, and stale decisions. A verified apply reports
-  `applied 1 concept(s), 0 proposal(s), 1 held back`. `--dry-run` prints
-  the YAML and writes nothing. `--json` prints the summary envelope.
+  current rejections, and stale decisions in `result.held_back`. A
+  verified apply reports `applied 1 concept(s), 0 proposal(s), 1 held
+  back`. `--dry-run` prints the YAML and writes nothing. `--json` prints
+  the summary envelope.
 - `ontology link --approve` writes one concept, its mappings, and the
   history entry. It does not apply other candidates. Required flags:
   `--concept`, at least two `--member` values, `--reason`, and `--key` or
   `--key-field`. Optional flags: `--align`, `--dry-run`, `--json`.
+  `link --approve --json` returns `result.decision`, `result.gaps`, and
+  `result.changed`.
 - `ontology link --reject` records that one named group must not be
   consolidated. Required flags: `--concept`, at least two `--member`
   values, and `--reason`. A current rejection is not raised again unless
