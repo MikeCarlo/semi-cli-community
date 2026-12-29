@@ -5,9 +5,10 @@ description: Review whether catalog datasets describe the same business concept 
 
 # Review and link ontology concepts
 
-Use `semi-cli` in the workspace. If it is missing, install it from
-[PyPI](https://pypi.org/project/semi-cli/) with `pipx install semi-cli`.
-Run `semi-cli COMMAND --help` for exact arguments. The CLI never prompts.
+Use `semi-cli` 0.3.0 or newer in the workspace. If it is missing, install
+it from [PyPI](https://pypi.org/project/semi-cli/) with
+`pipx install semi-cli`. Run `semi-cli COMMAND --help` for exact arguments.
+The CLI never prompts.
 A missing fact is a usage error. Show that message to the person and run
 the command again with the missing flag.
 

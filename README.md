@@ -73,15 +73,18 @@ To upgrade an existing PyPI install, run `pipx upgrade semi-cli`.
   Permissions, RBAC, and security modeling are out of scope. See the
   [ontology workflow](https://semi-cli.tips/#ontology-workflow) and the
   [0.2.0 release notes](releases/0.2.0/README.md).
-- **Ontology identity review (next CLI release):** After catalogs sit in
+- **Ontology identity review (0.3.0):** After catalogs sit in
   `sources/<platform>/`, preview with `ontology link --sources sources
   --dry-run --json`. Read match `confidence` and declared-key `identity`
   separately. Use `ontology compare` for a named pair. Apply clean,
   compatible matches with `ontology link --apply`, then record remaining
-  pairs with `ontology link --approve` or `ontology link --reject`. These
-  commands are not in 0.2.0. Ask before `ontology init`, `--apply`,
-  `--approve`, `--reject`, or replacing files. Schema validity does not
-  mean two catalogs describe the same grain. See the
+  pairs with `ontology link --approve` or `ontology link --reject`.
+  High-confidence matches with mismatched or unknown keys are held back
+  until approved. Ask before `ontology init`, `--apply`, `--approve`,
+  `--reject`, or replacing files. Schema validity does not mean two
+  catalogs describe the same grain. See the
+  [ontology workflow](https://semi-cli.tips/#ontology-workflow), the
+  [0.3.0 release notes](releases/0.3.0/README.md), and the
   [semi-ontology-link skill](.github/skills/semi-ontology-link/SKILL.md).
 - **Microsoft:** BIM imports can use `load microsoft --no-tom`. PBIP and
   TMDL imports need a full load and the .NET 10 SDK. Conversion handles

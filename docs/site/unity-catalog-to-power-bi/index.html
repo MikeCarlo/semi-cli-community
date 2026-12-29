@@ -76,7 +76,7 @@
             "name": "How can I compare Unity Catalog and Power BI models?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Import each catalog into its own sources folder as Apache Ossie YAML: to-ossie unity-catalog for the Unity Catalog export, and to-ossie microsoft for the Power BI semantic model. Then use the admin-only ontology workflow to link, merge, and audit those Ossie documents. That comparison does not write a Power BI file."
+              "text": "Import each catalog into its own sources folder as Apache Ossie YAML: to-ossie unity-catalog for the Unity Catalog export, and to-ossie microsoft for the Power BI semantic model. Then use the admin-only ontology workflow to preview identity, compare named pairs, apply clean compatible matches, approve or reject remaining pairs, merge, and audit those Ossie documents. That comparison does not write a Power BI file."
             }
           },
           {
@@ -154,7 +154,7 @@
     <section class="chapter tint article" aria-labelledby="import-unity-catalog">
       <div class="wrap">
         <h2 id="import-unity-catalog">How do I import a Unity Catalog export into Ossie YAML?</h2>
-        <p>Install semi-cli 0.2.0, register the local converter, then import into a new output folder. Preview with <code>--dry-run</code> before writing files.</p>
+        <p>Install semi-cli 0.3.0, register the local converter, then import into a new output folder. Preview with <code>--dry-run</code> before writing files.</p>
         <div class="snippet">
           <div class="bar row between">Register the local Unity Catalog converter</div>
           <pre><code>semi-cli load unity-catalog --local PATH</code></pre>
@@ -205,7 +205,7 @@ semi-cli ontology merge -i ontology/EnterpriseOntology.ontology.yaml --sot sot-r
 semi-cli ontology audit -i enterprise/Enterprise.ossie.yaml --format md -o enterprise/audit-report.md
 semi-cli ontology validate ontology enterprise sources</code></pre>
         </div>
-        <p><code>ontology link</code> matches strongest evidence first: physical source, normalized name, overlapping keys and fields, then relationships. The next CLI release adds identity checks, <code>ontology compare</code>, and <code>ontology link --approve</code> / <code>--reject</code>. Preview first, apply clean compatible matches, then approve or reject remaining pairs. Ontology documents use the upstream root key <code>concepts</code>. Schema validity does not mean the catalogs agree or describe the same grain. Read the audit report.</p>
+        <p><code>ontology link</code> matches strongest evidence first: physical source, normalized name, overlapping keys and fields, then relationships. 0.3.0 adds identity checks, <code>ontology compare</code>, and <code>ontology link --approve</code> / <code>--reject</code>. Preview first, apply clean compatible matches, then approve or reject remaining pairs. High-confidence matches with mismatched or unknown keys are held back until approved. Ontology documents use the upstream root key <code>concepts</code>. Schema validity does not mean the catalogs agree or describe the same grain. Read the audit report.</p>
       </div>
     </section>
 
@@ -219,7 +219,7 @@ semi-cli ontology validate ontology enterprise sources</code></pre>
         <h3>How do I load the Unity Catalog converter?</h3>
         <p>If <code>unity-catalog</code> is not already loaded, run <code>semi-cli load unity-catalog --local PATH</code>, pointing <code>PATH</code> at a local <code>unity-catalog</code> converter project whose console command is <code>from-unity-catalog</code>. Then confirm the version with <code>semi-cli loaded</code>.</p>
         <h3>How can I compare Unity Catalog and Power BI models?</h3>
-        <p>Import each catalog into its own <code>sources</code> folder as Apache Ossie YAML: <code>to-ossie unity-catalog</code> for the Unity Catalog export, and <code>to-ossie microsoft</code> for the Power BI semantic model. Then use the admin-only ontology workflow to link, merge, and audit those Ossie documents. That comparison does not write a Power BI file.</p>
+        <p>Import each catalog into its own <code>sources</code> folder as Apache Ossie YAML: <code>to-ossie unity-catalog</code> for the Unity Catalog export, and <code>to-ossie microsoft</code> for the Power BI semantic model. Then use the admin-only ontology workflow to preview identity, compare named pairs, apply clean compatible matches, approve or reject remaining pairs, merge, and audit those Ossie documents. That comparison does not write a Power BI file.</p>
         <h3>Is semi-cli an official Apache or Microsoft tool?</h3>
         <p>No. semi-cli is an independent community CLI for Apache Ossie (incubating). It is not an official Apache Software Foundation project or release, and it is not a Microsoft Power BI product. The package was renamed from <code>ossie-cli</code> to <code>semi-cli</code> in version 0.1.5 for Apache trademark reasons.</p>
         <div class="related">

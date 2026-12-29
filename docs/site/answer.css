@@ -202,7 +202,7 @@ summary span { color: var(--cp-secondary); font-size: .96rem; }
 .ontology-commands details { padding: 0; }
 .ontology-commands details[open] { padding-bottom: 16px; }
 .ontology-commands summary { padding: 14px 0; }
-.ontology-commands summary b { min-width: 9.5rem; font-size: 1rem; }
+.ontology-commands summary b { min-width: 12.5rem; font-size: 1rem; }
 .ontology-commands .snippet { margin-block: 12px 0; }
 .example-note { margin-top: 16px; }
 .commands p, .commands li { font-size: .96rem; }

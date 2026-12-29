@@ -47,8 +47,8 @@ Use explicit input and output paths. Quote paths containing spaces.
 | Import a vendor model or export Apache Ossie YAML | [semi-convert](.github/skills/semi-convert/SKILL.md) | `load`, `to-ossie` (`run`), `from-ossie` (`export`) |
 | Serialize an Apache Ossie YAML model into separate files, or edit individual items | [semi-edit](.github/skills/semi-edit/SKILL.md) | `extract` to serialize; `validate` and `compile` to verify |
 | Check YAML or diagnose errors | [semi-validate](.github/skills/semi-validate/SKILL.md) | `validate -i PATH --format json` |
-| Link platform catalogs, apply Source-of-Truth rules, merge, and audit (0.2.0, admin-only) | this file, section below | `ontology init`, `ontology link`, `ontology sot`, `ontology merge`, `ontology audit` |
-| Judge whether catalogs describe the same concept and key | [semi-ontology-link](.github/skills/semi-ontology-link/SKILL.md) | `ontology link --dry-run --json`, `ontology compare`, `ontology link --approve`, `ontology link --reject`, `ontology link --apply` |
+| Link platform catalogs, apply Source-of-Truth rules, merge, and audit (admin-only) | this file, section below | `ontology init`, `ontology link`, `ontology sot`, `ontology merge`, `ontology audit` |
+| Judge whether catalogs describe the same concept and key (0.3.0) | [semi-ontology-link](.github/skills/semi-ontology-link/SKILL.md) | `ontology link --dry-run --json`, `ontology compare`, `ontology link --approve`, `ontology link --reject`, `ontology link --apply` |
 
 In an Ossie workflow, **"serialize the files"** or a request for **"serialized
 files"** means run `semi-cli extract -i MODEL.ossie.yaml -o NEW_FOLDER`. This
@@ -65,17 +65,18 @@ passthrough for documents that are already Ossie YAML. If `lakehouse` or
 `unity-catalog` is not loaded, `to-ossie` exits `2` and names the `--local`
 load path. Check compatibility before use.
 
-Admin-only multi-platform audit (0.2.0; full access assumed; no
-RBAC). Convert each platform into `sources/<platform>/`. Later ontology
-commands read those files and do not rewrite them. Ontology documents use the
-upstream root key `concepts`. Mapping files are named
-`<platform>-<model>.mapping.yaml` in lowercase. Item ids are
-`platform:model:dataset`. Quote ids that contain spaces.
+Admin-only multi-platform audit (0.2.0 added the command group;
+0.3.0 adds identity review; full access assumed; no RBAC). Convert each
+platform into `sources/<platform>/`. Later ontology commands read those
+files and do not rewrite them. Ontology documents use the upstream root key
+`concepts`. Mapping files are named `<platform>-<model>.mapping.yaml` in
+lowercase. Item ids are `platform:model:dataset`. Quote ids that contain
+spaces.
 
-The next CLI release adds identity checks, `ontology compare`, and
-`ontology link --approve` / `--reject`. Those commands are not in 0.2.0.
-Until that release is published, keep using the 0.2.0 preview and `--apply`
-flags that the installed CLI documents.
+0.3.0 adds identity checks, `ontology compare`, and
+`ontology link --approve` / `--reject`. High-confidence matches with
+mismatched or unknown keys are held back until approved, so links that
+applied automatically in 0.2.0 may now need review.
 
 ```text
 semi-cli to-ossie databricks -i input/databricks -o sources/databricks --extract
