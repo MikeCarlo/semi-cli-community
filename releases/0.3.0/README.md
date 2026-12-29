@@ -3,9 +3,9 @@
 Released **2026-12-29**. Install
 [semi-cli 0.3.0 from PyPI](https://pypi.org/project/semi-cli/0.3.0/).
 
-This is a minor version bump because it adds new features and changes the
-behavior of `ontology link --apply`: high-confidence matches with mismatched
-or unknown keys are now held back until approved, so links that applied
+This is a minor version bump because it adds identity review and changes
+`ontology link --apply`: high-confidence matches with mismatched or unknown
+keys are held back until a person approves them, so links that applied
 automatically in 0.2.0 may now need review.
 
 ## What's new
@@ -13,73 +13,62 @@ automatically in 0.2.0 may now need review.
 ### Ontology identity review (admin-only)
 
 `0.3.0` keeps the 0.2.0 admin-only ontology audit and adds declared-key
-identity checks. Match `confidence` is unchanged. Identity is a separate
-check of declared `primary_key` count, names, and datatypes. The name
-heuristic used as match evidence is not used for identity. A missing
-declared key is `unknown`. For three or more datasets, group identity is
-the worst pairwise status. No row data is read.
+identity checks. Item ids are `platform:model:dataset`. Quote ids that
+contain spaces. The CLI never prompts.
 
 - `ontology link --sources sources --dry-run --json` previews candidates
-  even when no ontology file exists yet. Each candidate keeps `concept`,
-  `confidence`, `evidence`, `platforms`, and `items`, and now also includes
-  `identity` and `decision`. `identity.status` is `compatible`, `mismatch`,
-  or `unknown`.
-- `ontology compare --left PLATFORM:MODEL:DATASET --right
-  PLATFORM:MODEL:DATASET` compares one named pair, including pairs `link`
-  would not discover. It writes nothing. Exit `0` when the comparison ran.
-  Exit `2` for a bad id or missing dataset. Optional flags: `--sources`,
-  `--json`.
-- `ontology link --sources sources --apply` writes a group only when
-  confidence meets the threshold, the group spans at least two platforms,
-  and identity is `compatible`, or a still-valid approval covers that exact
-  member set and key fingerprint. It holds back `mismatch`, `unknown`,
-  current rejections, and stale decisions in `result.held_back`. Optional
-  flags: `--min-confidence high|medium`, `--dry-run`, `--json`.
+  even when no ontology file exists yet. Without `--apply`, `link` is
+  still a preview. Defaults include `--ontology-dir ontology/`,
+  `--sources sources`, `--min-confidence high`, and
+  `--mappings <ontology-dir>/mappings`. A verified preview reports
+  Customer Sales Area as `high` / `mismatch` and Order Line as `high` /
+  `compatible`.
+- `ontology compare --left ITEM --right ITEM` compares declared keys for
+  one named pair, including pairs `link` would not discover. It writes
+  nothing. Defaults: `--ontology-dir ontology/`, `--sources sources`.
+  Optional flags: `--json`, `-h`, `--help`.
+- `ontology link --sources sources --apply` writes compatible
+  high-confidence groups. It holds back mismatched or unknown keys,
+  current rejections, and stale decisions. A verified apply reports
+  `applied 1 concept(s), 0 proposal(s), 1 held back`. `--dry-run` prints
+  the YAML and writes nothing. `--json` prints the summary envelope.
 - `ontology link --approve` writes one concept, its mappings, and the
-  history entry. It does not apply other candidates. It works for an
-  undiscovered pair and for a pair below `--min-confidence`. Required
-  flags: `--concept`, at least two `--member` values, `--reason`, and
-  `--key` or repeated `--key-field ITEM.FIELD`. Optional flags: `--align`,
-  `--dry-run`, `--json`.
-- `ontology link --reject` records a refusal. Required flags: `--concept`,
-  at least two `--member` values, and `--reason`. Optional flags:
-  `--dry-run`, `--json`. A rejection is raised again only if a member's
-  declared key changes.
-- `--align ITEM.FIELD=ITEM.FIELD` records a confirmed pairing when key
-  names differ. `--key-field ITEM.FIELD` names key fields when no member
-  declares a `primary_key`. Repeat `--key-field` for each member, in the
-  same identifying order. The CLI never invents key fields.
+  history entry. It does not apply other candidates. Required flags:
+  `--concept`, at least two `--member` values, `--reason`, and `--key` or
+  `--key-field`. Optional flags: `--align`, `--dry-run`, `--json`.
+- `ontology link --reject` records that one named group must not be
+  consolidated. Required flags: `--concept`, at least two `--member`
+  values, and `--reason`. A current rejection is not raised again unless
+  a declared key changes.
+- `--align LEFT.FIELD=RIGHT.FIELD` records a confirmed key-field pairing.
+  `--key-field ITEM.FIELD` names fields when a member declares no key.
 - `ontology map` keeps `--expression CONCEPT=DATASET.FIELD` for a
-  one-field identifier. When `identify_by` has more than one name, pass
-  repeatable `--identify CONCEPT.RELATIONSHIP=DATASET.FIELD`.
+  one-field identifier. When `identify_by` has more than one
+  relationship, pass repeatable
+  `--identify CONCEPT.RELATIONSHIP=DATASET.FIELD`. `-i` accepts a catalog
+  `.ossie.yaml` or extracted folder.
 
-`--apply`, `--approve`, and `--reject` are mutually exclusive. Approval
-requires the chosen key and a reason. Both are saved on the ontology under
-`annotations.OSSIE_KNOWLEDGE_CATALOG.link_decisions`. Compatible
-single-field keys still use the `id` relationship. Compatible composite
-keys write every identifying relationship and one `referent_mappings`
-entry per key field.
+`--apply`, `--approve`, and `--reject` are mutually exclusive. Compatible
+composite keys write one `referent_mappings` entry per identifying field.
 
 ### Agent skill
 
 - [semi-ontology-link](../../.github/skills/semi-ontology-link/SKILL.md)
   reviews whether catalog datasets describe the same business concept and
   whether their declared keys can be consolidated. It previews matches,
-  reads identity and saved decisions, asks before `ontology init`, applies
-  clean compatible groups after one batch approval, then approves or
-  rejects remaining pairs.
+  compares held-back pairs, asks before `ontology init`, applies
+  compatible groups after one batch approval, then approves or rejects
+  remaining pairs.
 
 ## Compatibility notes
 
 - Links that `ontology link --apply` wrote automatically in 0.2.0 may now
-  stay in `result.held_back` until a person approves them.
-- Choosing the coarser key can collapse distinct finer-grain rows.
-  Choosing the finer key records a gap when another catalog lacks a key
-  field. The CLI does not invent that field.
-- A later bulk `--apply` keeps previously approved links, including other
-  links in the same mapping file, and keeps the concept name chosen at
-  approval.
-- `--apply` honors only the latest decision for each member set.
+  be held back until a person approves them.
+- Choosing the coarser key can drop a field from the concept identifier.
+  In the verified sales-area approval, the CRM three-field key becomes
+  the identifier and SAP `SPART` is not part of that key.
+- A later `--apply` keeps an approved link and holds back a current
+  rejection.
 - Ontology documents still use the upstream Apache Ossie root key
   `concepts`. Mapping files are still named
   `<platform>-<model>.mapping.yaml` in lowercase.

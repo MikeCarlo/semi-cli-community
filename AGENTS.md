@@ -84,44 +84,45 @@ semi-cli to-ossie lakehouse -i input/lakehouse -o sources/lakehouse --extract
 semi-cli to-ossie microsoft -i input/powerbi -o sources/powerbi --extract
 semi-cli to-ossie ossie -i model.ossie.yaml -o sources/<platform> --extract
 semi-cli ontology link --sources sources --dry-run --json
-semi-cli ontology compare --left PLATFORM:MODEL:DATASET --right PLATFORM:MODEL:DATASET --json
 semi-cli ontology init --name EnterpriseOntology
 semi-cli ontology link --sources sources --apply
-semi-cli ontology link --approve --concept NAME --member ITEM --member ITEM --key ITEM --reason TEXT
-semi-cli ontology link --reject --concept NAME --member ITEM --member ITEM --reason TEXT
+semi-cli ontology compare --left "sap:erp:Customer Sales Area" --right crm:sales:customer_sales_area --json
+semi-cli ontology link --approve --concept "Customer Sales Area" --member "sap:erp:Customer Sales Area" --member crm:sales:customer_sales_area --key crm:sales:customer_sales_area --align "sap:erp:Customer Sales Area.VKORG=crm:sales:customer_sales_area.sales_org" --align "sap:erp:Customer Sales Area.VTWEG=crm:sales:customer_sales_area.dist_channel" --align "sap:erp:Customer Sales Area.KUNNR=crm:sales:customer_sales_area.customer_id" --reason "CRM sales area is intentionally aggregated across divisions."
+semi-cli ontology link --sources sources --apply
+semi-cli ontology link --reject --concept "Ledger Account" --member finance:finance:ledger_account --member books:books:account_dim --reason "These catalogs use different account grains."
 semi-cli ontology sot init
 semi-cli ontology merge -i ontology/EnterpriseOntology.ontology.yaml --sot sot-rules.yaml
 semi-cli ontology audit -i enterprise/Enterprise.ossie.yaml --format md -o enterprise/audit-report.md
 semi-cli ontology validate ontology enterprise sources
 ```
 
-`ontology link` matches strongest evidence first: physical source, normalized
-name, overlapping keys and fields, then relationships. Preview with
-`--dry-run --json` even when no ontology file exists yet. Read `confidence`
-and `identity` separately. `identity.status` is `compatible`, `mismatch`, or
-`unknown`. Identity compares declared `primary_key` count, names, and
-datatypes only. A missing declared key is `unknown`. Use `ontology compare`
-for a named pair that `link` did not group. Compare writes nothing.
+Preview with `--dry-run --json` even when no ontology file exists yet.
+Without `--apply`, `link` is still a preview. Read `confidence` and
+`identity` separately. A missing declared key makes identity `unknown` or,
+with other key differences, `mismatch`. Use `ontology compare` for a named
+pair, including a pair `link` did not group. Compare writes nothing.
+`--sources` defaults to `sources`. `--min-confidence` defaults to `high`.
 
-A clean match has the requested confidence, usually `high`, spans at least
-two platforms, has `identity.status` `compatible`, has no current rejection,
-and has no stale decision. After one batch approval, `--apply` writes only
-those compatible groups. It holds back `mismatch`, `unknown`, current
-rejections, and stale decisions in `result.held_back`. Then review each
+After one batch approval, `--apply` writes compatible high-confidence
+groups. It holds back mismatched or unknown keys, current rejections, and
+stale decisions. A verified apply reports
+`applied 1 concept(s), 0 proposal(s), 1 held back`. Then review each
 remaining pair. `--approve` writes that one concept, its mappings, and the
 history entry. `--reject` records the refusal. `--approve` and `--reject`
 require `--concept`, at least two `--member` values, and `--reason`.
-Approval also requires `--key` or repeated `--key-field ITEM.FIELD`.
-`--apply`, `--approve`, and `--reject` are mutually exclusive.
+Approval also requires `--key` or `--key-field`. Use `--align` only after
+the person confirms a field pairing. `--apply`, `--approve`, and `--reject`
+are mutually exclusive.
 
 `ontology map` keeps `--expression CONCEPT=DATASET.FIELD` for a one-field
-identifier. When `identify_by` has more than one name, pass repeatable
-`--identify CONCEPT.RELATIONSHIP=DATASET.FIELD`. Use `ontology add-concept`,
-`relate`, `map`, `consolidate`, `check`, `set-truth`, and `sot set|show` as
-needed. Ask before `ontology init`, `--apply`, `--approve`, `--reject`,
-`--extract`, or replacing files. Review identity and any saved decision
-before treating a link as final. Schema validity does not mean two catalogs
-describe the same grain.
+identifier. When `identify_by` has more than one relationship, pass
+repeatable `--identify CONCEPT.RELATIONSHIP=DATASET.FIELD`. `-i` accepts a
+catalog file or extracted folder. Use `ontology add-concept`, `relate`,
+`map`, `consolidate`, `check`, `set-truth`, and `sot set|show` as needed.
+Ask before `ontology init`, `--apply`, `--approve`, `--reject`, `--extract`,
+or replacing files. Review identity and any saved decision before treating
+a link as final. Schema validity does not mean two catalogs describe the
+same grain.
 
 Load only a missing, trusted converter with `semi-cli load NAME`. This uses
 the network, installs dependencies and can change the workspace's shared

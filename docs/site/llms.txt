@@ -40,11 +40,12 @@ semi-cli to-ossie lakehouse -i input/lakehouse -o sources/lakehouse --extract
 semi-cli to-ossie microsoft -i input/powerbi -o sources/powerbi --extract
 semi-cli to-ossie ossie -i model.ossie.yaml -o sources/<platform> --extract
 semi-cli ontology link --sources sources --dry-run --json
-semi-cli ontology compare --left PLATFORM:MODEL:DATASET --right PLATFORM:MODEL:DATASET --json
 semi-cli ontology init --name EnterpriseOntology
 semi-cli ontology link --sources sources --apply
-semi-cli ontology link --approve --concept NAME --member ITEM --member ITEM --key ITEM --reason TEXT
-semi-cli ontology link --reject --concept NAME --member ITEM --member ITEM --reason TEXT
+semi-cli ontology compare --left "sap:erp:Customer Sales Area" --right crm:sales:customer_sales_area --json
+semi-cli ontology link --approve --concept "Customer Sales Area" --member "sap:erp:Customer Sales Area" --member crm:sales:customer_sales_area --key crm:sales:customer_sales_area --align "sap:erp:Customer Sales Area.VKORG=crm:sales:customer_sales_area.sales_org" --align "sap:erp:Customer Sales Area.VTWEG=crm:sales:customer_sales_area.dist_channel" --align "sap:erp:Customer Sales Area.KUNNR=crm:sales:customer_sales_area.customer_id" --reason "CRM sales area is intentionally aggregated across divisions."
+semi-cli ontology link --sources sources --apply
+semi-cli ontology link --reject --concept "Ledger Account" --member finance:finance:ledger_account --member books:books:account_dim --reason "These catalogs use different account grains."
 semi-cli ontology sot init
 semi-cli ontology merge -i ontology/EnterpriseOntology.ontology.yaml --sot sot-rules.yaml
 semi-cli ontology audit -i enterprise/Enterprise.ossie.yaml --format md -o enterprise/audit-report.md

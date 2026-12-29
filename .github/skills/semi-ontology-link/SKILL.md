@@ -23,36 +23,31 @@ those files and do not rewrite them. Ask before `ontology init`, `--apply`,
 `--approve`, `--reject`, or replacing files.
 
 1. Preview every candidate. The preview works even when no ontology file
-   exists yet. Quote item ids that contain spaces.
+   exists yet. Without `--apply`, `link` is still a preview. Quote item ids
+   that contain spaces.
 
    ```text
    semi-cli ontology link --sources sources --dry-run --json
    ```
 
-   Read match `confidence` and `identity` separately.
-   `confidence` is match strength: `high`, `medium`, or `low`.
-   `identity.status` is `compatible`, `mismatch`, or `unknown`.
-   Identity compares declared `primary_key` count, names, and datatypes
-   only. A missing declared key is `unknown`. Non-key fields and metrics
-   are out of scope. No row data is read.
-
-   `identity.reasons` may contain:
-   `missing_declared_key`, `missing_key_field`, `missing_datatype`,
-   `key_field_count`, `key_field_names`, `key_field_types`.
-
-   Each `identity.pairs[]` entry has `left`, `right`, `status`, `reasons`,
-   `left_key`, `right_key`, `count`, `unpaired_left`, `unpaired_right`,
-   `type_mismatches`, `order_differs`, and `pairs`. Each paired field has
-   `left`, `right`, `left_datatype`, and `right_datatype`. `order_differs`
-   is informational and does not by itself make a mismatch.
-
-   Each candidate also has `decision`. When no decision is saved,
-   `decision` is `null`. Otherwise it has `action` (`approve` or
-   `reject`), `reason`, `chosen_key`, `concept`, and `stale`.
-   `result.decisions` lists the latest decision for pairs `link` did not
-   rediscover, including a stale approval.
+   Read match `confidence` and `identity` separately. A verified preview
+   can show Customer Sales Area as `high` / `mismatch` and Order Line as
+   `high` / `compatible`. A missing declared key makes the group identity
+   `unknown` or, with other key differences, `mismatch`. When no decision
+   is saved, the preview leaves `decision` empty.
 
    If the person names a pair that `link` did not group, compare it:
+
+   ```text
+   semi-cli ontology compare \
+     --left "sap:erp:Customer Sales Area" \
+     --right finance:finance:ledger_account \
+     --json
+   ```
+
+   `compare` still checks the pair. Match confidence is empty because
+   `link` would not have discovered it. For a discovered mismatch, compare
+   the sales-area pair:
 
    ```text
    semi-cli ontology compare \
@@ -61,18 +56,19 @@ those files and do not rewrite them. Ask before `ontology init`, `--apply`,
      --json
    ```
 
-   `compare --json` returns the same `identity` and `decision` fields
-   under `result.candidate`.
+   That comparison reports identity `mismatch` with reasons
+   `key_field_count` and `key_field_names`.
 
 2. Use the saved decision before asking again.
-   - If `decision.action` is `reject` and `decision.stale` is `false`,
-     skip that link. Do not raise it again.
-   - If `decision.action` is `approve` and `decision.stale` is `false`,
-     the link is already decided. Do not ask again unless the person
-     wants to change it.
-   - If `decision.stale` is `true`, a declared key changed. Raise the
-     pair again and discuss it as a problem match.
-   - If `decision` is `null`, the pair still needs review when it is not
+   - If the latest decision is a current `reject`, skip that link. Do not
+     raise it again unless a declared key changes.
+   - If the latest decision is a current `approve`, the link is already
+     decided. Do not ask again unless the person wants to change it.
+   - After an approval, `compare --json` shows `action`, `reason`,
+     `chosen_key`, `concept`, and `stale`.
+   - If `stale` is true, a declared key changed. Raise the pair again and
+     discuss it as a problem match.
+   - If no decision is saved, the pair still needs review when it is not
      a clean match.
 
 3. If no ontology draft exists and a write is needed, ask before running:
@@ -83,10 +79,9 @@ those files and do not rewrite them. Ask before `ontology init`, `--apply`,
 
 4. Split the remaining preview into **clean** matches and **problem**
    matches. A clean match has the confidence the person asked for,
-   usually `high`, spans at least two platforms, has
-   `identity.status` `compatible`, has no current rejection, and has no
-   stale decision. A problem match is `mismatch`, `unknown`, or a stale
-   earlier decision.
+   usually `high`, spans at least two platforms, has identity
+   `compatible`, has no current rejection, and has no stale decision.
+   A problem match is `mismatch`, `unknown`, or a stale earlier decision.
 
 5. Show one summary of the clean matches and ask for **one batch
    approval**. Only after that yes, write them:
@@ -95,10 +90,10 @@ those files and do not rewrite them. Ask before `ontology init`, `--apply`,
    semi-cli ontology link --sources sources --apply
    ```
 
-   `--apply` still writes only compatible groups. It holds back
-   `mismatch`, `unknown`, current rejections, and stale decisions in
-   `result.held_back`. Each held-back item includes the latest
-   `decision`. Do not treat a held-back group as linked.
+   A verified apply of the sample catalogs reports
+   `applied 1 concept(s), 0 proposal(s), 1 held back`. Order Line is
+   written. Customer Sales Area is held back. Do not treat a held-back
+   group as linked.
 
 6. Discuss each problem match alone. Explain the business consequence in
    ordinary language. Example: both platforms appear to describe Customer
@@ -112,8 +107,7 @@ those files and do not rewrite them. Ask before `ontology init`, `--apply`,
 
 7. On approval, write that one link. `--approve` writes the ontology
    concept, the mappings, and the history entry. It does not apply any
-   other candidate. It works for a pair `link` never discovered and for a
-   pair below `--min-confidence`.
+   other candidate.
 
    ```text
    semi-cli ontology link --approve \
@@ -128,44 +122,44 @@ those files and do not rewrite them. Ask before `ontology init`, `--apply`,
    ```
 
    `--key` names the member whose declared key becomes the concept
-   identifier. If that choice drops a key field, say what consolidation
-   will collapse. If the person instead keeps the finer key, say that the
-   coarser catalog cannot identify rows at that grain unless it actually
-   stores the missing field. The CLI records that gap and does not invent
-   the missing value.
+   identifier. The verified approval prints `approved Customer Sales Area`.
+   The CRM three-field key becomes the concept identifier. SAP `SPART` is
+   not part of that key. If that choice drops a key field, say what
+   consolidation will collapse.
 
-   If no member declares a `primary_key`, do not guess. Ask the person to
-   name the key fields. `--key-field ITEM.FIELD` can be repeated for each
-   member, in the same identifying order:
+   If a member declares no key, do not guess. Ask the person to name the
+   key fields. Pass `--key` for a member that does declare a key, and
+   repeat `--key-field ITEM.FIELD` for the member that does not:
 
    ```text
    semi-cli ontology link --approve \
      --concept "Customer Sales Area" \
-     --member "warehouse:mart:CustomerSalesArea" \
      --member crm:sales:customer_sales_area \
-     --key-field "warehouse:mart:CustomerSalesArea.sales_org" \
-     --key-field "warehouse:mart:CustomerSalesArea.dist_channel" \
-     --key-field "warehouse:mart:CustomerSalesArea.customer_id" \
-     --key-field crm:sales:customer_sales_area.sales_org \
-     --key-field crm:sales:customer_sales_area.dist_channel \
-     --key-field crm:sales:customer_sales_area.customer_id \
-     --reason "Each catalog uses these three fields as the sales-area key."
+     --member warehouse:mart:CustomerSalesArea \
+     --key crm:sales:customer_sales_area \
+     --key-field warehouse:mart:CustomerSalesArea.sales_org \
+     --key-field warehouse:mart:CustomerSalesArea.dist_channel \
+     --key-field warehouse:mart:CustomerSalesArea.customer_id \
+     --reason "The warehouse extract uses these three fields as the sales-area key." \
+     --json
    ```
 
    `--reason` is required. `--dry-run` prints the YAML and writes nothing.
+   After approval, apply again so the approved link is kept.
 
 8. On rejection, record the refusal. Do not apply that group.
 
    ```text
    semi-cli ontology link --reject \
-     --concept "Customer Sales Area" \
-     --member "sap:erp:Customer Sales Area" \
-     --member crm:sales:customer_sales_area \
-     --reason "These catalogs use different sales-area grains."
+     --concept "Ledger Account" \
+     --member finance:finance:ledger_account \
+     --member books:books:account_dim \
+     --reason "These catalogs use different account grains."
    ```
 
-   A rejection is raised again only if a member's declared key changes
-   and `decision.stale` becomes `true`.
+   The command prints `rejected Ledger Account`. A later `--apply` holds
+   that rejection back. A rejection is raised again only if a declared key
+   changes.
 
 9. After the reviewed links are written, continue with Source-of-Truth
    rules, merge, and audit only if the person asked for that workflow.

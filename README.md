@@ -76,11 +76,11 @@ To upgrade an existing PyPI install, run `pipx upgrade semi-cli`.
 - **Ontology identity review (0.3.0):** After catalogs sit in
   `sources/<platform>/`, preview with `ontology link --sources sources
   --dry-run --json`. Read match `confidence` and declared-key `identity`
-  separately. Use `ontology compare` for a named pair. Apply clean,
-  compatible matches with `ontology link --apply`, then record remaining
-  pairs with `ontology link --approve` or `ontology link --reject`.
-  High-confidence matches with mismatched or unknown keys are held back
-  until approved. Ask before `ontology init`, `--apply`, `--approve`,
+  separately. Ask before `ontology init`, then apply compatible groups
+  with `ontology link --apply`. High-confidence matches with mismatched
+  or unknown keys are held back until approved. Compare a held-back pair
+  with `ontology compare`, then record it with `ontology link --approve`
+  or `ontology link --reject`. Ask before `--apply`, `--approve`,
   `--reject`, or replacing files. Schema validity does not mean two
   catalogs describe the same grain. See the
   [ontology workflow](https://semi-cli.tips/#ontology-workflow), the

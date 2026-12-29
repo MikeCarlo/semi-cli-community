@@ -200,6 +200,7 @@ semi-cli to-ossie microsoft -i input/powerbi -o sources/powerbi --extract
 semi-cli ontology link --sources sources --dry-run --json
 semi-cli ontology init --name EnterpriseOntology
 semi-cli ontology link --sources sources --apply
+semi-cli ontology compare --left PLATFORM:MODEL:DATASET --right PLATFORM:MODEL:DATASET --json
 semi-cli ontology sot init
 semi-cli ontology merge -i ontology/EnterpriseOntology.ontology.yaml --sot sot-rules.yaml
 semi-cli ontology audit -i enterprise/Enterprise.ossie.yaml --format md -o enterprise/audit-report.md

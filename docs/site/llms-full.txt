@@ -92,12 +92,12 @@ semi-cli to-ossie ossie -i model.ossie.yaml -o sources/<platform> --extract
 Then run:
 
 - `semi-cli ontology link --sources sources --dry-run --json`
-- `semi-cli ontology compare --left PLATFORM:MODEL:DATASET --right PLATFORM:MODEL:DATASET [--sources sources] [--json]`
 - `semi-cli ontology init --name EnterpriseOntology`
-- `semi-cli ontology link --sources sources --apply [--min-confidence high|medium] [--dry-run] [--json]`
-- `semi-cli ontology link --approve --concept NAME --member ITEM --member ITEM --key ITEM --reason TEXT [--align ITEM.FIELD=ITEM.FIELD] [--key-field ITEM.FIELD] [--dry-run] [--json]`
+- `semi-cli ontology link --sources sources --apply [--dry-run] [--json]`
+- `semi-cli ontology compare --left ITEM --right ITEM [--sources sources] [--json]`
+- `semi-cli ontology link --approve --concept NAME --member ITEM --member ITEM --key ITEM --reason TEXT [--align LEFT.FIELD=RIGHT.FIELD] [--key-field ITEM.FIELD] [--dry-run] [--json]`
 - `semi-cli ontology link --reject --concept NAME --member ITEM --member ITEM --reason TEXT [--dry-run] [--json]`
-- `semi-cli ontology map ... --identify CONCEPT.RELATIONSHIP=DATASET.FIELD`
+- `semi-cli ontology map -i PATH --ontology FILE --catalog NAME --identify CONCEPT.RELATIONSHIP=DATASET.FIELD`
 - `semi-cli ontology add-concept`
 - `semi-cli ontology relate`
 - `semi-cli ontology map`
@@ -111,7 +111,7 @@ Then run:
 - `semi-cli ontology audit -i enterprise/Enterprise.ossie.yaml [--format md|json] [-o enterprise/audit-report.md] [--strict] [--json]`
 - `semi-cli ontology validate ontology enterprise sources`
 
-`ontology link` matches datasets across `sources/<platform>/` strongest evidence first: physical source, normalized name, overlapping keys and fields, then relationships. Preview with `--dry-run --json` even when no ontology file exists yet. 0.3.0 reports declared-key `identity` separately from match `confidence`. `identity.status` is `compatible`, `mismatch`, or `unknown`. `--apply` writes only compatible groups that meet the confidence threshold and span at least two platforms. It holds back mismatches, unknown identity, current rejections, and stale decisions. High-confidence matches with mismatched or unknown keys are held back until approved, so links that applied automatically in 0.2.0 may now need review. Use `ontology compare` for a named pair `link` did not group. After applying clean matches, record remaining pairs with `--approve` or `--reject`. `--approve` and `--reject` require `--concept`, at least two `--member` values, and `--reason`. Approval also requires `--key` or repeated `--key-field ITEM.FIELD`. Use `--align` after a person confirms differently named key fields. When `identify_by` has more than one name, pass repeatable `ontology map --identify CONCEPT.RELATIONSHIP=DATASET.FIELD`. Schema validity does not mean two catalogs describe the same grain.
+Preview with `--dry-run --json` even when no ontology file exists yet. Without `--apply`, `link` is still a preview. A verified preview reports Customer Sales Area as `high` / `mismatch` and Order Line as `high` / `compatible`. `--sources` defaults to `sources`. `--min-confidence` defaults to `high`. `--apply` writes compatible high-confidence groups and holds back mismatched or unknown keys, current rejections, and stale decisions. A verified apply reports `applied 1 concept(s), 0 proposal(s), 1 held back`. High-confidence matches with mismatched or unknown keys are held back until approved, so links that applied automatically in 0.2.0 may now need review. Use `ontology compare` for a named pair, including a pair `link` did not group. After applying compatible groups, record remaining pairs with `--approve` or `--reject`. `--approve` and `--reject` require `--concept`, at least two `--member` values, and `--reason`. Approval also requires `--key` or `--key-field`. Use `--align` after a person confirms differently named key fields. When `identify_by` has more than one relationship, pass repeatable `ontology map --identify CONCEPT.RELATIONSHIP=DATASET.FIELD`. Schema validity does not mean two catalogs describe the same grain.
 
 Source-of-Truth precedence is `set-truth` override, exact property, per-concept rule, attribute default, then global default. `ontology merge` resolves properties by those rules and fallbacks, keeps expression dialects, and writes one Enterprise Ossie object with provenance in `OSSIE_KNOWLEDGE_CATALOG`. `ontology audit` writes Markdown and JSON reports with statuses `aligned`, `resolved_by_sot`, `fallback_used`, `unresolved`, `sot_missing`, `drift`, and `unmapped`.
 
@@ -132,7 +132,7 @@ semi-cli was originally published as `ossie-cli` (through version 0.1.4). Starti
 For importing into Apache Ossie YAML (`semi-cli to-ossie`), semi-cli supports Microsoft Power BI (`.bim`, `.pbip`, `.SemanticModel`, and TMDL folders), dbt (`semantic_manifest.json`), Cube, Omni, and Databricks Metric Views. 0.2.0 also registers `lakehouse` and `unity-catalog` import adapters and a built-in `to-ossie ossie` passthrough. For exporting from Apache Ossie YAML (`semi-cli from-ossie`), it supports Snowflake Cortex Analyst YAML and Databricks Metric Views. Run `semi-cli list --json` to check direction support for each converter.
 
 ### What does the semi-cli ontology command group do?
-semi-cli 0.2.0 adds an admin-only `ontology` command group for multi-platform audit. 0.3.0 adds identity checks, `ontology compare`, and `ontology link --approve` / `--reject`. Convert each platform into `sources/<platform>/`. Preview matches, apply clean compatible groups, then approve or reject remaining pairs. Continue with `ontology sot`, `ontology merge`, `ontology audit`, and `ontology validate`. Ontology files use the Apache Ossie root key `concepts`. Permissions, RBAC, and security modeling are out of scope.
+semi-cli 0.2.0 adds an admin-only `ontology` command group for multi-platform audit. 0.3.0 adds identity checks, `ontology compare`, and `ontology link --approve` / `--reject`. Convert each platform into `sources/<platform>/`. Preview matches, apply compatible groups, then compare and approve or reject held-back pairs. Continue with `ontology sot`, `ontology merge`, `ontology audit`, and `ontology validate`. Ontology files use the Apache Ossie root key `concepts`. Permissions, RBAC, and security modeling are out of scope.
 
 ### How do I install and run semi-cli?
 Install Python 3.11.4 or newer and `pipx` on Windows, macOS, or Linux, then run `pipx install semi-cli`. No source checkout, GitHub sign-in, or separate `uv` install is required. Load a converter with `semi-cli load snowflake`, validate a model with `semi-cli validate -i orders.ossie.yaml`, and export with `semi-cli from-ossie snowflake -i orders.ossie.yaml -o out/orders.yml`. Microsoft PBIP and TMDL imports also require the .NET 10 SDK. `pipx install semi-cli` currently installs 0.3.0.
