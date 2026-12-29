@@ -33,7 +33,7 @@ jobs:
           mkdir _site
           cp docs/site/index.html docs/site/orders.ossie.yaml docs/site/og-image.png docs/site/robots.txt docs/site/sitemap.xml docs/site/llms.txt docs/site/llms-full.txt docs/site/answer.css LICENSE _site/
           sed 's|](\.github/skills/|](skills/|g' AGENTS.md > _site/AGENTS.md
-          for skill in semi-convert semi-edit semi-validate; do
+          for skill in semi-convert semi-edit semi-validate semi-ontology-link; do
             install -Dm644 ".github/skills/$skill/SKILL.md" "_site/skills/$skill/SKILL.md"
           done
           for page in apache-ossie unity-catalog-to-power-bi cli-reference; do

@@ -73,6 +73,19 @@ To upgrade an existing PyPI install, run `pipx upgrade semi-cli`.
   Permissions, RBAC, and security modeling are out of scope. See the
   [ontology workflow](https://semi-cli.tips/#ontology-workflow) and the
   [0.2.0 release notes](releases/0.2.0/README.md).
+- **Ontology identity review (0.3.0):** After catalogs sit in
+  `sources/<platform>/`, preview with `ontology link --sources sources
+  --dry-run --json`. Read match `confidence` and declared-key `identity`
+  separately. Ask before `ontology init`, then apply compatible groups
+  with `ontology link --apply`. High-confidence matches with mismatched
+  or unknown keys are held back until approved. Compare a held-back pair
+  with `ontology compare`, then record it with `ontology link --approve`
+  or `ontology link --reject`. Ask before `--apply`, `--approve`,
+  `--reject`, or replacing files. Schema validity does not mean two
+  catalogs describe the same grain. See the
+  [ontology workflow](https://semi-cli.tips/#ontology-workflow), the
+  [0.3.0 release notes](releases/0.3.0/README.md), and the
+  [semi-ontology-link skill](.github/skills/semi-ontology-link/SKILL.md).
 - **Microsoft:** BIM imports can use `load microsoft --no-tom`. PBIP and
   TMDL imports need a full load and the .NET 10 SDK. Conversion handles
   semantic models, not report visuals.
@@ -111,9 +124,11 @@ from anything you share.
 Edit the [guide](docs/site/index.html), the answer pages under
 `docs/site/apache-ossie/`, `docs/site/unity-catalog-to-power-bi/`, and
 `docs/site/cli-reference/`, the [agent instructions](AGENTS.md),
-or the [agent skills](.github/skills/). Open the HTML file locally to preview
-the guide; the [Pages workflow](.github/workflows/pages.yml) stages the
-linked downloads, shared stylesheet, and answer pages alongside it.
+or the [agent skills](.github/skills/), including
+[semi-ontology-link](.github/skills/semi-ontology-link/SKILL.md).
+Open the HTML file locally to preview the guide; the
+[Pages workflow](.github/workflows/pages.yml) stages the linked downloads,
+shared stylesheet, and answer pages alongside it.
 
 GitHub Pages uses **GitHub Actions** as its source. Site changes on `main`
 deploy automatically, or you can run **Publish documentation** from the

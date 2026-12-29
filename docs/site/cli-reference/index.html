@@ -41,7 +41,7 @@
         "name": "semi-cli",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Windows, macOS, Linux",
-        "softwareVersion": "0.2.0",
+        "softwareVersion": "0.3.0",
         "url": "https://semi-cli.tips/",
         "downloadUrl": "https://pypi.org/project/semi-cli/",
         "license": "https://semi-cli.tips/LICENSE",
@@ -64,7 +64,7 @@
             "name": "How do I install semi-cli?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Install Python 3.11.4 or newer and pipx, then run pipx install semi-cli and semi-cli --version. Pin a version in reproducible jobs, for example pipx install semi-cli==0.2.0. No source checkout, GitHub sign-in, or separate uv install is required."
+              "text": "Install Python 3.11.4 or newer and pipx, then run pipx install semi-cli and semi-cli --version. Pin a version in reproducible jobs, for example pipx install semi-cli==0.3.0. No source checkout, GitHub sign-in, or separate uv install is required."
             }
           },
           {
@@ -81,6 +81,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Exit 0 means command success. Exit 1 means processing or validation failure. Exit 2 means usage or an unsupported operation, including a missing lakehouse or unity-catalog converter."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I review ontology identity in semi-cli 0.3.0?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Preview with semi-cli ontology link --sources sources --dry-run --json and read confidence and identity separately. Ask before ontology init, then apply compatible groups with ontology link --apply. High-confidence matches with mismatched or unknown keys are held back until approved. Compare a held-back pair with ontology compare, then record it with ontology link --approve or --reject."
             }
           },
           {
@@ -146,15 +154,15 @@
     <div class="article-hero wrap">
       <p class="crumbs"><a href="../">semi-cli</a> / CLI reference</p>
       <h1>semi-cli CLI reference</h1>
-      <p class="intro">This page lists semi-cli 0.2.0 installation steps, commands, and flags as implemented by the published CLI and documented in this repository. Run <code>semi-cli COMMAND --help</code> for the exact help text of the version you installed.</p>
-      <p class="note tldr"><strong>TL;DR:</strong> Install with <code>pipx install semi-cli</code>. Load converters with <code>load</code>. Import with <code>to-ossie</code>, export with <code>from-ossie</code>, split with <code>extract</code>, rebuild with <code>compile</code>, and check YAML with <code>validate</code>. Version 0.2.0 adds the admin-only <code>ontology</code> command group.</p>
+      <p class="intro">This page lists semi-cli 0.3.0 installation steps, commands, and flags as implemented by the published CLI and documented in this repository. Run <code>semi-cli COMMAND --help</code> for the exact help text of the version you installed.</p>
+      <p class="note tldr"><strong>TL;DR:</strong> Install with <code>pipx install semi-cli</code>. Load converters with <code>load</code>. Import with <code>to-ossie</code>, export with <code>from-ossie</code>, split with <code>extract</code>, rebuild with <code>compile</code>, and check YAML with <code>validate</code>. Version 0.2.0 adds the admin-only <code>ontology</code> command group. Version 0.3.0 adds identity review, <code>ontology compare</code>, and <code>ontology link --approve</code> / <code>--reject</code>.</p>
       <p class="note disclaimer">Trademark notice: semi-cli was renamed from <code>ossie-cli</code> in version 0.1.5 for Apache trademark reasons. semi-cli is an independent community CLI for Apache Ossie (incubating). It is not an official Apache Software Foundation project or release.</p>
     </div>
 
     <section class="chapter article" id="install" aria-labelledby="install-title">
       <div class="wrap">
         <h2 id="install-title">How do I install semi-cli?</h2>
-        <p>Use Python 3.11.4 or newer on Windows, macOS, or Linux. Install from <a href="https://pypi.org/project/semi-cli/?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=cli-install-pypi">PyPI</a> with pipx. No clone, GitHub sign-in, or separate uv install is needed. The current PyPI release is 0.2.0.</p>
+        <p>Use Python 3.11.4 or newer on Windows, macOS, or Linux. Install from <a href="https://pypi.org/project/semi-cli/?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=cli-install-pypi">PyPI</a> with pipx. No clone, GitHub sign-in, or separate uv install is needed. The current PyPI release is 0.3.0.</p>
         <div class="snippet">
           <div class="bar row between">Install and check the version</div>
           <pre><code>pipx install semi-cli
@@ -162,7 +170,7 @@ semi-cli --version</code></pre>
         </div>
         <div class="snippet">
           <div class="bar row between">Pin a version or upgrade</div>
-          <pre><code>pipx install semi-cli==0.2.0
+          <pre><code>pipx install semi-cli==0.3.0
 pipx upgrade semi-cli</code></pre>
         </div>
         <p>Microsoft PBIP and TMDL imports also need the .NET 10 SDK for a full <code>microsoft</code> load. BIM-only imports can use <code>semi-cli load microsoft --no-tom</code>. If <code>pipx</code> is missing on Windows, see <a href="../#troubleshooting">installation troubleshooting</a>.</p>
@@ -174,7 +182,7 @@ pipx upgrade semi-cli</code></pre>
       <div class="wrap">
         <h2 id="commands-title">Which commands does semi-cli provide?</h2>
         <p><code>semi-cli --help</code> lists <code>list</code>, <code>load</code>, <code>drop</code>, <code>loaded</code>, <code>to-ossie</code>, <code>run</code>, <code>from-ossie</code>, <code>export</code>, <code>extract</code>, <code>compile</code>, <code>validate</code>, <code>ontology</code>, and <code>license</code>. Put <code>--converters-dir PATH</code> after each command except <code>extract</code>.</p>
-        <table class="matrix" aria-label="semi-cli 0.2.0 commands">
+        <table class="matrix" aria-label="semi-cli 0.3.0 commands">
           <thead><tr><th>Command</th><th>Purpose</th><th>Main flags</th></tr></thead>
           <tbody>
             <tr><th scope="row">list</th><td>Discover converters and direction support</td><td><code>--refresh</code>, <code>--json</code>, <code>--converters-dir</code></td></tr>
@@ -186,7 +194,7 @@ pipx upgrade semi-cli</code></pre>
             <tr><th scope="row">compile</th><td>Rebuild an extracted folder into one Ossie document</td><td><code>-i</code> or positional folder, <code>-o</code>, <code>--force</code>, <code>--no-validate</code></td></tr>
             <tr><th scope="row">validate</th><td>Check Ossie YAML against the spec</td><td><code>-i</code>, <code>-o</code>, <code>--format text|json</code>, <code>--strict</code></td></tr>
             <tr><th scope="row">drop</th><td>Remove every loaded version and fork of one name</td><td>converter name, <code>--converters-dir</code></td></tr>
-            <tr><th scope="row">ontology</th><td>Admin-only multi-platform audit, 0.2.0</td><td>See the ontology section below</td></tr>
+            <tr><th scope="row">ontology</th><td>Admin-only multi-platform audit and 0.3.0 identity review</td><td>See the ontology section below</td></tr>
             <tr><th scope="row">license</th><td>Print the bundled MIT license</td><td><code>--help</code></td></tr>
           </tbody>
         </table>
@@ -256,18 +264,77 @@ semi-cli compile work/orders -o out/orders.ossie.yaml</code></pre>
     <section class="chapter tint article" id="ontology" aria-labelledby="ontology-title">
       <div class="wrap">
         <h2 id="ontology-title">What does the ontology command group do?</h2>
-        <p>semi-cli 0.2.0 adds <code>ontology</code> for an admin-only multi-platform audit. The operator is assumed to have full access to every platform. Permissions, RBAC, and security modeling are out of scope. Convert each platform into <code>sources/&lt;platform&gt;/</code> first. Later ontology commands read those files and do not rewrite them.</p>
-        <p>Subcommands: <code>init</code>, <code>add-concept</code>, <code>relate</code>, <code>map</code>, <code>link</code>, <code>consolidate</code>, <code>check</code>, <code>set-truth</code>, <code>sot</code>, <code>merge</code>, <code>audit</code>, and <code>validate</code>. Most writing commands accept <code>--dry-run</code> and <code>--json</code>. Ontology documents use the upstream root key <code>concepts</code>. Mapping files are named <code>&lt;platform&gt;-&lt;model&gt;.mapping.yaml</code> in lowercase.</p>
+        <p>semi-cli 0.2.0 adds <code>ontology</code> for an admin-only multi-platform audit. 0.3.0 adds identity checks, <code>compare</code>, and <code>link --approve</code> / <code>--reject</code>. The operator is assumed to have full access to every platform. Permissions, RBAC, and security modeling are out of scope. Convert each platform into <code>sources/&lt;platform&gt;/</code> first. Later ontology commands read those files and do not rewrite them.</p>
+        <p>Subcommands: <code>init</code>, <code>add-concept</code>, <code>relate</code>, <code>map</code>, <code>link</code>, <code>compare</code>, <code>consolidate</code>, <code>check</code>, <code>set-truth</code>, <code>sot</code>, <code>merge</code>, <code>audit</code>, and <code>validate</code>. Most writing commands accept <code>--dry-run</code> and <code>--json</code>. Ontology documents use the upstream root key <code>concepts</code>. Mapping files are named <code>&lt;platform&gt;-&lt;model&gt;.mapping.yaml</code> in lowercase. Item ids are <code>platform:model:dataset</code>. Quote ids that contain spaces.</p>
+        <p><code>link</code> defaults: <code>--ontology-dir ontology/</code>, <code>--sources sources</code>, <code>--min-confidence high</code>, <code>--mappings &lt;ontology-dir&gt;/mappings</code>. Other <code>link</code> flags: <code>--ontology</code>, <code>--apply</code>, <code>--approve</code>, <code>--reject</code>, <code>--concept</code>, <code>--member</code>, <code>--key</code>, <code>--key-field</code>, <code>--align</code>, <code>--reason</code>, <code>--dry-run</code>, <code>--json</code>. <code>compare</code> flags: <code>--ontology-dir</code>, <code>--sources</code>, required <code>--left</code> and <code>--right</code>, <code>--json</code>. <code>map</code> requires <code>-i</code>, <code>--ontology</code>, and <code>--catalog</code>. It keeps <code>--expression</code> for a one-field identifier and accepts repeatable <code>--identify</code> for composite keys. <code>--apply</code>, <code>--approve</code>, and <code>--reject</code> are mutually exclusive. <code>--approve</code> and <code>--reject</code> require <code>--concept</code>, at least two <code>--member</code> values, and <code>--reason</code>. Approval also requires <code>--key</code> or <code>--key-field</code>.</p>
         <div class="snippet">
-          <div class="bar row between">Admin-only ontology audit sequence</div>
-          <pre><code>semi-cli ontology init --name EnterpriseOntology
-semi-cli ontology link --sources sources --apply
-semi-cli ontology sot init
+          <div class="bar row between">Preview candidates as JSON</div>
+          <pre><code>semi-cli ontology link --sources sources --dry-run --json</code></pre>
+        </div>
+        <div class="snippet">
+          <div class="bar row between">Preview after catalogs include a warehouse extract</div>
+          <pre><code>semi-cli ontology link --sources sources --json</code></pre>
+        </div>
+        <div class="snippet">
+          <div class="bar row between">Compare a four-field key with a three-field key</div>
+          <pre><code>semi-cli ontology compare --left "sap:erp:Customer Sales Area" --right crm:sales:customer_sales_area --json</code></pre>
+        </div>
+        <div class="snippet">
+          <div class="bar row between">Compare a pair link would not group</div>
+          <pre><code>semi-cli ontology compare --left "sap:erp:Customer Sales Area" --right finance:finance:ledger_account --json</code></pre>
+        </div>
+        <div class="snippet">
+          <div class="bar row between">Compare compatible composite keys</div>
+          <pre><code>semi-cli ontology compare --left sap:erp:order_line --right crm:sales:order_line</code></pre>
+        </div>
+        <div class="snippet">
+          <div class="bar row between">Create the draft ontology</div>
+          <pre><code>semi-cli ontology init --name EnterpriseOntology</code></pre>
+        </div>
+        <div class="snippet">
+          <div class="bar row between">Apply only the compatible order-line group</div>
+          <pre><code>semi-cli ontology link --sources sources --apply</code></pre>
+        </div>
+        <div class="snippet">
+          <div class="bar row between">Apply dry-run after an approval</div>
+          <pre><code>semi-cli ontology link --sources sources --apply --dry-run</code></pre>
+        </div>
+        <div class="snippet">
+          <div class="bar row between">JSON summary after a rejection</div>
+          <pre><code>semi-cli ontology link --sources sources --apply --json</code></pre>
+        </div>
+        <div class="snippet">
+          <div class="bar row between">Approve the coarser three-field sales-area key</div>
+          <pre><code>semi-cli ontology link --approve --concept "Customer Sales Area" --member "sap:erp:Customer Sales Area" --member crm:sales:customer_sales_area --key crm:sales:customer_sales_area --align "sap:erp:Customer Sales Area.VKORG=crm:sales:customer_sales_area.sales_org" --align "sap:erp:Customer Sales Area.VTWEG=crm:sales:customer_sales_area.dist_channel" --align "sap:erp:Customer Sales Area.KUNNR=crm:sales:customer_sales_area.customer_id" --reason "CRM sales area is intentionally aggregated across divisions."</code></pre>
+        </div>
+        <div class="snippet">
+          <div class="bar row between">Approve a warehouse extract that declares no key</div>
+          <pre><code>semi-cli ontology link --approve --concept "Customer Sales Area" --member crm:sales:customer_sales_area --member warehouse:mart:CustomerSalesArea --key crm:sales:customer_sales_area --key-field warehouse:mart:CustomerSalesArea.sales_org --key-field warehouse:mart:CustomerSalesArea.dist_channel --key-field warehouse:mart:CustomerSalesArea.customer_id --reason "The warehouse extract uses these three fields as the sales-area key." --json</code></pre>
+        </div>
+        <div class="snippet">
+          <div class="bar row between">Reject a finance and books pair</div>
+          <pre><code>semi-cli ontology link --reject --concept "Ledger Account" --member finance:finance:ledger_account --member books:books:account_dim --reason "These catalogs use different account grains."</code></pre>
+        </div>
+        <div class="snippet">
+          <div class="bar row between">Preview the rejection as JSON</div>
+          <pre><code>semi-cli ontology link --reject --concept "Ledger Account" --member finance:finance:ledger_account --member books:books:account_dim --reason "These catalogs use different account grains." --json</code></pre>
+        </div>
+        <div class="snippet">
+          <div class="bar row between">Map the SAP order line with two identifying fields</div>
+          <pre><code>semi-cli ontology map -i sources/sap/erp --ontology ontology/EnterpriseOntology.ontology.yaml --catalog sap --bind "Order Line Manual=order_line" --identify "Order Line Manual.order_id=order_line.order_id" --identify "Order Line Manual.line_nr=order_line.line_nr" --json</code></pre>
+        </div>
+        <div class="snippet">
+          <div class="bar row between">Dry-run the CRM order-line mapping</div>
+          <pre><code>semi-cli ontology map -i sources/crm/sales --ontology ontology/EnterpriseOntology.ontology.yaml --catalog crm --bind "Order Line Manual=order_line" --identify "Order Line Manual.order_id=order_line.order_id" --identify "Order Line Manual.line_nr=order_line.line_nr" --dry-run</code></pre>
+        </div>
+        <div class="snippet">
+          <div class="bar row between">Continue the audit after reviewed links</div>
+          <pre><code>semi-cli ontology sot init
 semi-cli ontology merge -i ontology/EnterpriseOntology.ontology.yaml --sot sot-rules.yaml
 semi-cli ontology audit -i enterprise/Enterprise.ossie.yaml --format md -o enterprise/audit-report.md
 semi-cli ontology validate ontology enterprise sources</code></pre>
         </div>
-        <p><code>ontology link --apply</code> writes high-confidence concepts, mappings, and relationships. Lower-confidence matches go to <code>ontology/link-proposals.yaml</code>. <code>ontology sot set</code> accepts <code>--property</code>, <code>--source</code>, and optional <code>--fallback</code>. Ask before <code>--apply</code>, <code>--force</code>, or replacing files. Full examples are on the <a href="../#ontology-workflow">home guide</a>.</p>
+        <p>Preview works even when no ontology file exists yet. A verified preview reports Customer Sales Area as <code>high</code> / <code>mismatch</code> and Order Line as <code>high</code> / <code>compatible</code>. <code>link --json</code> preview uses <code>result.candidates[]</code> and <code>result.decisions</code>. Each candidate includes <code>identity</code> and <code>decision</code>. <code>identity.reasons</code> values are <code>missing_declared_key</code>, <code>missing_key_field</code>, <code>missing_datatype</code>, <code>key_field_count</code>, <code>key_field_names</code>, and <code>key_field_types</code>. <code>compare --json</code> returns the candidate under <code>result.candidate</code>. Apply reports <code>applied 1 concept(s), 0 proposal(s), 1 held back</code> and, with <code>--json</code>, <code>result.held_back</code>. <code>link --approve --json</code> returns <code>result.decision</code>, <code>result.gaps</code>, and <code>result.changed</code>. Compare reports identity <code>mismatch</code> with reasons <code>key_field_count</code> and <code>key_field_names</code> for the sales-area pair. A missing dataset reports <code>error: no dataset matches item id 'sap:erp:missing'</code> and exits <code>2</code>. A bare dataset name reports <code>error: item id 'CustomerSalesArea' must look like platform:model:dataset</code>. Missing approve or reject flags report <code>error: --reason is required</code>, <code>error: --concept is required</code>, or <code>error: pass at least two --member ITEM values</code>. The CLI never prompts. <code>ontology sot set</code> accepts <code>--property</code>, <code>--source</code>, and optional <code>--fallback</code>. Ask before <code>init</code>, <code>--apply</code>, <code>--approve</code>, <code>--reject</code>, <code>--force</code>, or replacing files. Full examples are on the <a href="../#ontology-workflow">home guide</a>.</p>
       </div>
     </section>
 
@@ -275,11 +342,13 @@ semi-cli ontology validate ontology enterprise sources</code></pre>
       <div class="wrap">
         <h2 id="faq-title">Frequently asked questions</h2>
         <h3>How do I install semi-cli?</h3>
-        <p>Install Python 3.11.4 or newer and pipx, then run <code>pipx install semi-cli</code> and <code>semi-cli --version</code>. Pin a version in reproducible jobs, for example <code>pipx install semi-cli==0.2.0</code>. No source checkout, GitHub sign-in, or separate uv install is required.</p>
+        <p>Install Python 3.11.4 or newer and pipx, then run <code>pipx install semi-cli</code> and <code>semi-cli --version</code>. Pin a version in reproducible jobs, for example <code>pipx install semi-cli==0.3.0</code>. No source checkout, GitHub sign-in, or separate uv install is required.</p>
         <h3>Which semi-cli commands import and export models?</h3>
         <p>Use <code>semi-cli to-ossie NAME -i INPUT -o DIR</code> to import a vendor model into Apache Ossie YAML. <code>run</code> is an alias. Use <code>semi-cli from-ossie NAME -i YAML -o FILE</code> to export one Ossie document to a vendor file. <code>export</code> is an alias. Load the converter first with <code>semi-cli load NAME</code>.</p>
         <h3>What do semi-cli exit codes mean?</h3>
         <p>Exit <code>0</code> means command success. Exit <code>1</code> means processing or validation failure. Exit <code>2</code> means usage or an unsupported operation, including a missing <code>lakehouse</code> or <code>unity-catalog</code> converter.</p>
+        <h3>How do I review ontology identity in semi-cli 0.3.0?</h3>
+        <p>Preview with <code>semi-cli ontology link --sources sources --dry-run --json</code> and read <code>confidence</code> and <code>identity</code> separately. Ask before <code>ontology init</code>, then apply compatible groups with <code>ontology link --apply</code>. High-confidence matches with mismatched or unknown keys are held back until approved. Compare a held-back pair with <code>ontology compare</code>, then record it with <code>ontology link --approve</code> or <code>--reject</code>.</p>
         <h3>How do I see flags for one command?</h3>
         <p>Run <code>semi-cli --help</code> for the command list, or <code>semi-cli COMMAND --help</code> for one command. Use <code>semi-cli microsoft --help</code> to see a loaded converter's import or export options. Converter-specific options go after <code>--</code> on <code>to-ossie</code> or <code>from-ossie</code>.</p>
         <h3>Is this CLI reference for an official Apache release?</h3>
